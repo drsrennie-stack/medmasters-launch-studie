@@ -529,7 +529,7 @@ footer ul a:hover{color:var(--light)}
       <p class="fine">Website prices are one-time and depend on complexity, integrations and how much original content is needed. Payment plans are available through Better Together.</p>
 
       <h3 class="ph">Monthly marketing</h3>
-      <p class="fine" style="margin-top:0"><strong class="k">No ad budget required.</strong> When you add paid ads, ad spend is paid directly to the platform, separate from studio fees.</p>
+      <p class="fine" style="margin-top:0"><strong class="k">No ad budget required.</strong> When you add paid ads, ad spend is paid directly to the platform, separate from studio fees. <strong class="k">Plan on up to 3 months to start seeing results.</strong> Marketing builds over time.</p>
       <div class="plans four">
         <article class="plan" id="plan-establish" aria-labelledby="m1">
           <span class="tab you">Suggested for you</span>
@@ -801,7 +801,7 @@ const PRICING = {
       rows += '<div class="ln big"><dt>' + (webPrice && planPrice ? 'Studio fees, first month' : webPrice ? 'Studio fee' : 'Studio fees') + '</dt><dd>' + money(first) + '<small>' + (webPrice && !planPrice ? 'one time' : webPrice ? 'then ' + money(planPrice) + ' a month' : 'a month') + '</small></dd></div>';
     }
     if (ad) rows += '<div class="ln"><dt>Ad spend, always extra, paid to the platform</dt><dd>+ ' + money(ad) + '<small>a month</small></dd></div>';
-    let note = 'Ballpark figure only, based on starting prices. This is not a quote or a promise of results. Your actual price is set after your consult.';
+    let note = 'Ballpark figure only, based on starting prices. This is not a quote or a promise of results. Your actual price is set after your consult. Marketing takes time: it can take up to 3 months to start seeing results.';
     if (ad && (plan === '0' || plan === 'establish' || plan === 'grow')) note = 'Ad management is included in Accelerate and Scale. ' + note;
     out.innerHTML = rows ? '<dl>' + rows + '</dl><p class="note">' + note + '</p><a class="btn ox" href="#contact" target="_top" data-kajabi="kajabi-consult" id="c-cta">Talk through these numbers</a>'
                          : '<p class="note" style="margin:0;font-size:15px">Choose a website, a monthly plan, or both to see your estimate.</p>';
