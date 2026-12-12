@@ -72,3 +72,10 @@ Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
 - New color pairs: oxblood #8B3A2E bold on white 7.66:1 (AAA). Champagne #D9BC82 bold on charcoal #1B1B1D about 9.6:1 (AAA).
 - Nav: labels no longer wrap; menu button below 1300px.
 - Open: campaign results section is a placeholder until verified ad screenshots are supplied.
+
+- Dec 12: budget picker chips now oxblood #8B3A2E fill with light #F5F1E8 text on hover and selected: 6.79:1 (AA; AAA for large text). Focus ring unchanged (champagne).
+
+## Update Dec 12, 2026: Founding partners section in maroon
+- Gold accents swapped for maroon at her request. Maroon #AD4D3F on charcoal is 3.2:1, so it is used only on the large italic heading accent (AA large text pass) and hairlines/underlines (non-text, 3:1 pass).
+- Eyebrow and column labels now light #F5F1E8 on charcoal (about 16:1, AAA). Key phrase is white bold with a maroon underline.
+- Button: white on oxblood #8B3A2E (about 7.4:1, AAA); hover terra #AD4D3F with white (about 5.6:1, AA).
