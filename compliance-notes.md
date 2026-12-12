@@ -91,3 +91,7 @@ Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
 - Terms table of contents is a labeled nav ("On this page"). Light text on charcoal ~16:1; grey #4A4A4F on white ~8.9:1 (AAA).
 - Footer legal block on all pages: copyright, no-guarantee line, unsubscribe instructions, Privacy and Terms links. #CFCFD3 on charcoal ~11:1.
 - Approach band icons now maroon #AD4D3F on charcoal (3.2:1, passes 3:1 for non-text graphics).
+
+## Dec 12, 2026: Why my prices section, hosting FAQ
+- "Why my prices are what they are" (h3) with three h4 cards, white on white page, shadow lift, charcoal #1B1B1D headings, grey #4A4A4F body (8.6:1, AAA). Single column under 820px, no horizontal overflow at 390px.
+- New FAQ item (details/summary, keyboard operable) on low-cost hosting. Services row 01 mentions low-cost hosting.
