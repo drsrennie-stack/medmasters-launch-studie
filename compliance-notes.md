@@ -2,10 +2,10 @@
 
 ## 1. Project, files, date
 
-- Project: MedMasters Launch Studio landing page (v4: white header, founder bio, guiding principles)
+- Project: MedMasters Launch Studio landing page (v5: charcoal palette)
 - Files covered: `index.html` (single file, inline CSS and JS) and `sharilyn.jpg` (founder photo)
 - Date: December 12, 2026
-- Palette: blend of the live MedMasters site (very dark navy #040A1B, from the MedMasters midnight #0B1530; oxblood #8B3A2E, gold #C9A14A, light text #F5F1E8) and Refinery Aesthetics styling (champagne gold #D9BC82, Cormorant Garamond, thin gold rules, outline gold buttons). No teal.
+- Palette: charcoal soft black #1B1B1D (dark bands and main text), white grounds, oxblood #8B3A2E accents on white, maroon #AD4D3F numbers and dots on charcoal, gold #C9A14A and champagne #D9BC82 on charcoal, light text #F5F1E8. No teal, no navy.
 
 ## 2. WCAG version and level by criterion
 
@@ -32,27 +32,18 @@ Target: WCAG 2.2 AA minimum, AAA where achievable.
 
 | Text / background | Ratio | AA | AAA |
 |---|---|---|---|
-| Dark navy #040A1B on white (header wordmark, nav, headings) | 19.73:1 | Pass | Pass |
-| Midnight on warm white #FAF8F4 | 17.01:1 | Pass | Pass |
-| Oxblood #8B3A2E on white (eyebrows, accent words, sample tags) | 7.66:1 | Pass | Pass |
-| Oxblood on warm white | 7.22:1 | Pass | Pass |
-| Grey #4A4F63 on white | 8.11:1 | Pass | Pass |
-| Grey on warm white | 7.64:1 | Pass | Pass |
-| White on oxblood (solid buttons) | 7.66:1 | Pass | Pass |
-| Light #F5F1E8 on midnight | 16.0:1 | Pass | Pass |
+| Charcoal #1B1B1D on white (headings, body, nav, wordmark) | 17.2:1 | Pass | Pass |
+| Grey #4A4A4F on white (secondary text) | 8.81:1 | Pass | Pass |
+| Oxblood #8B3A2E on white (eyebrows, accent words, numbers, by MedMasters) | 7.66:1 | Pass | Pass |
+| White on oxblood (buttons, Recommended tab) | 7.66:1 | Pass | Pass |
+| Light #F5F1E8 on charcoal | 15.26:1 | Pass | Pass |
+| Soft grey #CFCFD3 on charcoal | 11.07:1 | Pass | Pass |
+| Gold #C9A14A on charcoal (eyebrows) | 7.11:1 | Pass | Pass |
+| Champagne #D9BC82 on charcoal (italic accent words) | 9.39:1 | Pass | Pass |
+| Charcoal on gold (selected budget chip) | 7.11:1 | Pass | Pass |
+| Maroon #AD4D3F on charcoal (large numbers, arc dots) | 3.2:1 | Pass (large text and graphics, 3:1) | Not AAA |
 
-| Soft #B9BDC9 on dark navy | 10.22:1 | Pass | Pass |
-| Gold #C9A14A on dark navy (eyebrows) | 7.93:1 | Pass | Pass |
-
-| Champagne #D9BC82 on midnight | 9.85:1 | Pass | Pass |
-| Dark navy on gold (selected budget chip, Suggested tab) | 7.93:1 | Pass | Pass |
-| Champagne #D9BC82 on dark navy (accent words, numbers) | 10.47:1 | Pass | Pass |
-| Soft #C9CDD6 on dark navy | 12.04:1 | Pass | Pass |
-| White on oxblood (Recommended tab, solid buttons) | 7.66:1 | Pass | Pass |
-
-Header: navy wordmark and 13px nav on white pass AAA; "by MedMasters" in oxblood on white is 7.66:1 (AAA). Principle icons are oxblood line art on white (7.66:1).
-
-Gold on white is 2.42:1 and is used only for the selected-plan outline, never for text. Maroon #A04539 (from the MedMasters site CSS) appears only as the decorative Launch, Grow, Scale dots (3.2:1 on dark navy; numbers are large text and dots are graphics, 3:1 minimum, AA pass, not AAA, passes 3:1 for graphics).
+Gold on white (2.42:1) appears only as the selected-plan outline, never as text.
 
 ## 4. Keyboard navigation flow
 

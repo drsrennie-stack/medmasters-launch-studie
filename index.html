@@ -48,7 +48,7 @@ p{margin:0 0 1em}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,60px)}
-section{padding:clamp(64px,9vw,112px) 0}
+section{padding:clamp(88px,12vw,152px) 0}
 .eb{font:700 12px/1.4 var(--f);letter-spacing:.28em;text-transform:uppercase;color:var(--ox);margin:0 0 20px}
 .dark .eb{color:var(--gold)}
 .sub{font-size:18px;color:var(--grey);max-width:56ch;margin:20px 0 0}
@@ -114,7 +114,7 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
 /* numbered rows (MedMasters "how the build works") */
 .num{font:800 clamp(44px,5vw,60px)/1 var(--f);letter-spacing:-.03em;color:var(--ox)}
 .dark .num{color:var(--terra)}
-.rows{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--line)}
+.rows{list-style:none;margin:64px 0 0;padding:0;border-top:1px solid var(--line)}
 .rows li{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.2fr);gap:12px 40px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line)}
 .rows h3{font-size:21px;padding-top:6px}
 .rows p{margin:0;color:var(--grey);padding-top:6px}
@@ -130,7 +130,7 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:32px}.cols>div{padding:24px 0 0;border-left:0;border-top:1px solid var(--dline)}.cols>div:first-child{border-top:0;padding-top:0}}
 
 /* budget picker */
-.picker{margin-top:64px;padding-top:44px;border-top:1px solid var(--dline)}
+.picker{margin-top:80px;padding-top:44px;border-top:1px solid var(--dline)}
 fieldset{border:0;margin:0;padding:0}
 legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:12px}
@@ -144,7 +144,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .suggest a{color:var(--champ);text-underline-offset:4px}
 
 /* plan cards (MedMasters coaching cards) */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;padding:32px 26px;transition:transform 200ms ease,box-shadow 200ms ease,border-color 200ms ease}
 .plan:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(27,27,29,.08)}
 .plan.featured{border:2px solid var(--ox)}
@@ -175,11 +175,18 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 @media(max-width:680px){.about{grid-template-columns:minmax(0,1fr)}.about img{width:180px}}
 
 .about .close{font:800 22px/1.3 var(--f);letter-spacing:-.01em;color:#fff;margin:0}
-.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px}
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:64px}
 .prin>div{padding:0 32px;border-left:1px solid var(--line)}
 .prin>div:first-child{padding-left:0;border-left:0}
 .prin svg{width:44px;height:44px;fill:none;stroke:var(--ox);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
 .prin h3{font-size:21px;margin-bottom:10px}
+.dark .prin>div{border-color:var(--dline)}
+.dark .prin svg{stroke:var(--champ)}
+.dark .prin h3{color:#fff}
+.dark .prin p{color:var(--soft)}
+.dark .sig{border-top-color:var(--dline)}
+.dark .sig p{color:#fff}
+@media(max-width:820px){.dark .prin>div{border-top-color:var(--dline)}}
 .prin p{color:var(--grey);margin:0}
 @media(max-width:820px){.prin{grid-template-columns:minmax(0,1fr);gap:28px}.prin>div{padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}.prin>div:first-child{border-top:0;padding-top:0}}
 .sig{margin:64px 0 0;padding:40px 0 0;border-top:1px solid var(--gold)}
@@ -233,6 +240,10 @@ footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padd
 footer ul a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 footer ul a:hover{color:var(--light)}
 
+@media (prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity 700ms ease,transform 700ms ease}
+  .js .reveal.in{opacity:1;transform:none}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .plan:hover{transform:none}
@@ -249,7 +260,7 @@ footer ul a:hover{color:var(--light)}
     <nav class="main" id="main-nav" aria-label="Main">
       <ul>
         <li><a href="#services" target="_top">Services</a></li>
-        <li><a href="#process" target="_top">Process</a></li>
+        <li><a href="#process" target="_top">Approach</a></li>
         <li><a href="#plans" target="_top">Plans</a></li>
         <li><a href="#faq" target="_top">FAQ</a></li>
         <li><a class="btn gold" href="#contact" target="_top">Free consult</a></li>
@@ -287,7 +298,6 @@ footer ul a:hover{color:var(--light)}
   <!-- SERVICES -->
   <section id="services" aria-labelledby="svc-title">
     <div class="wrap">
-      <p class="eb">What we build</p>
       <h2 id="svc-title">Everything between a new idea and a <em class="s">full calendar.</em></h2>
       <p class="sub">Built for brick-and-mortar businesses and clinics: practices, med spas, salons, studios and local shops. Other businesses are welcome too.</p>
       <ol class="rows">
@@ -300,36 +310,10 @@ footer ul a:hover{color:var(--light)}
     </div>
   </section>
 
-  <!-- PROCESS + PICKER -->
-  <section id="process" class="dark" aria-labelledby="proc-title">
+  <!-- PRINCIPLES + PICKER -->
+  <section id="process" class="dark" aria-labelledby="prin-title">
     <div class="wrap">
-      <p class="eb">How it works</p>
-      <h2 id="proc-title">Grow at the pace your <em class="s">numbers allow.</em></h2>
-      <div class="cols">
-        <div><div class="num" aria-hidden="true">01</div><h3><span class="sr-only">Stage 1: </span>Launch.</h3><p>A free consult, then your website, booking and a first campaign, built so you can take customers from day one.</p></div>
-        <div><div class="num" aria-hidden="true">02</div><h3><span class="sr-only">Stage 2: </span>Grow.</h3><p>A new marketing campaign every month, with ads, reporting and site updates. We keep what brings in bookings and cut what does not.</p></div>
-        <div><div class="num" aria-hidden="true">03</div><h3><span class="sr-only">Stage 3: </span>Scale.</h3><p>More platforms, more campaigns and a bigger budget, guided by what the earlier stages proved.</p></div>
-      </div>
-      <div class="picker">
-        <fieldset>
-          <legend>What can you spend on marketing each month?</legend>
-          <!-- BUDGET CUTOFFS: sample values, confirm before launch -->
-          <div class="chips" id="budget">
-            <input type="radio" name="budget" id="b1" value="starter"><label for="b1">Just getting started</label>
-            <input type="radio" name="budget" id="b2" value="starter"><label for="b2">Under $500</label>
-            <input type="radio" name="budget" id="b3" value="growth"><label for="b3">$500 to $1,500</label>
-            <input type="radio" name="budget" id="b4" value="scale"><label for="b4">Over $1,500</label>
-          </div>
-        </fieldset>
-        <p class="suggest" id="suggest" aria-live="polite">Choose one and we will point you to the plan that fits.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRINCIPLES -->
-  <section aria-labelledby="prin-title">
-    <div class="wrap">
-      <p class="eb">Our guiding principles</p>
+      <p class="eb">How we work</p>
       <h2 id="prin-title">Affordable, <em class="s">never cheap.</em></h2>
       <div class="prin">
         <div>
@@ -349,18 +333,30 @@ footer ul a:hover{color:var(--light)}
         </div>
       </div>
       <blockquote class="sig"><p>Your budget determines the scope of our work, <em class="s">never the quality.</em></p></blockquote>
+      <div class="picker">
+        <fieldset>
+          <legend>What can you spend on marketing each month?</legend>
+          <!-- BUDGET CUTOFFS: sample values, confirm before launch -->
+          <div class="chips" id="budget">
+            <input type="radio" name="budget" id="b1" value="starter"><label for="b1">Just getting started</label>
+            <input type="radio" name="budget" id="b2" value="starter"><label for="b2">Under $500</label>
+            <input type="radio" name="budget" id="b3" value="growth"><label for="b3">$500 to $1,500</label>
+            <input type="radio" name="budget" id="b4" value="scale"><label for="b4">Over $1,500</label>
+          </div>
+        </fieldset>
+        <p class="suggest" id="suggest" aria-live="polite">Choose one and we will point you to the plan that fits.</p>
+      </div>
     </div>
   </section>
 
   <!-- PLANS -->
-  <section id="plans" aria-labelledby="plan-title" style="padding-top:0">
+  <section id="plans" aria-labelledby="plan-title">
     <div class="wrap">
       <p class="eb">Plans · Three ways in</p>
       <h2 id="plan-title">A plan for <em class="s">every budget.</em></h2>
       <div class="plans">
         <article class="plan" id="plan-starter" aria-labelledby="p1">
           <span class="tab you">Suggested for you</span>
-          <div class="num" aria-hidden="true">01</div>
           <h3 id="p1">Starter</h3>
           <p class="price" data-sample>$000 one time</p>
           <p class="sample">Sample price, to confirm</p>
@@ -373,7 +369,6 @@ footer ul a:hover{color:var(--light)}
         <article class="plan featured" id="plan-growth" aria-labelledby="p2">
           <span class="tab rec">Recommended</span>
           <span class="tab you">Suggested for you</span>
-          <div class="num" aria-hidden="true">02</div>
           <h3 id="p2">Growth</h3>
           <p class="price" data-sample>$000 per month</p>
           <p class="sample">Sample price, to confirm</p>
@@ -385,7 +380,6 @@ footer ul a:hover{color:var(--light)}
         </article>
         <article class="plan" id="plan-scale" aria-labelledby="p3">
           <span class="tab you">Suggested for you</span>
-          <div class="num" aria-hidden="true">03</div>
           <h3 id="p3">Scale</h3>
           <p class="price" data-sample>$000 per month</p>
           <p class="sample">Sample price, to confirm</p>
@@ -406,7 +400,6 @@ footer ul a:hover{color:var(--light)}
   <!-- FOUNDER -->
   <section class="dark" aria-labelledby="about-title">
     <div class="wrap">
-      <p class="eb">Who you work with</p>
       <h2 id="about-title">Big business capabilities. <em class="s">Small business pricing.</em></h2>
       <p class="sub" style="color:var(--light);font-weight:700">Start where you are. Grow at your own pace. I'll be there as you scale.</p>
       <div class="about">
@@ -428,7 +421,6 @@ footer ul a:hover{color:var(--light)}
   <!-- STANDARDS -->
   <section aria-labelledby="std-title">
     <div class="wrap">
-      <p class="eb">With every build</p>
       <h2 id="std-title">The parts most sites skip, <em class="s">built in.</em></h2>
       <div class="box">
         <div><p class="lb">01 · Accessibility</p><p class="tx">Built to WCAG 2.2 AA, so every customer can read your site and book, including people using screen readers or keyboards.</p></div>
@@ -442,7 +434,6 @@ footer ul a:hover{color:var(--light)}
   <!-- FAQ -->
   <section id="faq" aria-labelledby="faq-title" style="padding-top:0">
     <div class="wrap">
-      <p class="eb">Owner questions</p>
       <h2 id="faq-title">What owners want to know <em class="s">upfront.</em></h2>
       <div class="faq">
         <details><summary><span>Do I need a website before running ads?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">Usually, yes. Ads send people somewhere, and a clear site with easy booking is what turns a click into a client. If you already have a site, we review it first and tell you whether it is ready.</p></details>
@@ -504,6 +495,16 @@ footer ul a:hover{color:var(--light)}
 
 <script>
 {
+
+  document.documentElement.classList.add('js');
+  const revealEls = document.querySelectorAll('main section:not(.hero) .wrap');
+  revealEls.forEach(el => el.classList.add('reveal'));
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    revealEls.forEach(el => revealObserver.observe(el));
+  } else { revealEls.forEach(el => el.classList.add('in')); }
   const mb = document.querySelector('.menu-btn'), nav = document.getElementById('main-nav');
   const closeNav = () => { nav.classList.remove('open'); mb.setAttribute('aria-expanded','false'); };
   mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); });
