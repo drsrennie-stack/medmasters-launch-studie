@@ -53,6 +53,8 @@ Skip link, wordmark, menu button (narrow screens), nav links, header consult but
 
 Not yet tested with a screen reader. Structure checked in code. Recommended before launch: VoiceOver on macOS Safari and NVDA on Windows Firefox.
 
+Update (Dec 12, Better Together messaging): new section #better-together uses existing tokens only (charcoal and grey on white, oxblood labels and italic tagline 7.66:1, oxblood icons as decoration with aria-hidden). New nav and footer links use target="_top". New form option is a native select option. No new color pairs.
+
 ## 6. Known limitations and remediation plan
 
 1. Prices are `$000` placeholders and the budget cutoffs ($500, $1,500) are samples. Confirm before launch.

@@ -165,6 +165,14 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .plan .btn{align-self:stretch}
 @media(max-width:960px){.plans{grid-template-columns:minmax(0,1fr);gap:28px}}
 .notes{margin-top:26px;display:grid;gap:8px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
+.duo>div{padding:28px 32px 0 0}
+.duo>div+div{padding:28px 0 0 32px;border-left:1px solid var(--line)}
+.duo .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
+.duo p{margin:0}
+@media(max-width:680px){.duo{grid-template-columns:minmax(0,1fr)}.duo>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:28px}}
+.line{font:500 italic clamp(20px,2.4vw,24px)/1.35 'Cormorant Garamond',Georgia,serif;color:var(--ox);margin:40px 0 0}
+#better-together .ctas{margin-top:40px}
 .notes p{margin:0;font-size:15px}
 .notes a{color:var(--ox);font-weight:700;text-underline-offset:3px}
 
@@ -261,9 +269,10 @@ footer ul a:hover{color:var(--light)}
       <ul>
         <li><a href="#services" target="_top">Services</a></li>
         <li><a href="#process" target="_top">Approach</a></li>
+        <li><a href="#better-together" target="_top">Better Together</a></li>
         <li><a href="#plans" target="_top">Plans</a></li>
         <li><a href="#faq" target="_top">FAQ</a></li>
-        <li><a class="btn gold" href="#contact" target="_top">Free consult</a></li>
+        <li><a class="btn gold" href="#contact" target="_top">Let's talk</a></li>
       </ul>
     </nav>
   </div>
@@ -273,13 +282,13 @@ footer ul a:hover{color:var(--light)}
   <!-- HERO -->
   <section class="hero dark" id="top" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="eb">Websites &amp; marketing for local businesses and clinics</p>
+      <p class="eb">Your growth partner for local businesses and clinics</p>
       <h1 id="hero-title">Launch it right. <em class="s">Then scale it.</em></h1>
-      <p class="sub">We build your website and booking, then run the monthly marketing that keeps your calendar full. Start with what your budget allows today and grow from there.</p>
+      <p class="sub">You may own a small business, but you don't have to build it alone. We build your website and booking with you, then plan and run the monthly marketing side by side as you grow.</p>
       <hr class="rule">
       <div class="ctas">
-        <a class="btn ox" href="#contact" target="_top">Book a free consult</a>
-        <a class="btn gold" href="#plans" target="_top">View plans</a>
+        <a class="btn ox" href="#contact" target="_top">Let's talk about your business</a>
+        <a class="btn gold" href="#process" target="_top">Find your starting point</a>
       </div>
     </div>
     <svg class="arc" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="arc-t">
@@ -299,13 +308,14 @@ footer ul a:hover{color:var(--light)}
   <section id="services" aria-labelledby="svc-title">
     <div class="wrap">
       <h2 id="svc-title">Everything between a new idea and a <em class="s">full calendar.</em></h2>
-      <p class="sub">Built for brick-and-mortar businesses and clinics: practices, med spas, salons, studios and local shops. Other businesses are welcome too.</p>
+      <p class="sub">Built for brick-and-mortar businesses and clinics: practices, med spas, salons, studios and local shops. Other businesses are welcome too. Nothing here is a fixed package. We choose the pieces that fit your business now and add more as your needs change.</p>
       <ol class="rows">
-        <li><div class="num" aria-hidden="true">01</div><h3>Website design and build.</h3><p>A polished, mobile-ready site on Kajabi or simple hosting. Clear service pages, a team page, your brand colors, and accessibility built in from day one.</p></li>
+        <li><div class="num" aria-hidden="true">01</div><h3>Website design and build.</h3><p>A polished, mobile-ready site on Kajabi or simple hosting, shaped around your input. Clear service pages, a team page, your brand colors, and accessibility built in from day one.</p></li>
         <li><div class="num" aria-hidden="true">02</div><h3>Online booking, connected.</h3><p>Your scheduling system linked to every Book button, with confirmation and thank-you pages so clients know what happens next.</p></li>
         <li><div class="num" aria-hidden="true">03</div><h3>Launch campaigns.</h3><p>Waitlist pages, founding-client offers, launch events with RSVP and invite-a-friend pages, so you open with people already lined up.</p></li>
-        <li><div class="num" aria-hidden="true">04</div><h3>Monthly marketing campaigns.</h3><p>The heart of the studio. A new campaign every month: paid ads aimed at local customers most likely to book, seasonal offers, fresh graphics and copy, and tracking so you see what each dollar brings in.</p></li>
-        <li><div class="num" aria-hidden="true">05</div><h3>Reporting and growth.</h3><p>A plain-language report and check-in each month, plus site updates as your services change. When something works, we put more behind it.</p></li>
+        <li><div class="num" aria-hidden="true">04</div><h3>Monthly marketing campaigns.</h3><p>The heart of the studio. We plan a new campaign together every month: paid ads aimed at local customers most likely to book, seasonal offers, fresh graphics and copy, and tracking so you see what each dollar brings in.</p></li>
+        <li><div class="num" aria-hidden="true">05</div><h3>Reporting and growth, together.</h3><p>A plain-language report and a check-in each month where we review results side by side and agree on next steps. When something works, we put more behind it. When it doesn't, we adjust.</p></li>
+        <li><div class="num" aria-hidden="true">06</div><h3>Online courses that build a following.</h3><p>A custom build, designed by a Learning Architect. Turn what you know into a free mini-course that brings in new leads, or a paid course that earns while you work. Built on Kajabi or your own platform, ready to promote with your campaigns.</p></li>
       </ol>
     </div>
   </section>
@@ -314,7 +324,8 @@ footer ul a:hover{color:var(--light)}
   <section id="process" class="dark" aria-labelledby="prin-title">
     <div class="wrap">
       <p class="eb">How we work</p>
-      <h2 id="prin-title">Affordable, <em class="s">never cheap.</em></h2>
+      <h2 id="prin-title">A partner for <em class="s">every stage.</em></h2>
+      <p class="sub">You won't be handed a package and left to figure it out. We start with what you need, decide together what comes next, and expand your marketing as your business grows.</p>
       <div class="prin">
         <div>
           <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 42V24M24 24c0-8 6-12 14-12 0 8-6 12-14 12zM24 30c0-6-5-9-11-9 0 6 5 9 11 9zM16 42h16"/></svg>
@@ -344,7 +355,49 @@ footer ul a:hover{color:var(--light)}
             <input type="radio" name="budget" id="b4" value="scale"><label for="b4">Over $1,500</label>
           </div>
         </fieldset>
-        <p class="suggest" id="suggest" aria-live="polite">Choose one and we will point you to the plan that fits.</p>
+        <p class="suggest" id="suggest" aria-live="polite">Find your starting point. Choose one and we'll suggest where to begin, then shape the details together.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BETTER TOGETHER -->
+  <section id="better-together" aria-labelledby="bt-title">
+    <div class="wrap">
+      <p class="eb">Better Together · Our philosophy and signature program</p>
+      <h2 id="bt-title">Better <em class="s">Together.</em></h2>
+      <p class="sub" style="color:var(--navy);font-weight:700">Partnership. Collaboration. Shared success.</p>
+      <p class="sub">The strongest business relationships are built on mutual investment, trust and collaboration. Better Together is how we work with every client, from the earliest stages of your business through its growth and expansion. It is also our signature program for flexible pricing and collaborative growth.</p>
+      <div class="prin">
+        <div>
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M4 20l8-8h8l4 3 4-3h8l8 8M10 18l12 12a3 3 0 0 0 4-4M18 26l6 6a3 3 0 0 0 4-4l-6-6M24 32l2 2a3 3 0 0 0 4-4M38 18l-8 8"/></svg>
+          <h3>Partner.</h3>
+          <p>Your vision becomes our shared objective.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="17" cy="16" r="6"/><circle cx="32" cy="16" r="6"/><path d="M5 38c0-7 5-12 12-12s12 5 12 12M27 27c1-.6 3-1 5-1 7 0 11 5 11 12"/></svg>
+          <h3>Collaborate.</h3>
+          <p>Your expertise meets our capabilities.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 34l12-12 8 8 16-16M30 14h12v12"/></svg>
+          <h3>Grow.</h3>
+          <p>Our partnership evolves with your business.</p>
+        </div>
+      </div>
+      <div class="box">
+        <div><p class="lb">01 · Flexible payments</p><p class="tx">Payment arrangements that fit your cash flow, when appropriate, so professional work never puts unnecessary pressure on your business.</p></div>
+        <div><p class="lb">02 · Growth-aligned pricing</p><p class="tx">Pricing that starts where you are and expands only as your business and your needs grow.</p></div>
+        <div><p class="lb">03 · Shared goals</p><p class="tx">We set marketing objectives together, track them openly and share responsibility for working toward them.</p></div>
+        <div><p class="lb">04 · Built to last</p><p class="tx">A lasting professional relationship, not a one-time project. We solve problems and measure progress as a team.</p></div>
+      </div>
+      <div class="duo">
+        <div><p class="lb">You bring</p><p>Your passion, your expertise and your commitment to your customers.</p></div>
+        <div><p class="lb">I bring</p><p>Creative design, technology, marketing and strategic support.</p></div>
+      </div>
+      <p class="line">Your vision. My expertise. Better Together.</p>
+      <blockquote class="sig"><p>When we invest in each other's success, <em class="s">we're better together.</em></p></blockquote>
+      <div class="ctas">
+        <a class="btn ox" href="#contact" target="_top" data-plan="Better Together">Ask about Better Together</a>
       </div>
     </div>
   </section>
@@ -352,8 +405,9 @@ footer ul a:hover{color:var(--light)}
   <!-- PLANS -->
   <section id="plans" aria-labelledby="plan-title">
     <div class="wrap">
-      <p class="eb">Plans · Three ways in</p>
-      <h2 id="plan-title">A plan for <em class="s">every budget.</em></h2>
+      <p class="eb">Plans · Find your starting point</p>
+      <h2 id="plan-title">A starting point for <em class="s">every budget.</em></h2>
+      <p class="sub">These are starting points, not boxes. Every plan is shaped around your business, and you can add, change or pause services as your needs evolve. Even the smallest budget is welcome here.</p>
       <div class="plans">
         <article class="plan" id="plan-starter" aria-labelledby="p1">
           <span class="tab you">Suggested for you</span>
@@ -387,12 +441,14 @@ footer ul a:hover{color:var(--light)}
           <div class="div"></div>
           <p class="inc">Includes</p>
           <ul><li>Everything in Growth</li><li>Multiple campaigns each month</li><li>Ads on multiple platforms</li><li>Event and RSVP campaigns</li><li>Priority support, quarterly planning</li></ul>
-          <a class="btn nv" href="#contact" target="_top" data-plan="Scale">Schedule a fit call</a>
+          <a class="btn nv" href="#contact" target="_top" data-plan="Scale">Let's plan your growth</a>
         </article>
       </div>
       <div class="notes">
+        <p><strong>Custom builds.</strong> Online courses and other learning experiences are designed around your audience and quoted individually. <a href="#contact" target="_top">Ask about a custom build</a>.</p>
         <p><strong>About ad spend.</strong> Your ad budget is paid directly to the ad platform and is separate from plan fees.</p>
-        <p><strong>Not sure where to start?</strong> <a href="#contact" target="_top">Book a free consult</a> and we will recommend the smallest plan that gets you to your next goal.</p>
+        <p><strong>Flexible payments.</strong> Through <a href="#better-together" target="_top">Better Together</a>, we can talk through payment arrangements and growth-aligned pricing when appropriate.</p>
+        <p><strong>Not sure where to start?</strong> <a href="#contact" target="_top">Let's talk about your business</a> and find the smallest step that moves you toward your next goal.</p>
       </div>
     </div>
   </section>
@@ -401,18 +457,18 @@ footer ul a:hover{color:var(--light)}
   <section class="dark" aria-labelledby="about-title">
     <div class="wrap">
       <h2 id="about-title">Big business capabilities. <em class="s">Small business pricing.</em></h2>
-      <p class="sub" style="color:var(--light);font-weight:700">Start where you are. Grow at your own pace. I'll be there as you scale.</p>
+      <p class="sub" style="color:var(--light);font-weight:700">Built on partnership. Driven by collaboration.</p>
       <div class="about">
         <img src="sharilyn.jpg" width="220" height="310" alt="Dr. Sharilyn Rennie">
         <div>
-          <p>I'm Dr. Sharilyn Rennie, founder and Learning Architect of MedMasters Collaborative and the Small Business Launch Studio.</p>
-          <p>I believe every small business deserves access to professional design, modern technology and strategic marketing, regardless of its size or budget. I created the Small Business Launch Studio to make that possible.</p>
-          <p>Whether you're starting with a limited budget, building your first website or growing an established business, we'll create a solution that makes sense for where you are today and where you want to go tomorrow.</p>
-          <p>From website design and online booking to social media marketing, paid advertising and intelligent business automation, your services can evolve as your business grows. Your investment reflects what you actually need at each stage, not a predetermined package that stretches your budget unnecessarily.</p>
-          <p>You don't need to invest in everything at once. We'll start with what matters most, build a strong foundation and expand strategically as your business grows.</p>
-          <p>You'll work directly with me, with personalized attention, transparent pricing and a shared commitment to your success.</p>
+          <p>Great businesses aren't built alone.</p>
+          <p>I'm Dr. Sharilyn Rennie, founder and Learning Architect of MedMasters Collaborative and the Small Business Launch Studio. I believe professional design, technology and marketing should be accessible to every business, regardless of its size or budget.</p>
+          <p>My approach is different. Rather than simply providing services, I work alongside you to understand your business, your challenges and your vision for the future.</p>
+          <p>We'll start with what you need and what you can afford. As your business grows, our partnership grows with you.</p>
+          <p>From custom websites and online booking to strategic marketing, customer engagement and business automation, we'll build the right solutions at the right time.</p>
+          <p>No unnecessary services. No pressure to spend beyond your means. Just thoughtful strategy, transparent pricing and a collaborative approach to building your business. You'll work directly with me, every step of the way.</p>
           <hr class="rule">
-          <p class="close">I'm not just here to help you launch. <em class="s">I'm here to help you grow.</em></p>
+          <p class="close">Start where you are. Grow at your own pace. <em class="s">I'll be there as you scale.</em></p>
         </div>
       </div>
     </div>
@@ -422,6 +478,7 @@ footer ul a:hover{color:var(--light)}
   <section aria-labelledby="std-title">
     <div class="wrap">
       <h2 id="std-title">The parts most sites skip, <em class="s">built in.</em></h2>
+      <p class="sub">The same standards apply whether we start with one landing page or a full campaign.</p>
       <div class="box">
         <div><p class="lb">01 · Accessibility</p><p class="tx">Built to WCAG 2.2 AA, so every customer can read your site and book, including people using screen readers or keyboards.</p></div>
         <div><p class="lb">02 · Every screen</p><p class="tx">Designed for phones first, where most customers will find you, then scaled up for tablets and desktops.</p></div>
@@ -436,12 +493,14 @@ footer ul a:hover{color:var(--light)}
     <div class="wrap">
       <h2 id="faq-title">What owners want to know <em class="s">upfront.</em></h2>
       <div class="faq">
-        <details><summary><span>Do I need a website before running ads?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">Usually, yes. Ads send people somewhere, and a clear site with easy booking is what turns a click into a client. If you already have a site, we review it first and tell you whether it is ready.</p></details>
+        <details><summary><span>Do I need a full website before running ads?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">No. A single landing page built for your offer, with one clear way to book, is often all an ad needs, and it can outperform a busy full site. Some ad platforms can even collect leads through a form or message without any page. A full website still helps over time, for search and for customers who want to look around first. We will recommend what fits your budget.</p></details>
         <details><summary><span>Is ad spend included in the plan price?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">No. Plan fees cover design and management. Your ad budget is paid directly to the ad platform, so you see exactly what was spent and you control the amount.</p></details>
         <details><summary><span>Do you only work with clinics and local businesses?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">No. That is where we focus, because they depend on local customers booking appointments or walking in. We work with other businesses too, and the consult will tell us quickly whether we are a good fit.</p></details>
-        <details><summary><span>Can I start small and upgrade later?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">Yes. Many businesses start with Starter, then move to Growth once the site is live and the first campaign shows what works.</p></details>
+        <details><summary><span>Can I start small and grow later?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">Yes. That is how we prefer to work. Many businesses start with Starter, then add monthly marketing once the site is live and the first campaign shows what works. We decide each next step together.</p></details>
+        <details><summary><span>What is Better Together?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">It is our philosophy and our signature program. Every client works with us as a partner, and Better Together also makes room for flexible payment arrangements and growth-aligned pricing when appropriate, so professional work stays within reach as your business grows.</p></details>
+        <details><summary><span>Can you guarantee results?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">No honest marketer can guarantee sales or revenue. What we commit to is shared goals set together, honest tracking, a monthly review of what is working, and adjusting the plan with you when something isn't.</p></details>
         <details><summary><span>Can you connect my booking system?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">Yes. We link your existing scheduling tool to every Book button on your site and set up the confirmation pages. If you do not have one yet, we will help you choose.</p></details>
-        <details><summary><span>Do I need any technical skills?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">None. You bring what you know about your business and your customers. We handle the build, the setup and the updates.</p></details>
+        <details><summary><span>Do I need any technical skills?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">None. You bring what you know about your business and your customers. We handle the build, the setup and the updates, and we make the big decisions together.</p></details>
         <details><summary><span>How will I know it is working?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">You get a plain-language report showing what was spent, how many people clicked, and how many booked or reached out. We walk through it together on a check-in call.</p></details>
       </div>
     </div>
@@ -450,14 +509,14 @@ footer ul a:hover{color:var(--light)}
   <!-- FINAL CTA -->
   <section id="contact" class="dark" aria-labelledby="contact-title">
     <div class="wrap">
-      <p class="eb">Free consult</p>
-      <h2 id="contact-title">Tell us about your business. <em class="s">We'll map the launch.</em></h2>
-      <p class="sub">A short call to learn where you are, where you want to be, and what you can spend. You leave with a recommended plan.</p>
+      <p class="eb">Free consult · Let's talk</p>
+      <h2 id="contact-title">Let's build something <em class="s">together.</em></h2>
+      <p class="sub">Let's talk about your business. A relaxed first conversation about where you are, where you want to go, and what feels comfortable to invest. Together, we'll find your starting point.</p>
       <h3 style="color:#fff;margin-top:44px">What happens next</h3>
       <ol class="bens">
-        <li><p class="lb">01 · You reach out</p><p>Send the form below. Tell us a little about your business and what you want to change.</p></li>
-        <li><p class="lb">02 · We talk</p><p>A short call about your customers, your current site and booking, and your budget.</p></li>
-        <li><p class="lb">03 · You get your plan</p><p>A recommended plan with clear first steps. You decide if and when to start.</p></li>
+        <li><p class="lb">01 · You reach out</p><p>Send the form below. Tell me a little about your business and what you hope to change.</p></li>
+        <li><p class="lb">02 · We get to know each other</p><p>A conversation about your customers, your goals, your current site and booking, and your budget.</p></li>
+        <li><p class="lb">03 · We plan together</p><p>We map your starting point and what could come next. You decide if and when to begin, with no pressure.</p></li>
       </ol>
       <form id="consult" novalidate aria-describedby="fnote">
         <p class="fnote" id="fnote">Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
@@ -467,11 +526,11 @@ footer ul a:hover{color:var(--light)}
         </div>
         <div class="row">
           <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true"></div>
-          <div class="field"><label for="f-plan">Plan</label><select id="f-plan" name="plan"><option value="">Not sure yet</option><option>Starter</option><option>Growth</option><option>Scale</option></select></div>
+          <div class="field"><label for="f-plan">Plan</label><select id="f-plan" name="plan"><option value="">Not sure yet</option><option>Starter</option><option>Growth</option><option>Scale</option><option>Custom build: online course</option><option value="Better Together">Better Together (flexible arrangement)</option></select></div>
         </div>
         <div class="field"><label for="f-site">Current website</label><input id="f-site" name="website" type="url" autocomplete="url" aria-describedby="f-site-hint"><span class="hint" id="f-site-hint">Optional. Include https://</span></div>
-        <div class="field"><label for="f-msg">What do you need help with?</label><textarea id="f-msg" name="message"></textarea></div>
-        <button class="btn ox" type="submit">Request my consult</button>
+        <div class="field"><label for="f-msg">Tell me about your business and your goals</label><textarea id="f-msg" name="message"></textarea></div>
+        <button class="btn ox" type="submit">Start the conversation</button>
         <p id="form-status" role="status" aria-live="polite"></p>
         <p class="priv">Your details are used only to reply to you and are never sold.</p>
       </form>
@@ -485,6 +544,7 @@ footer ul a:hover{color:var(--light)}
     <nav aria-label="Footer">
       <ul>
         <li><a href="#services" target="_top">Services</a></li>
+        <li><a href="#better-together" target="_top">Better Together</a></li>
         <li><a href="#plans" target="_top">Plans</a></li>
         <li><a href="#contact" target="_top">Contact</a></li>
         <li><a href="https://www.medmasterscollaborative.com/" target="_top">MedMasters</a></li>
