@@ -581,8 +581,8 @@ footer ul a:hover{color:var(--light)}
 
       <!-- PRICE ESTIMATOR (prices come from the PRICING block) -->
       <div class="calc" id="estimate" role="region" aria-labelledby="calc-title">
-        <h3 class="ph" id="calc-title">Estimate your monthly cost</h3>
-        <p class="fine" style="margin-top:8px">Pick what you need and slide to see an approximate monthly payment. Starting prices only. Your final quote comes after your consult.</p>
+        <h3 class="ph" id="calc-title">Ballpark your monthly cost</h3>
+        <p class="fine" style="margin-top:8px">Pick what you need and slide to see a ballpark monthly figure. <strong class="k">This is not a quote.</strong> It uses starting prices only, and your actual price is set after your consult.</p>
         <div class="calc-grid">
           <div class="calc-in">
             <fieldset>
@@ -616,7 +616,7 @@ footer ul a:hover{color:var(--light)}
             </div>
           </div>
           <div class="calc-out" aria-live="polite" id="c-out">
-            <p class="lb">Your estimate</p>
+            <p class="lb">Your ballpark figure (not a quote)</p>
             <div id="c-result"></div>
           </div>
         </div>
@@ -801,14 +801,14 @@ const PRICING = {
       rows += '<div class="ln big"><dt>' + (webPrice && planPrice ? 'Studio fees, first month' : webPrice ? 'Studio fee' : 'Studio fees') + '</dt><dd>' + money(first) + '<small>' + (webPrice && !planPrice ? 'one time' : webPrice ? 'then ' + money(planPrice) + ' a month' : 'a month') + '</small></dd></div>';
     }
     if (ad) rows += '<div class="ln"><dt>Ad spend, always extra, paid to the platform</dt><dd>+ ' + money(ad) + '<small>a month</small></dd></div>';
-    let note = 'Estimate only, based on starting prices. Not a quote, and not a promise of results.';
+    let note = 'Ballpark figure only, based on starting prices. This is not a quote or a promise of results. Your actual price is set after your consult.';
     if (ad && (plan === '0' || plan === 'establish' || plan === 'grow')) note = 'Ad management is included in Accelerate and Scale. ' + note;
-    out.innerHTML = rows ? '<dl>' + rows + '</dl><p class="note">' + note + '</p><a class="btn ox" href="#contact" target="_top" data-kajabi="kajabi-consult" id="c-cta">Talk through this estimate</a>'
+    out.innerHTML = rows ? '<dl>' + rows + '</dl><p class="note">' + note + '</p><a class="btn ox" href="#contact" target="_top" data-kajabi="kajabi-consult" id="c-cta">Talk through these numbers</a>'
                          : '<p class="note" style="margin:0;font-size:15px">Choose a website, a monthly plan, or both to see your estimate.</p>';
     const cta = $('c-cta');
     if (cta) cta.addEventListener('click', () => {
       const f = $('f-msg');
-      if (f && !f.value) f.value = 'My estimate: ' + (webPrice ? names[web] + (m > 1 ? ' over ' + m + ' months' : ', paid in full') : 'no website') + '; ' + (planPrice ? names[plan] + ' marketing' : 'no monthly plan') + '; ad budget ' + (ad ? money(ad) + ' a month' : 'none') + '.';
+      if (f && !f.value) f.value = 'My ballpark from the calculator: ' + (webPrice ? names[web] + (m > 1 ? ' over ' + m + ' months' : ', paid in full') : 'no website') + '; ' + (planPrice ? names[plan] + ' marketing' : 'no monthly plan') + '; ad budget ' + (ad ? money(ad) + ' a month' : 'none') + '.';
     });
   }
   document.querySelectorAll('input[name="c-web"],input[name="c-plan"]').forEach(r => r.addEventListener('change', calc));
