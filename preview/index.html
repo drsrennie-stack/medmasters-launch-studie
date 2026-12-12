@@ -81,17 +81,17 @@ section{padding:clamp(88px,12vw,152px) 0}
 header.site{position:sticky;top:0;z-index:50;background:#fff;color:var(--navy);border-bottom:0;box-shadow:0 1px 0 rgba(0,0,0,.06)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:80px}
 .mark{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1}
-.mark b{font:600 26px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:var(--navy)}
+.mark b{white-space:nowrap;font:600 26px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:var(--navy)}
 .mark span{font:700 12px/1 var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--ox);margin-top:10px}
 @media(max-width:520px){.mark b{font-size:18px;letter-spacing:.22em}.mark span{font-size:10px}}
 nav ul{list-style:none;display:flex;align-items:center;gap:4px;margin:0;padding:0}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;font:700 12px var(--f);letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;text-decoration:none;color:var(--navy)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;font:700 12px var(--f);letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;text-decoration:none;color:var(--navy)}
 nav a:hover{color:var(--ox)}
 nav .btn{min-height:44px;padding:0 20px;margin-left:10px;font-size:12px;white-space:nowrap}
 header .btn.gold{border-color:var(--navy);color:var(--navy)}
 header .btn.gold:hover{background:var(--navy);color:#fff}
 .menu-btn{display:none;min-height:44px;padding:0 16px;background:#fff;border:1px solid var(--navy);border-radius:4px;color:var(--navy);font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-@media(max-width:1180px){
+@media(max-width:1300px){
   .menu-btn{display:inline-flex;align-items:center}
   nav.main{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none}
   nav.main.open{display:block}
@@ -120,7 +120,8 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
 .rows li{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.2fr);gap:12px 40px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line)}
 .rows h3{font-size:21px;padding-top:6px}
 .rows p{margin:0;color:var(--grey);padding-top:6px}
-.rows strong.k{color:var(--ox);font-weight:700}
+strong.k{color:var(--ox);font-weight:700}
+.dark strong.k{color:var(--champ)}
 @media(max-width:860px){.rows li{grid-template-columns:84px minmax(0,1fr)}.rows p{grid-column:2}.rows .num{font-size:40px}}
 
 /* columns with vertical hairlines (MedMasters "where the work breaks down") */
@@ -297,8 +298,8 @@ footer ul a:hover{color:var(--light)}
         <li><a href="#services" target="_top">Services</a></li>
         <li><a href="#better-together" target="_top">Better Together</a></li>
         <li><a href="#plans" target="_top">Pricing</a></li>
+        <li><a href="case-studies/" target="_top">Case studies</a></li>
         <li><a href="#founding" target="_top">Founding partners</a></li>
-        <li><a href="#faq" target="_top">FAQ</a></li>
         <li><a class="btn gold" href="#contact" target="_top">Let's talk</a></li>
       </ul>
     </nav>
@@ -398,7 +399,7 @@ footer ul a:hover{color:var(--light)}
       <p class="eb">Better Together · Our philosophy and signature program</p>
       <h2 id="bt-title">Better <em class="s">Together.</em></h2>
       <p class="sub" style="color:var(--navy);font-weight:700">Partnership. Collaboration. Shared success.</p>
-      <p class="sub">Better Together is how we work with every client. It is also an optional arrangement for owners who want to grow but can't buy everything they need upfront. It isn't another tier. It's a way to make professional work fit your business, with terms we set together in your consult.</p>
+      <p class="sub">Better Together is how we work with every client. It is also <strong class="k">an optional arrangement for owners who want to grow</strong> but can't buy everything they need upfront. It isn't another tier. It's a way to make professional work fit your business, with terms we set together in your consult.</p>
       <div class="prin">
         <div>
           <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M4 20l8-8h8l4 3 4-3h8l8 8M10 18l12 12a3 3 0 0 0 4-4M18 26l6 6a3 3 0 0 0 4-4l-6-6M24 32l2 2a3 3 0 0 0 4-4M38 18l-8 8"/></svg>
@@ -417,8 +418,8 @@ footer ul a:hover{color:var(--light)}
         </div>
       </div>
       <div class="box">
-        <div><p class="lb">01 · Payment plans</p><p class="tx">A <span data-price="websites.essential">$750</span> website can be paid in full, in three payments of $250, or $150 down and six monthly payments of $100.</p></div>
-        <div><p class="lb">02 · Start smaller</p><p class="tx">Begin with the foundation you need today and add services in stages as your business grows.</p></div>
+        <div><p class="lb">01 · Payment plans</p><p class="tx">A <span data-price="websites.essential">$750</span> website can be paid in full, in three payments of $250, or <strong class="k">$150 down and six monthly payments of $100</strong>.</p></div>
+        <div><p class="lb">02 · Start smaller</p><p class="tx">Begin with the foundation you need today and <strong class="k">add services in stages</strong> as your business grows.</p></div>
         <div><p class="lb">03 · Growth-aligned options</p><p class="tx">For eligible businesses, pricing that grows with results. Every business is different, so terms are set in your consult, never one formula for everyone.</p></div>
         <div><p class="lb">04 · Partnership reviews</p><p class="tx">Reduced-fee arrangements are reviewed every 90 days so they stay fair and sustainable for both of us.</p></div>
       </div>
@@ -441,7 +442,7 @@ footer ul a:hover{color:var(--light)}
     <div class="wrap">
       <p class="eb">Pricing · Find your starting point</p>
       <h2 id="plan-title">A starting point for <em class="s">every budget.</em></h2>
-      <p class="sub">These are starting points, not boxes. Every plan is shaped around your business, and work beyond a plan's scope is always quoted and approved before it starts. Even the smallest budget is welcome here.</p>
+      <p class="sub"><strong class="k">These are starting points, not boxes.</strong> Every plan is shaped around your business, and work beyond a plan's scope is always quoted and approved before it starts. <strong class="k">Even the smallest budget is welcome here.</strong></p>
 
       <h3 class="ph">Websites</h3>
       <div class="plans four">
@@ -469,7 +470,7 @@ footer ul a:hover{color:var(--light)}
       <p class="fine">Website prices are one-time and depend on complexity, integrations and how much original content is needed. Payment plans are available through Better Together.</p>
 
       <h3 class="ph">Monthly marketing</h3>
-      <p class="fine" style="margin-top:0">No ad budget required. When you add paid ads, ad spend is paid directly to the platform, separate from studio fees.</p>
+      <p class="fine" style="margin-top:0"><strong class="k">No ad budget required.</strong> When you add paid ads, ad spend is paid directly to the platform, separate from studio fees.</p>
       <div class="plans four">
         <article class="plan" id="plan-establish" aria-labelledby="m1">
           <span class="tab you">Suggested for you</span>
@@ -526,7 +527,7 @@ footer ul a:hover{color:var(--light)}
     <div class="wrap">
       <p class="eb">Founding partners · <span data-spots>5</span> of 5 spots open</p>
       <h2 id="fp-title">Five founding partner spots. <em class="s">A 90-day pilot.</em></h2>
-      <p class="sub">I'm opening five Better Together founding partnerships to launch the studio. We'll work closely, measure everything, and shape the program together.</p>
+      <p class="sub">I'm opening five Better Together founding partnerships to launch the studio. We'll <strong class="k">work closely, measure everything</strong>, and shape the program together.</p>
       <div class="duo">
         <div><p class="lb">What you receive</p><ul><li>Introductory pilot pricing</li><li>Flexible payment terms</li><li>Close, hands-on collaboration</li><li>A voice in how Better Together grows</li></ul></div>
         <div><p class="lb">What I ask of you</p><ul><li>Take part in content and share posts</li><li>Respond to new inquiries promptly</li><li>Share results so we can measure progress</li><li>Honest feedback at 30, 60 and 90 days</li></ul></div>
@@ -563,10 +564,10 @@ footer ul a:hover{color:var(--light)}
       <h2 id="std-title">The parts most sites skip, <em class="s">built in.</em></h2>
       <p class="sub">The same standards apply whether we start with one landing page or a full campaign.</p>
       <div class="box">
-        <div><p class="lb">01 · Accessibility</p><p class="tx">Built to WCAG 2.2 AA, so every customer can read your site and book, including people using screen readers or keyboards.</p></div>
+        <div><p class="lb">01 · Accessibility</p><p class="tx">Built to WCAG 2.2 AA, so <strong class="k">every customer</strong> can read your site and book, including people using screen readers or keyboards.</p></div>
         <div><p class="lb">02 · Every screen</p><p class="tx">Designed for phones first, where most customers will find you, then scaled up for tablets and desktops.</p></div>
         <div><p class="lb">03 · Booking that works</p><p class="tx">Every Book button checked and pointed to the right place before launch, and again whenever something changes.</p></div>
-        <div><p class="lb">04 · Plain reports</p><p class="tx">What was spent, who clicked, and who booked, written in plain language and reviewed with you.</p></div>
+        <div><p class="lb">04 · Plain reports</p><p class="tx"><strong class="k">What was spent, who clicked, and who booked</strong>, written in plain language and reviewed with you.</p></div>
       </div>
     </div>
   </section>
@@ -633,6 +634,8 @@ footer ul a:hover{color:var(--light)}
         <li><a href="#better-together" target="_top">Better Together</a></li>
         <li><a href="#plans" target="_top">Pricing</a></li>
         <li><a href="#founding" target="_top">Founding partners</a></li>
+        <li><a href="case-studies/" target="_top">Case studies</a></li>
+        <li><a href="#faq" target="_top">FAQ</a></li>
         <li><a href="#contact" target="_top">Contact</a></li>
         <li><a href="https://www.medmasterscollaborative.com/" target="_top">MedMasters</a></li>
       </ul>
