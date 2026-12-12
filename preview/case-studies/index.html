@@ -274,6 +274,16 @@ footer ul a:hover{color:var(--light)}
 }
 
 /* case study page */
+.stats{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--dline)}
+.stats li{padding:28px 24px 0 0;display:flex;flex-direction:column;gap:6px}
+.stats li+li{padding-left:24px;border-left:1px solid var(--dline)}
+.stats .big{font:800 clamp(40px,5vw,60px)/1 var(--f);letter-spacing:-.02em;color:var(--light)}
+.stats .lab{font:700 12px var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.stats .chg{font-size:16px}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}.stats li:nth-child(3){padding-left:0;border-left:0}}
+.proof{margin:44px 0 0}
+.proof img{display:block;width:100%;height:auto;border-radius:4px}
+.proof figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
 .cs-hero{padding-bottom:72px}
 .snap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:36px auto 0;max-width:900px;text-align:left}
 .snap dt{font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--champ)}
@@ -288,6 +298,7 @@ footer ul a:hover{color:var(--light)}
 @media(max-width:720px){.shots{grid-template-columns:minmax(0,1fr)}}
 .duo h2{font-size:clamp(24px,3vw,32px)}
 strong.k{color:var(--ox);font-weight:700}
+.dark strong.k{color:var(--champ)}
 .fine{font-size:14px;color:var(--soft);margin-top:20px}
 .center{text-align:center}.center .ctas{justify-content:center}
 </style>
@@ -372,9 +383,15 @@ strong.k{color:var(--ox);font-weight:700}
   <section class="dark" aria-labelledby="res-title">
     <div class="wrap">
       <p class="eb">Results</p>
-      <h2 id="res-title">Campaign results</h2>
-      <!-- ADD AD RESULTS HERE: Facebook Ads Manager screenshots and the verified percentages Dr. Rennie approves. Do not publish until filled in. -->
-      <p class="sub">Ad results from Facebook Ads Manager will be added here.</p>
+      <h2 id="res-title">One week of paid social, <em class="s">by the numbers.</em></h2>
+      <p class="sub">Facebook and Instagram campaigns for Refinery, December 5 to 11, 2026. Each percentage compares that week with the week before.</p>
+      <ul class="stats">
+        <li><span class="big">3,183</span><span class="lab">Ad views</span><span class="chg"><strong class="k">Up 625%</strong></span></li>
+        <li><span class="big">1,801</span><span class="lab">People reached</span><span class="chg"><strong class="k">Up 441%</strong></span></li>
+        <li><span class="big">912</span><span class="lab">Post engagements</span><span class="chg"><strong class="k">Up 100%</strong></span></li>
+        <li><span class="big">86</span><span class="lab">Landing page visits</span><span class="chg"><strong class="k">Up 617%</strong></span></li>
+      </ul>
+      <figure class="proof"><img src="img/refinery-ads-results.jpg" alt="Meta Ads Manager summary for December 5 to 11, 2026: 3,183 views up 625.1 percent, 1,801 viewers up 440.8 percent, 912 post engagements up 100 percent, 86 landing page views up 616.7 percent." width="2045" height="200" loading="lazy"><figcaption>Source: Meta Ads Manager advertising summary.</figcaption></figure>
       <p class="fine">Results depend on each business, its market and its budget. Past results do not guarantee future results.</p>
     </div>
   </section>
