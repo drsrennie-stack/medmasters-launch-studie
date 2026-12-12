@@ -260,6 +260,8 @@ html.embedded .kajabi-cta{display:block}
 .calc-out dd small{display:block;font:500 12px var(--f);color:var(--soft)}
 .calc-out .big dd{font-size:30px}
 .calc-out .note{font-size:13px;color:var(--soft);margin:16px 0 0}
+.calc-out .note.grow{font-size:15px;color:var(--light);padding:14px 16px;border-left:3px solid var(--terra);background:rgba(255,255,255,.04)}
+.calc-out .note.grow strong{color:#fff}
 .calc-out .btn{margin-top:20px;width:100%}
 
 /* founder */
@@ -785,7 +787,7 @@ const PRICING = {
     $('c-ads-out').textContent = ad === 0 ? '$0 (no ads)' : money(ad) + ' a month';
     $('c-months-wrap').classList.toggle('off', web === '0');
     months.disabled = web === '0';
-    let rows = '';
+    let rows = '', growNote = '';
     if (webPrice) {
       const inst = webPrice / m;
       rows += '<div class="ln"><dt>' + names[web] + (m > 1 ? ', ' + m + ' payments' : ', paid in full') + '</dt><dd>' + money(inst) + (m > 1 ? '<small>a month for ' + m + ' months</small>' : '<small>one time</small>') + '</dd></div>';
@@ -800,10 +802,15 @@ const PRICING = {
     } else if (rows) {
       rows += '<div class="ln big"><dt>' + (webPrice && planPrice ? 'Studio fees, first month' : webPrice ? 'Studio fee' : 'Studio fees') + '</dt><dd>' + money(first) + '<small>' + (webPrice && !planPrice ? 'one time' : webPrice ? 'then ' + money(planPrice) + ' a month' : 'a month') + '</small></dd></div>';
     }
+    if (webPrice && m > 1) {
+      const order = ['establish','grow','accelerate','scale'];
+      const up = order.filter(k => num(PRICING.monthly[k]) > planPrice && num(PRICING.monthly[k]) <= first + 0.5).pop();
+      growNote = '<p class="note grow"><strong>Once your website is paid off</strong>, your monthly fee drops' + (planPrice ? ' to ' + money(planPrice) : '') + '. Or keep a similar budget and apply it to growth' + (up ? ', for example moving up to ' + names[up] + ' at ' + money(num(PRICING.monthly[up])) + ' a month.' : '.') + '</p>';
+    }
     if (ad) rows += '<div class="ln"><dt>Ad spend, always extra, paid to the platform</dt><dd>+ ' + money(ad) + '<small>a month</small></dd></div>';
     let note = 'Ballpark figure only, based on starting prices. This is not a quote or a promise of results. Your actual price is set after your consult. Marketing takes time: it can take up to 3 months to start seeing results.';
     if (ad && (plan === '0' || plan === 'establish' || plan === 'grow')) note = 'Ad management is included in Accelerate and Scale. ' + note;
-    out.innerHTML = rows ? '<dl>' + rows + '</dl><p class="note">' + note + '</p><a class="btn ox" href="#contact" target="_top" data-kajabi="kajabi-consult" id="c-cta">Talk through these numbers</a>'
+    out.innerHTML = rows ? '<dl>' + rows + '</dl>' + growNote + '<p class="note">' + note + '</p><a class="btn ox" href="#contact" target="_top" data-kajabi="kajabi-consult" id="c-cta">Talk through these numbers</a>'
                          : '<p class="note" style="margin:0;font-size:15px">Choose a website, a monthly plan, or both to see your estimate.</p>';
     const cta = $('c-cta');
     if (cta) cta.addEventListener('click', () => {
