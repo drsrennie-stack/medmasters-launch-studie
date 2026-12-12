@@ -203,7 +203,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .prin.four{grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0}
 .prin>li{padding:0 28px;border-left:1px solid var(--line)}
 .prin>li:first-child{padding-left:0;border-left:0}
-.dark .prin>li{border-color:var(--dline)}
+.dark .prin>li{border-color:rgba(173,77,63,.55)}
 @media(max-width:960px){.prin.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 0}.prin.four>li:nth-child(3){padding-left:0;border-left:0}}
 @media(max-width:600px){.prin.four{grid-template-columns:minmax(0,1fr);gap:28px}.prin.four>li{padding:24px 0 0;border-left:0;border-top:1px solid var(--dline)}.prin.four>li:first-child{border-top:0;padding-top:0}}
 .ph{font-size:24px;margin:72px 0 0}
@@ -295,7 +295,7 @@ html.embedded .kajabi-cta{display:block}
 .prin svg{width:44px;height:44px;fill:none;stroke:var(--ox);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
 .prin h3{font-size:21px;margin-bottom:10px}
 .dark .prin>div{border-color:var(--dline)}
-.dark .prin svg{stroke:var(--champ)}
+.dark .prin svg{stroke:var(--terra)}
 .dark .prin h3{color:#fff}
 .dark .prin p{color:var(--soft)}
 .dark .sig{border-top-color:var(--dline)}
@@ -362,6 +362,10 @@ footer ul a:hover{color:var(--light)}
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .plan:hover{transform:none}
 }
+
+footer .legal-foot{margin-top:24px;padding-top:20px;border-top:1px solid rgba(207,207,211,.18)}
+footer .legal-foot p{margin:0 0 8px;font-size:13px;line-height:1.6;color:var(--soft);max-width:none}
+footer .legal-foot a{color:var(--light);text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -613,7 +617,7 @@ footer ul a:hover{color:var(--light)}
       <!-- PRICE ESTIMATOR (prices come from the PRICING block) -->
       <div class="calc" id="estimate" role="region" aria-labelledby="calc-title">
         <h3 class="ph" id="calc-title">Ballpark your monthly cost</h3>
-        <p class="fine" style="margin-top:8px">Pick what you need and slide to see a ballpark monthly figure. <strong class="k">This is not a quote.</strong> It uses starting prices only, and your actual price is set after your consult.</p>
+        <p class="fine" style="margin-top:8px">Pick what you need and slide to see a ballpark monthly figure. <strong class="k">This is not a quote.</strong> It uses starting prices only, and your actual price is set after your consult. <a href="terms/#estimates" target="_top" style="color:var(--ox)">See terms</a>.</p>
         <div class="calc-grid">
           <div class="calc-in">
             <fieldset>
@@ -778,8 +782,13 @@ footer ul a:hover{color:var(--light)}
         <li><a href="#faq" target="_top">FAQ</a></li>
         <li><a href="#contact" target="_top">Contact</a></li>
         <li><a href="https://www.medmasterscollaborative.com/" target="_top">MedMasters</a></li>
+        <li><a href="terms/" target="_top">Terms</a></li>
       </ul>
     </nav>
+  </div>
+  <div class="wrap legal-foot">
+    <p>© 2026 MedMasters Collaborative, LLC. All rights reserved. Results vary, and no specific results are guaranteed. Prices shown are starting prices, not quotes.</p>
+    <p>Email preferences: every marketing email from Launch Studio includes an unsubscribe link. You can also unsubscribe anytime by emailing <a href="mailto:launchstudio@medmasterscollaborative.com?subject=Unsubscribe">launchstudio@medmasterscollaborative.com</a> with "Unsubscribe" in the subject. Your information is never sold. <a href="terms/#privacy" target="_top">Privacy</a> · <a href="terms/" target="_top">Terms and disclaimers</a></p>
   </div>
 </footer>
 

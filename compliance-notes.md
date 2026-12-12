@@ -85,3 +85,9 @@ Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
 - Result panel is aria-live="polite" so screen readers hear the updated estimate. Fully keyboard operable (Tab, arrow keys on radios and sliders). Focus ring 3px oxblood.
 - Contrast: white on oxblood #8B3A2E selected chips about 7.4:1 (AAA); light text on charcoal panel 16:1; oxblood #8B3A2E slider value text on white 7.66:1.
 - No horizontal overflow at 390px. Prices read from the PRICING settings block.
+
+## Update Dec 12, 2026: Refer a Business and Terms pages, footer legal line
+- New pages refer/ and terms/ reuse the site's tokens, skip link, landmarks, heading order, visible focus, reduced-motion rules and iframe height sender (ids medmasters-launch-studio-refer / -terms). No horizontal overflow at 390px.
+- Terms table of contents is a labeled nav ("On this page"). Light text on charcoal ~16:1; grey #4A4A4F on white ~8.9:1 (AAA).
+- Footer legal block on all pages: copyright, no-guarantee line, unsubscribe instructions, Privacy and Terms links. #CFCFD3 on charcoal ~11:1.
+- Approach band icons now maroon #AD4D3F on charcoal (3.2:1, passes 3:1 for non-text graphics).
