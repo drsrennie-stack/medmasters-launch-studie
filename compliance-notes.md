@@ -79,3 +79,9 @@ Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
 - Gold accents swapped for maroon at her request. Maroon #AD4D3F on charcoal is 3.2:1, so it is used only on the large italic heading accent (AA large text pass) and hairlines/underlines (non-text, 3:1 pass).
 - Eyebrow and column labels now light #F5F1E8 on charcoal (about 16:1, AAA). Key phrase is white bold with a maroon underline.
 - Button: white on oxblood #8B3A2E (about 7.4:1, AAA); hover terra #AD4D3F with white (about 5.6:1, AA).
+
+## Update Dec 12, 2026: Price estimator (Pricing section)
+- Native radio inputs (visually styled labels) and native range sliders, each with a visible label tied by for/id; slider values shown in <output> elements; hints linked via aria-describedby.
+- Result panel is aria-live="polite" so screen readers hear the updated estimate. Fully keyboard operable (Tab, arrow keys on radios and sliders). Focus ring 3px oxblood.
+- Contrast: white on oxblood #8B3A2E selected chips about 7.4:1 (AAA); light text on charcoal panel 16:1; oxblood #8B3A2E slider value text on white 7.66:1.
+- No horizontal overflow at 390px. Prices read from the PRICING settings block.

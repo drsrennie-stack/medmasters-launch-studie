@@ -232,6 +232,36 @@ html.embedded .kajabi-cta{display:block}
 .notes p{margin:0;font-size:15px}
 .notes a{color:var(--ox);font-weight:700;text-underline-offset:3px}
 
+
+/* price estimator */
+.calc{margin-top:16px;padding-top:8px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:28px;align-items:start}
+@media(max-width:900px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
+.calc-in fieldset{margin-bottom:28px}
+.calc-in legend,.slide label{font:700 16px var(--f);color:var(--navy);margin-bottom:12px;padding:0;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #BCBCC2;border-radius:4px;font:600 14px var(--f);color:var(--navy);background:#fff;cursor:pointer;transition:background 200ms ease,border-color 200ms ease,color 200ms ease}
+.opts label:hover{border-color:var(--ox);color:var(--ox)}
+.opts input:checked+label{background:var(--ox);border-color:var(--ox);color:#fff}
+.opts input:focus-visible+label{outline:3px solid var(--ox);outline-offset:3px}
+.slide{margin-bottom:28px}
+.slide output{color:var(--ox)}
+.slide input[type=range]{width:100%;accent-color:var(--ox);min-height:44px;cursor:pointer}
+.slide .hint{font-size:14px;color:var(--grey);margin:4px 0 0}
+.slide.off{opacity:.45}
+.calc-out{position:sticky;top:110px;background:var(--navy);color:var(--light);border-radius:6px;padding:30px 28px}
+.calc-out .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--light);margin:0 0 16px}
+.calc-out dl{margin:0}
+.calc-out .ln{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(173,77,63,.6)}
+.calc-out .ln:first-child{border-top:0;padding-top:0}
+.calc-out dt{color:var(--soft);font-size:15px}
+.calc-out dd{margin:0;font:800 22px/1.2 var(--f);color:#fff;white-space:nowrap;text-align:right}
+.calc-out dd small{display:block;font:500 12px var(--f);color:var(--soft)}
+.calc-out .big dd{font-size:30px}
+.calc-out .note{font-size:13px;color:var(--soft);margin:16px 0 0}
+.calc-out .btn{margin-top:20px;width:100%}
+
 /* founder */
 .about{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,4vw,48px);align-items:start;margin-top:44px}
 .about img{width:220px;height:auto;aspect-ratio:220/310;object-fit:cover;border-radius:2px}
@@ -548,6 +578,49 @@ footer ul a:hover{color:var(--light)}
         <p><strong>Flexible payments.</strong> Through <a href="#better-together" target="_top">Better Together</a>, we can talk through payment plans and growth-aligned options. Medical practices, clinics and med spas are always on a fixed monthly fee.</p>
         <p><strong>Not sure where to start?</strong> <a href="#contact" target="_top">Let's talk about your business</a> and find the smallest step that moves you toward your next goal.</p>
       </div>
+
+      <!-- PRICE ESTIMATOR (prices come from the PRICING block) -->
+      <div class="calc" id="estimate" role="region" aria-labelledby="calc-title">
+        <h3 class="ph" id="calc-title">Estimate your monthly cost</h3>
+        <p class="fine" style="margin-top:8px">Pick what you need and slide to see an approximate monthly payment. Starting prices only. Your final quote comes after your consult.</p>
+        <div class="calc-grid">
+          <div class="calc-in">
+            <fieldset>
+              <legend>1. Website</legend>
+              <div class="opts" id="c-web">
+                <input type="radio" name="c-web" id="cw0" value="0" checked><label for="cw0">None needed</label>
+                <input type="radio" name="c-web" id="cw1" value="landing"><label for="cw1">Landing page</label>
+                <input type="radio" name="c-web" id="cw2" value="essential"><label for="cw2">Essential website</label>
+                <input type="radio" name="c-web" id="cw3" value="expanded"><label for="cw3">Expanded website</label>
+              </div>
+            </fieldset>
+            <div class="slide" id="c-months-wrap">
+              <label for="c-months">2. Spread the website over <output id="c-months-out" for="c-months">1 month</output></label>
+              <input type="range" id="c-months" min="1" max="6" step="1" value="1" aria-describedby="c-months-hint">
+              <p class="hint" id="c-months-hint">1 month means paying in full. Longer payment plans are available through Better Together.</p>
+            </div>
+            <fieldset>
+              <legend>3. Monthly marketing</legend>
+              <div class="opts" id="c-plan">
+                <input type="radio" name="c-plan" id="cp0" value="0" checked><label for="cp0">None for now</label>
+                <input type="radio" name="c-plan" id="cp1" value="establish"><label for="cp1">Establish</label>
+                <input type="radio" name="c-plan" id="cp2" value="grow"><label for="cp2">Grow</label>
+                <input type="radio" name="c-plan" id="cp3" value="accelerate"><label for="cp3">Accelerate</label>
+                <input type="radio" name="c-plan" id="cp4" value="scale"><label for="cp4">Scale</label>
+              </div>
+            </fieldset>
+            <div class="slide">
+              <label for="c-ads">4. Monthly ad budget: <output id="c-ads-out" for="c-ads">$0</output></label>
+              <input type="range" id="c-ads" min="0" max="1500" step="25" value="0" aria-describedby="c-ads-hint">
+              <p class="hint" id="c-ads-hint"><strong class="k">Ad spend is always extra.</strong> You pay it directly to the ad platform (like Meta or Google). It is never part of studio fees, and no ad budget is needed to start.</p>
+            </div>
+          </div>
+          <div class="calc-out" aria-live="polite" id="c-out">
+            <p class="lb">Your estimate</p>
+            <div id="c-result"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -693,6 +766,55 @@ const PRICING = {
     if (PRICING[g] && PRICING[g][k]) el.textContent = PRICING[g][k];
   });
   document.querySelectorAll('[data-spots]').forEach(el => { el.textContent = PRICING.foundingSpotsOpen; });
+
+/* ===== Price estimator: uses the PRICING block above ===== */
+(function(){
+  const num = v => Number(String(v).replace(/[^0-9.]/g,'')) || 0;
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const $ = id => document.getElementById(id);
+  const months = $('c-months'), ads = $('c-ads'), out = $('c-result');
+  if (!months) return;
+  const names = {landing:'Landing page',essential:'Essential website',expanded:'Expanded website',establish:'Establish',grow:'Grow',accelerate:'Accelerate',scale:'Scale'};
+  function val(name){ const r = document.querySelector('input[name="'+name+'"]:checked'); return r ? r.value : '0'; }
+  function calc(){
+    const web = val('c-web'), plan = val('c-plan');
+    const webPrice = web === '0' ? 0 : num(PRICING.websites[web]);
+    const planPrice = plan === '0' ? 0 : num(PRICING.monthly[plan]);
+    const m = Number(months.value), ad = Number(ads.value);
+    $('c-months-out').textContent = m === 1 ? '1 month (pay in full)' : m + ' months';
+    $('c-ads-out').textContent = ad === 0 ? '$0 (no ads)' : money(ad) + ' a month';
+    $('c-months-wrap').classList.toggle('off', web === '0');
+    months.disabled = web === '0';
+    let rows = '';
+    if (webPrice) {
+      const inst = webPrice / m;
+      rows += '<div class="ln"><dt>' + names[web] + (m > 1 ? ', ' + m + ' payments' : ', paid in full') + '</dt><dd>' + money(inst) + (m > 1 ? '<small>a month for ' + m + ' months</small>' : '<small>one time</small>') + '</dd></div>';
+    }
+    if (planPrice) rows += '<div class="ln"><dt>' + names[plan] + ' marketing</dt><dd>' + money(planPrice) + '<small>a month</small></dd></div>';
+    const first = (webPrice ? webPrice / m : 0) + planPrice;
+    if (webPrice && m > 1 && planPrice) {
+      rows += '<div class="ln big"><dt>Studio fees, months 1 to ' + m + '</dt><dd>' + money(first) + '<small>a month</small></dd></div>';
+      rows += '<div class="ln"><dt>Studio fees after that</dt><dd>' + money(planPrice) + '<small>a month</small></dd></div>';
+    } else if (webPrice && m > 1) {
+      rows += '<div class="ln big"><dt>Studio fees, months 1 to ' + m + '</dt><dd>' + money(first) + '<small>a month</small></dd></div>';
+    } else if (rows) {
+      rows += '<div class="ln big"><dt>' + (webPrice && planPrice ? 'Studio fees, first month' : webPrice ? 'Studio fee' : 'Studio fees') + '</dt><dd>' + money(first) + '<small>' + (webPrice && !planPrice ? 'one time' : webPrice ? 'then ' + money(planPrice) + ' a month' : 'a month') + '</small></dd></div>';
+    }
+    if (ad) rows += '<div class="ln"><dt>Ad spend, always extra, paid to the platform</dt><dd>+ ' + money(ad) + '<small>a month</small></dd></div>';
+    let note = 'Estimate only, based on starting prices. Not a quote, and not a promise of results.';
+    if (ad && (plan === '0' || plan === 'establish' || plan === 'grow')) note = 'Ad management is included in Accelerate and Scale. ' + note;
+    out.innerHTML = rows ? '<dl>' + rows + '</dl><p class="note">' + note + '</p><a class="btn ox" href="#contact" target="_top" data-kajabi="kajabi-consult" id="c-cta">Talk through this estimate</a>'
+                         : '<p class="note" style="margin:0;font-size:15px">Choose a website, a monthly plan, or both to see your estimate.</p>';
+    const cta = $('c-cta');
+    if (cta) cta.addEventListener('click', () => {
+      const f = $('f-msg');
+      if (f && !f.value) f.value = 'My estimate: ' + (webPrice ? names[web] + (m > 1 ? ' over ' + m + ' months' : ', paid in full') : 'no website') + '; ' + (planPrice ? names[plan] + ' marketing' : 'no monthly plan') + '; ad budget ' + (ad ? money(ad) + ' a month' : 'none') + '.';
+    });
+  }
+  document.querySelectorAll('input[name="c-web"],input[name="c-plan"]').forEach(r => r.addEventListener('change', calc));
+  months.addEventListener('input', calc); ads.addEventListener('input', calc);
+  calc();
+})();
 
   document.documentElement.classList.add('js');
   const revealEls = document.querySelectorAll('main section:not(.hero) .wrap');
