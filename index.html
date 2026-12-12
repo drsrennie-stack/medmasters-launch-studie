@@ -271,6 +271,16 @@ html.embedded .kajabi-cta{display:block}
 #better-together .box .lb::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:1px;background:var(--navy)}
 #better-together .box>div:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(27,27,29,.08),0 16px 32px rgba(27,27,29,.12)}
 
+/* referral thank-you card */
+.refer{margin-top:56px;background:#fff;border-radius:6px;padding:34px 32px;box-shadow:0 1px 3px rgba(27,27,29,.08),0 10px 24px rgba(27,27,29,.08)}
+.refer h3{font-size:24px;margin:0 0 12px}
+.refer>p{margin:0;color:var(--grey);max-width:66ch}
+.refer ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.refer li{position:relative;padding-top:16px;font-size:16px}
+.refer li::before{content:"";position:absolute;left:0;top:0;width:48px;height:1px;background:var(--navy)}
+.refer .fine{margin-top:22px;font-size:14px}
+@media(max-width:760px){.refer ul{grid-template-columns:minmax(0,1fr)}.refer{padding:28px 22px}}
+
 /* founder */
 .about{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(28px,4vw,48px);align-items:start;margin-top:44px}
 .about img{width:220px;height:auto;aspect-ratio:220/310;object-fit:cover;border-radius:2px}
@@ -495,6 +505,16 @@ footer ul a:hover{color:var(--light)}
       <div class="duo">
         <div><p class="lb">What I commit to</p><ul><li>Deliver the services we agree on</li><li>Create professional marketing materials</li><li>Report openly on what's working</li><li>Recommend ways to improve</li></ul></div>
         <div><p class="lb">What I ask of you</p><ul><li>Respond to new inquiries promptly</li><li>Keep room for new customers</li><li>Share photos and approve content on time</li><li>Follow up, and tell me what booked</li></ul></div>
+      </div>
+      <div class="refer" id="refer" role="region" aria-labelledby="refer-title">
+        <h3 id="refer-title">Refer a business. <em class="s">Pick a thank-you.</em></h3>
+        <p>For current clients. When a business you refer becomes a client and pays its first invoice, you choose one small upgrade on us:</p>
+        <ul>
+          <li><strong class="k">A new ad or post design</strong> added to your month</li>
+          <li><strong class="k">An update to one page</strong> of your website</li>
+          <li><strong class="k">A little extra time</strong>, up to 30 minutes of website or marketing help</li>
+        </ul>
+        <p class="fine">Available to current clients with an active plan. One thank-you for each new client you refer. The same offer applies to every client, including clinics and med spas. Rewards are for referring a business to the studio, never for patients, bookings or results, and they are services, not cash or ad spend.</p>
       </div>
       <p class="line">Your vision. My expertise. Better Together.</p>
       <p class="sub" style="font-size:15px">No one can honestly guarantee revenue. What I can promise is honest work, clear reporting, and a partner who adjusts with you.</p>
