@@ -620,6 +620,19 @@ footer ul a:hover{color:var(--light)}
   window.addEventListener('load', send);
   window.addEventListener('resize', send);
   send();
+  // When embedded (Kajabi), in-page links ask the parent page to scroll instead of leaving it
+  if (window.self !== window.top) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var t = document.getElementById(a.getAttribute('href').slice(1)) || document.body;
+      e.preventDefault();
+      var top = t.getBoundingClientRect().top + window.pageYOffset;
+      try { window.parent.postMessage({ id: id, type: 'iframe-scroll', top: top }, '*'); } catch (err) {}
+      if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+      t.focus({ preventScroll: true });
+    });
+  }
 })();
 </script>
 </body>
