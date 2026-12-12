@@ -65,3 +65,10 @@ Update (Dec 12, Better Together messaging): new section #better-together uses ex
 ## 7. Reviewer
 
 Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
+
+## Update, Dec 12 2026: case study page and key-phrase emphasis (preview)
+- New file: preview/case-studies/index.html (Refinery Aesthetics). Same tokens, landmarks, skip link, menu button with aria-expanded, Escape to close, visible focus, reduced-motion respected, iframe height sender (id medmasters-launch-studio-cases).
+- Screenshots have descriptive alt text and width/height set. External link to the client site uses target="_blank" rel="noopener" with screen reader text "(opens in a new tab)".
+- New color pairs: oxblood #8B3A2E bold on white 7.66:1 (AAA). Champagne #D9BC82 bold on charcoal #1B1B1D about 9.6:1 (AAA).
+- Nav: labels no longer wrap; menu button below 1300px.
+- Open: campaign results section is a placeholder until verified ad screenshots are supplied.
