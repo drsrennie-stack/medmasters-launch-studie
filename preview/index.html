@@ -232,6 +232,11 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 #about .about p{color:var(--grey)}
 #about .about .close{color:var(--navy)}
 .kajabi-cta{display:none;margin-top:36px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.path{background:rgba(255,255,255,.05);border-radius:6px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.path p{margin:0;color:var(--soft);font-size:15px}.path .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--light)}.path strong{color:#fff}
+.path .btn{margin-top:auto}
+@media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
 .book{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .book p{margin:0;color:var(--soft);font-size:15px;max-width:46ch}
 .book-line{margin:22px 0 0;text-align:center;font-size:15px}
@@ -780,9 +785,18 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
         <li><p class="lb">02 · We get to know each other</p><p>A conversation about your customers, your goals, your current site and booking, and your budget.</p></li>
         <li><p class="lb">03 · We plan together</p><p>We map your starting point and what could come next. You decide if and when to begin, with no pressure.</p></li>
       </ol>
-      <div class="book">
-        <a class="btn gold" href="https://calendly.com/medmasterslaunchstudio/30min" target="_blank" rel="noopener">Book a free 30-minute consult<span class="sr-only"> (opens Calendly in a new tab)</span></a>
-        <p>Pick a time that works for you. We meet by Zoom. Prefer to write first? Send a note instead.</p>
+      <h3 style="color:#fff;margin-top:44px">Two ways to begin</h3>
+      <div class="paths">
+        <div class="path">
+          <p class="lb">Free consult</p>
+          <p>Not sure what you need yet? Let's talk it through. We meet by Zoom for 30 minutes, with no pressure.</p>
+          <a class="btn gold" href="https://calendly.com/medmasterslaunchstudio/30min" target="_blank" rel="noopener">Book a free consult<span class="sr-only"> (opens Calendly in a new tab)</span></a>
+        </div>
+        <div class="path">
+          <p class="lb">Get started</p>
+          <p>Already know what you want? Send a request. I'll confirm the scope and price by email, then send your agreement and payment link. <strong>Nothing is charged until you approve.</strong></p>
+          <a class="btn ox" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#kajabi-start" target="_top" data-kajabi="kajabi-start">Send a request</a>
+        </div>
       </div>
       <div class="kajabi-cta">
         <a class="btn ox" href="#contact" target="_top" data-kajabi="kajabi-consult">Start the conversation</a>
