@@ -1,0 +1,16 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#1B1B1D;overflow:hidden}
+body{font-family:"Plus Jakarta Sans",sans-serif;color:#F5F1EA}
+.brand{position:absolute;left:96px;top:150px}
+.brand .w{font-family:"Cormorant Garamond",serif;font-size:44px;letter-spacing:.32em}
+.brand .s{font-size:20px;letter-spacing:.3em;font-weight:700;margin-top:10px;color:#C9AE78}
+.sc{position:absolute;left:96px;right:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.big{font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.it{font-family:"Cormorant Garamond",serif;font-style:italic;color:#D8B878;font-size:112px;line-height:1.05;font-weight:400}
+.mid{font-size:62px;font-weight:700;line-height:1.15}
+.body{font-size:50px;line-height:1.4;color:#d9d3c8;margin-top:30px}
+.eye{font-size:26px;font-weight:700;letter-spacing:.24em;color:#cfc8bc;margin-bottom:34px}
+.l{display:block;opacity:0}
+.foot{position:absolute;left:96px;right:96px;bottom:430px;display:flex;justify-content:space-between;font-size:28px;color:#cfc8bc;opacity:0}
+.foot b{color:#F5F1EA}
+.bar{position:absolute;left:96px;bottom:390px;height:4px;background:#7A2E3A;width:0}
