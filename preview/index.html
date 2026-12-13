@@ -237,6 +237,23 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .path p{margin:0;color:var(--soft);font-size:15px}.path .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--light)}.path strong{color:#fff}
 .path .btn{margin-top:auto}
 @media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.flow{margin-top:24px}
+.flow-start{display:table;margin:0 auto;padding:12px 24px;border:1px solid rgba(207,207,211,.45);border-radius:999px;font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--light)}
+.flow-branches{list-style:none;margin:0;padding:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.flow-branches::before{content:"";position:absolute;top:0;left:50%;width:1px;height:18px;background:rgba(207,207,211,.45)}
+.flow-branches::after{content:"";position:absolute;top:18px;left:calc(100%/6);right:calc(100%/6);height:1px;background:rgba(207,207,211,.45)}
+.flow-branches>li{position:relative;display:flex;flex-direction:column;align-items:center}
+.flow-branches>li::before{content:"";position:absolute;top:-18px;left:50%;width:1px;height:18px;background:rgba(207,207,211,.45)}
+.flow-q{margin:6px 0 0;text-align:center;font:italic 500 22px/1.3 var(--serif);color:var(--champ)}
+.flow-q::after{content:"\2193";display:block;font:400 18px/1 var(--f);color:var(--soft);margin:10px 0}
+.flow-card{flex:1;width:100%;background:rgba(255,255,255,.05);border-radius:6px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.flow-card p{margin:0;color:var(--soft);font-size:15px}.flow-card .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--light)}.flow-card strong{color:#fff}
+.flow-card .btn{margin-top:auto}
+.flow-alt{color:var(--light);font-size:14px;text-underline-offset:4px}
+.flow-note{margin:20px 0 0;text-align:center;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.flow-branches{grid-template-columns:minmax(0,1fr);gap:8px}.flow-branches::after{display:none}.flow-branches>li::before{display:none}.flow-branches>li+li{padding-top:20px}}
+#consult{display:none!important}
+
 .book{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .book p{margin:0;color:var(--soft);font-size:15px;max-width:46ch}
 .book-line{margin:22px 0 0;text-align:center;font-size:15px}
@@ -785,22 +802,37 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
         <li><p class="lb">02 · We get to know each other</p><p>A conversation about your customers, your goals, your current site and booking, and your budget.</p></li>
         <li><p class="lb">03 · We plan together</p><p>We map your starting point and what could come next. You decide if and when to begin, with no pressure.</p></li>
       </ol>
-      <h3 style="color:#fff;margin-top:44px">Two ways to begin</h3>
-      <div class="paths">
-        <div class="path">
-          <p class="lb">Free consult</p>
-          <p>Not sure what you need yet? Let's talk it through. We meet by Zoom for 30 minutes, with no pressure.</p>
-          <a class="btn gold" href="https://calendly.com/medmasterslaunchstudio/30min" target="_blank" rel="noopener">Book a free consult<span class="sr-only"> (opens Calendly in a new tab)</span></a>
-        </div>
-        <div class="path">
-          <p class="lb">Get started</p>
-          <p>Already know what you want? Send a request. I'll confirm the scope and price by email, then send your agreement and payment link. <strong>Nothing is charged until you approve.</strong></p>
-          <p>Include 2 or 3 websites you love, and any ads you like. I'm a student first in everything I do: studying what works, what doesn't, and what's broken is how I build something that fits you.</p>
-          <a class="btn ox" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#kajabi-start" target="_top" data-kajabi="kajabi-start">Send a request</a>
-        </div>
-      </div>
-      <div class="kajabi-cta">
-        <a class="btn ox" href="#contact" target="_top" data-kajabi="kajabi-consult">Start the conversation</a>
+      <h3 style="color:#fff;margin-top:56px" id="flow-title">Which path fits you?</h3>
+      <div class="flow" role="group" aria-labelledby="flow-title">
+        <p class="flow-start">Where are you right now?</p>
+        <ol class="flow-branches">
+          <li>
+            <p class="flow-q">I'm not sure what I need yet</p>
+            <div class="flow-card">
+              <p class="lb">Free consult</p>
+              <p>Let's talk it through. We meet by Zoom for 30 minutes, with no pressure.</p>
+              <a class="btn gold" href="https://calendly.com/medmasterslaunchstudio/30min" target="_blank" rel="noopener">Book a free consult<span class="sr-only"> (opens Calendly in a new tab)</span></a>
+              <a class="flow-alt" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#kajabi-consult" target="_top" data-kajabi="kajabi-consult">Rather write? Send a question</a>
+            </div>
+          </li>
+          <li>
+            <p class="flow-q">I know what I want</p>
+            <div class="flow-card">
+              <p class="lb">Get started</p>
+              <p>Pick your website or plan and share 2 or 3 sites you love. <strong>Nothing is charged until you approve</strong> the scope, price and agreement.</p>
+              <a class="btn ox" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#kajabi-start" target="_top" data-kajabi="kajabi-start">Send a request</a>
+            </div>
+          </li>
+          <li>
+            <p class="flow-q">I want to be one of the first 5 clients</p>
+            <div class="flow-card">
+              <p class="lb">Founding partner</p>
+              <p>Apply for the 90-day founding partner pilot. Founding partners keep their rate for 12 months.</p>
+              <a class="btn gold" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#kajabi-apply" target="_top" data-kajabi="kajabi-apply">Apply for a spot</a>
+            </div>
+          </li>
+        </ol>
+        <p class="flow-note">Each button opens a short form in a pop-up, except the free consult, which opens the booking calendar.</p>
       </div>
       <form id="consult" novalidate aria-describedby="fnote">
         <p class="fnote" id="fnote">Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
