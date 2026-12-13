@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Send asset</title></head>
+<body><main><h1>Sending asset</h1><p id="s" aria-live="polite">Working...</p></main>
+<script>
+(async()=>{const f=new URLSearchParams(location.search).get('f');const s=document.getElementById('s');
+try{const r=await fetch(f);const buf=new Uint8Array(await r.arrayBuffer());
+opener.postMessage({__ls:1,name:f,buf,type:r.headers.get('content-type')||''},'*');s.textContent='Sent '+f+' ('+buf.length+' bytes)';}
+catch(e){s.textContent='Error: '+e;}})();
+</script></body></html>
