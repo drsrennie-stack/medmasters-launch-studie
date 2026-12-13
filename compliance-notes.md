@@ -111,3 +111,13 @@ Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
 - Client-facing access guide (domain, Meta partner, Google Business Profile), linked from the discovery page. Unlisted: noindex, not in main nav; sent to clients after they sign.
 - Structure: skip link, landmarks, one h1, h2 per step, details/summary accordions (keyboard operable, open automatically for print). Same palette and contrast as the discovery page (all text pairs 7:1+). No horizontal overflow at 375px (long email wraps).
 - Height sender also fires on accordion toggle.
+
+## Update: ads add-on and "Want ads too?" step (Dec 13, 2026)
+
+- Files: index.html (plans section, price estimator, request form).
+- The Establish and Grow buttons open an inline region (`#ads-upsell`, role="region", labelled by its heading) instead of a modal, so it works inside the Kajabi iframe. The buttons carry `aria-controls` and `aria-expanded`. Focus moves to the region heading on open; Escape or the Close button closes it and returns focus to the button that opened it.
+- The three choices are real links (`href="#contact"`, `target="_top"`), reachable by Tab and operable with Enter. Their choice fills the Plan field of the form.
+- Colors reuse existing pairs: oxblood #8B3A2E on white (8.0:1) and grey #4A4A4F on white (8.9:1). Hover lift is turned off under prefers-reduced-motion.
+- Estimator: with an ad budget and Establish or Grow, it adds the $149 ads add-on line and includes it in the studio fee total; results stay in the existing aria-live region.
+- Checked: no console errors; no horizontal overflow at 375px.
+- Reviewer: Claude (automated checks). Screen reader pass by a person still recommended.

@@ -167,6 +167,24 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .plan:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(27,27,29,.08)}
 .plan.featured{border:2px solid var(--ox)}
 .plan.match{border:2px solid var(--gold);box-shadow:0 12px 28px rgba(27,27,29,.10)}
+.addon-line{font-size:14px;color:var(--grey);margin:-4px 0 18px}
+.upsell{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:32px 28px}
+.upsell[hidden]{display:none}
+.upsell h4{font-size:22px;margin:0 0 6px}
+.upsell .lead{color:var(--grey);margin:0 0 22px;max-width:62ch}
+.up-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.up-opt{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;padding:22px 20px;color:inherit;text-decoration:none;background:#fff;transition:transform 200ms ease,box-shadow 200ms ease,border-color 200ms ease}
+.up-opt:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.10);border-color:var(--ox)}
+.up-opt.rec{border:2px solid var(--ox)}
+.up-opt .lb{font:700 11px/1.4 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
+.up-opt .pr{font:800 22px/1.2 var(--f);color:var(--navy);margin:0 0 8px}
+.up-opt .pr small{font-size:14px;font-weight:600;color:var(--grey)}
+.up-opt .ds{font-size:15px;color:var(--grey);margin:0 0 16px;flex:1}
+.up-opt .go{font-weight:700;color:var(--ox)}
+.upsell .fine{margin:18px 0 0}
+.upsell .close{margin-top:14px;background:none;border:0;padding:6px 0;font:600 14px var(--f);color:var(--grey);text-decoration:underline;cursor:pointer}
+@media(max-width:860px){.up-opts{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.up-opt:hover{transform:none}}
 .tab{position:absolute;top:-11px;left:22px;font:700 10px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border-radius:3px;background:var(--ox);color:#fff}
 .tab.you{background:var(--navy);color:var(--champ);display:none}
 .plan.match .tab.you{display:inline-block}
@@ -632,7 +650,7 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
           <li>One local ad campaign set up</li>
           <li>A 30-minute results check-in after 2 weeks</li>
           <li>Ad spend is separate, paid directly to the platform</li>
-          <li><strong>After the first month,</strong> keep going with a monthly plan starting at <span data-price="monthly.establish">$99</span> per month (<a href="#plan-establish" target="_top">see what each plan includes</a>). No ad budget required. Establish and Grow focus on posts and site care, without paid ads. To keep your ads running and managed, choose Accelerate, starting at <span data-price="monthly.accelerate">$399</span> per month.</li>
+          <li><strong>After the first month,</strong> keep going with a monthly plan starting at <span data-price="monthly.establish">$99</span> per month (<a href="#plan-establish" target="_top">see what each plan includes</a>). No ad budget required. To keep your ads running, add ads to Establish or Grow for <span data-price="addons.ads">$149</span> a month, or choose Accelerate, starting at <span data-price="monthly.accelerate">$399</span> per month.</li>
         </ul>
       </article>
       <p class="fine">Website prices are one-time and depend on complexity, integrations and how much original content is needed. Payment plans are available through Better Together.</p>
@@ -648,7 +666,8 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
           <div class="div"></div>
           <p class="inc">Includes</p>
           <ul><li>2 branded social posts a month</li><li>Up to 30 minutes of site updates</li><li>Basic monthly report</li><li>Local visibility guidance</li><li>You share posts and supply photos</li></ul>
-          <a class="btn out" href="#contact" target="_top" data-plan="Establish">Start with Establish</a>
+          <p class="addon-line">Want ads? Add them for <span data-price="addons.ads">$149</span> a month.</p>
+          <a class="btn out" href="#contact" target="_top" data-plan="Establish" data-upsell="establish" aria-controls="ads-upsell" aria-expanded="false">Start with Establish</a>
         </article>
         <article class="plan featured" id="plan-grow" aria-labelledby="m2">
           <span class="tab rec">Recommended</span>
@@ -659,7 +678,8 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
           <div class="div"></div>
           <p class="inc">Includes</p>
           <ul><li>6 branded posts a month</li><li>Content planning and scheduling</li><li>A monthly campaign</li><li>Up to 1 hour of site updates</li><li>Engagement report and planning check-in</li></ul>
-          <a class="btn ox" href="#contact" target="_top" data-plan="Grow">Start with Grow</a>
+          <p class="addon-line">Want ads? Add them for <span data-price="addons.ads">$149</span> a month.</p>
+          <a class="btn ox" href="#contact" target="_top" data-plan="Grow" data-upsell="grow" aria-controls="ads-upsell" aria-expanded="false">Start with Grow</a>
         </article>
         <article class="plan" id="plan-accelerate" aria-labelledby="m3">
           <span class="tab you">Suggested for you</span>
@@ -681,6 +701,32 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
           <ul><li>Multiple campaigns each month</li><li>Ads across several channels</li><li>Email marketing</li><li>Business automation</li><li>Advanced analytics and retention strategy</li><li>Expanded strategic support</li></ul>
           <a class="btn nv" href="#contact" target="_top" data-plan="Scale">Let's plan your growth</a>
         </article>
+      </div>
+      <div class="upsell" id="ads-upsell" role="region" aria-labelledby="up-h" hidden>
+        <h4 id="up-h" tabindex="-1">Want ads too?</h4>
+        <p class="lead" id="up-lead">Your plan builds your presence with posts. It doesn't include paid ads. Pick what fits, or skip ads for now.</p>
+        <div class="up-opts">
+          <a class="up-opt" href="#contact" target="_top" id="up-none" data-plan="Establish">
+            <span class="lb">No ads for now</span>
+            <span class="pr"><span id="up-none-price">$99</span> <small>a month</small></span>
+            <span class="ds">Organic posts only. You can add ads any time.</span>
+            <span class="go" id="up-none-go">Keep my plan</span>
+          </a>
+          <a class="up-opt rec" href="#contact" target="_top" id="up-add" data-plan="Establish + ads add-on">
+            <span class="lb">Add ads</span>
+            <span class="pr"><span id="up-add-price">$248</span> <small>a month</small></span>
+            <span class="ds">Your plan plus the ads add-on (<span data-price="addons.ads">$149</span>): ads on one platform, one campaign, a monthly tune-up and a short report.</span>
+            <span class="go">Add ads to my plan</span>
+          </a>
+          <a class="up-opt" href="#contact" target="_top" id="up-acc" data-plan="Accelerate">
+            <span class="lb">Move up to Accelerate</span>
+            <span class="pr"><span data-price="monthly.accelerate">$399</span> <small>a month</small></span>
+            <span class="ds">About 12 posts a month, ads managed on one platform, optimization, customer tracking and a monthly strategy review.</span>
+            <span class="go">Choose Accelerate</span>
+          </a>
+        </div>
+        <p class="fine"><strong class="k">Ad spend is always separate.</strong> You pay it directly to the ad platform, and you choose the amount.</p>
+        <button type="button" class="close" id="up-close">Close</button>
       </div>
       <div class="notes">
         <p><strong>Introductory pricing.</strong> These are pilot prices for our first 90 days. Founding partners keep their rate for 12 months. Rates are reviewed once a year, with at least 30 days' notice before any change. <a href="terms/#payments" target="_top">See terms</a>.</p>
@@ -869,7 +915,7 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
         </div>
         <div class="row">
           <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true"></div>
-          <div class="field"><label for="f-plan">Plan</label><select id="f-plan" name="plan"><option value="">Not sure yet</option><option>Website: landing page</option><option>Website: essential</option><option>Website: expanded</option><option>Establish</option><option>Grow</option><option>Accelerate</option><option>Scale</option><option>Custom build</option><option value="Better Together">Better Together (flexible arrangement)</option><option>Founding partner application</option></select></div>
+          <div class="field"><label for="f-plan">Plan</label><select id="f-plan" name="plan"><option value="">Not sure yet</option><option>Website: landing page</option><option>Website: essential</option><option>Website: expanded</option><option>Establish</option><option>Establish + ads add-on</option><option>Grow</option><option>Grow + ads add-on</option><option>Accelerate</option><option>Scale</option><option>Custom build</option><option value="Better Together">Better Together (flexible arrangement)</option><option>Founding partner application</option></select></div>
         </div>
         <div class="field"><label for="f-site">Current website</label><input id="f-site" name="website" type="url" autocomplete="url" aria-describedby="f-site-hint"><span class="hint" id="f-site-hint">Optional. Include https://</span></div>
         <div class="field"><label for="f-msg">Tell me about your business and your goals</label><textarea id="f-msg" name="message"></textarea></div>
@@ -911,6 +957,7 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
 const PRICING = {
   websites: { refresh: '$349', landing: '$499', essential: '$750', expanded: '$1,500', custom: 'Custom quote' },
   monthly:  { establish: '$99', grow: '$199', accelerate: '$399', scale: '$750' },
+  addons:   { ads: '$149' },
   foundingSpotsOpen: 5
 };
 </script>
@@ -947,29 +994,33 @@ const PRICING = {
       rows += '<div class="ln"><dt>' + names[web] + (m > 1 ? ', ' + m + ' payments' : ', paid in full') + '</dt><dd>' + money(inst) + (m > 1 ? '<small>a month for ' + m + ' months</small>' : '<small>one time</small>') + '</dd></div>';
     }
     if (planPrice) rows += '<div class="ln"><dt>' + names[plan] + ' marketing</dt><dd>' + money(planPrice) + '<small>a month</small></dd></div>';
-    const first = (webPrice ? webPrice / m : 0) + planPrice;
-    if (webPrice && m > 1 && planPrice) {
+    const addOn = (ad && (plan === 'establish' || plan === 'grow')) ? num(PRICING.addons.ads) : 0;
+    if (addOn) rows += '<div class="ln"><dt>Ads add-on (ad management)</dt><dd>+ ' + money(addOn) + '<small>a month</small></dd></div>';
+    const monthly = planPrice + addOn;
+    const first = (webPrice ? webPrice / m : 0) + monthly;
+    if (webPrice && m > 1 && monthly) {
       rows += '<div class="ln big"><dt>Studio fees, months 1 to ' + m + '</dt><dd>' + money(first) + '<small>a month</small></dd></div>';
-      rows += '<div class="ln"><dt>Studio fees after that</dt><dd>' + money(planPrice) + '<small>a month</small></dd></div>';
+      rows += '<div class="ln"><dt>Studio fees after that</dt><dd>' + money(monthly) + '<small>a month</small></dd></div>';
     } else if (webPrice && m > 1) {
       rows += '<div class="ln big"><dt>Studio fees, months 1 to ' + m + '</dt><dd>' + money(first) + '<small>a month</small></dd></div>';
     } else if (rows) {
-      rows += '<div class="ln big"><dt>' + (webPrice && planPrice ? 'Studio fees, first month' : webPrice ? 'Studio fee' : 'Studio fees') + '</dt><dd>' + money(first) + '<small>' + (webPrice && !planPrice ? 'one time' : webPrice ? 'then ' + money(planPrice) + ' a month' : 'a month') + '</small></dd></div>';
+      rows += '<div class="ln big"><dt>' + (webPrice && monthly ? 'Studio fees, first month' : webPrice ? 'Studio fee' : 'Studio fees') + '</dt><dd>' + money(first) + '<small>' + (webPrice && !monthly ? 'one time' : webPrice ? 'then ' + money(monthly) + ' a month' : 'a month') + '</small></dd></div>';
     }
     if (webPrice && m > 1) {
       const order = ['establish','grow','accelerate','scale'];
-      const up = order.filter(k => num(PRICING.monthly[k]) > planPrice && num(PRICING.monthly[k]) <= first + 0.5).pop();
-      growNote = '<p class="note grow"><strong>Once your website is paid off</strong>, your monthly fee drops' + (planPrice ? ' to ' + money(planPrice) : '') + '. Or keep a similar budget and apply it to growth' + (up ? ', for example moving up to ' + names[up] + ' at ' + money(num(PRICING.monthly[up])) + ' a month.' : '.') + '</p>';
+      const up = order.filter(k => num(PRICING.monthly[k]) > monthly && num(PRICING.monthly[k]) <= first + 0.5).pop();
+      growNote = '<p class="note grow"><strong>Once your website is paid off</strong>, your monthly fee drops' + (monthly ? ' to ' + money(monthly) : '') + '. Or keep a similar budget and apply it to growth' + (up ? ', for example moving up to ' + names[up] + ' at ' + money(num(PRICING.monthly[up])) + ' a month.' : '.') + '</p>';
     }
     if (ad) rows += '<div class="ln"><dt>Ad spend, always extra, paid to the platform</dt><dd>+ ' + money(ad) + '<small>a month</small></dd></div>';
     let note = 'Ballpark figure only, based on starting prices. This is not a quote or a promise of results. Your actual price is set after your consult. Marketing takes time: it can take up to 3 months to start seeing results.';
-    if (ad && (plan === '0' || plan === 'establish' || plan === 'grow')) note = 'Ad management is included in Accelerate and Scale. ' + note;
+    if (ad && plan === '0') note = 'Ad management needs a monthly plan: the ads add-on with Establish or Grow, or Accelerate and Scale, where it is included. ' + note;
+    else if (addOn) note = 'The ads add-on covers managing your ads. Accelerate and Scale include ad management. ' + note;
     out.innerHTML = rows ? '<dl>' + rows + '</dl>' + growNote + '<p class="note">' + note + '</p><a class="btn ox" href="#contact" target="_top" data-kajabi="kajabi-consult" id="c-cta">Talk through these numbers</a>'
                          : '<p class="note" style="margin:0;font-size:15px">Choose a website, a monthly plan, or both to see your estimate.</p>';
     const cta = $('c-cta');
     if (cta) cta.addEventListener('click', () => {
       const f = $('f-msg');
-      if (f && !f.value) f.value = 'My ballpark from the calculator: ' + (webPrice ? names[web] + (m > 1 ? ' over ' + m + ' months' : ', paid in full') : 'no website') + '; ' + (planPrice ? names[plan] + ' marketing' : 'no monthly plan') + '; ad budget ' + (ad ? money(ad) + ' a month' : 'none') + '.';
+      if (f && !f.value) f.value = 'My ballpark from the calculator: ' + (webPrice ? names[web] + (m > 1 ? ' over ' + m + ' months' : ', paid in full') : 'no website') + '; ' + (planPrice ? names[plan] + ' marketing' + (addOn ? ' + ads add-on' : '') : 'no monthly plan') + '; ad budget ' + (ad ? money(ad) + ' a month' : 'none') + '.';
     });
   }
   document.querySelectorAll('input[name="c-web"],input[name="c-plan"]').forEach(r => r.addEventListener('change', calc));
@@ -1009,6 +1060,48 @@ const PRICING = {
   document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => {
     document.getElementById('f-plan').value = a.dataset.plan;
   }));
+
+  /* "Want ads too?" step for Establish and Grow */
+  (function(){
+    const panel = document.getElementById('ads-upsell'); if (!panel) return;
+    const num = v => Number(String(v).replace(/[^0-9.]/g,'')) || 0;
+    const money = n => '$' + Math.round(n).toLocaleString('en-US');
+    const label = {establish:'Establish', grow:'Grow'};
+    let opener = null;
+    function goTo(el){
+      if (window.self !== window.top) {
+        const top = el.getBoundingClientRect().top + window.pageYOffset - 24;
+        try { window.parent.postMessage({ id: 'medmasters-launch-studio', type: 'iframe-scroll', top: top }, '*'); } catch (e) {}
+      } else {
+        el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+    function close(){
+      panel.hidden = true;
+      document.querySelectorAll('[data-upsell]').forEach(b => b.setAttribute('aria-expanded','false'));
+      if (opener) opener.focus();
+    }
+    document.querySelectorAll('[data-upsell]').forEach(btn => btn.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      const k = btn.dataset.upsell, name = label[k], base = num(PRICING.monthly[k]), add = num(PRICING.addons.ads);
+      document.getElementById('up-lead').textContent = 'Your ' + name + ' plan builds your presence with posts. It does not include paid ads. Pick what fits, or skip ads for now.';
+      document.getElementById('up-none-price').textContent = money(base);
+      document.getElementById('up-none-go').textContent = 'Keep ' + name + ' without ads';
+      document.getElementById('up-none').dataset.plan = name;
+      document.getElementById('up-add').dataset.plan = name + ' + ads add-on';
+      document.getElementById('up-add-price').textContent = money(base + add);
+      document.querySelectorAll('[data-upsell]').forEach(b => b.setAttribute('aria-expanded', String(b === btn)));
+      opener = btn; panel.hidden = false;
+      document.getElementById('up-h').focus({ preventScroll: true });
+      goTo(panel);
+    }));
+    document.getElementById('up-close').addEventListener('click', close);
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    panel.querySelectorAll('.up-opt').forEach(a => a.addEventListener('click', () => {
+      document.getElementById('f-plan').value = a.dataset.plan;
+      document.querySelectorAll('[data-upsell]').forEach(b => b.setAttribute('aria-expanded','false'));
+    }));
+  })();
 
   const form = document.getElementById('consult'), status = document.getElementById('form-status');
   form.addEventListener('submit', e => {
