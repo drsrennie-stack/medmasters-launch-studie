@@ -6,7 +6,7 @@ html,body{width:1080px;height:1920px;background:#1B1B1D;overflow:hidden}
 body{font-family:"Plus Jakarta Sans",sans-serif;color:#F5F1EA}
 .brand{position:absolute;left:96px;top:150px}
 .brand .w{font-family:"Cormorant Garamond",serif;font-size:44px;letter-spacing:.32em}
-.brand .s{font-size:20px;letter-spacing:.3em;font-weight:700;margin-top:10px;color:#cfc8bc}
+.brand .s{font-size:20px;letter-spacing:.3em;font-weight:700;margin-top:10px;color:#C9AE78}
 .sc{position:absolute;left:96px;right:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;opacity:0}
 .big{font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.02em}
 .it{font-family:"Cormorant Garamond",serif;font-style:italic;color:#D8B878;font-size:112px;line-height:1.05;font-weight:400}
@@ -14,42 +14,44 @@ body{font-family:"Plus Jakarta Sans",sans-serif;color:#F5F1EA}
 .body{font-size:54px;line-height:1.4;color:#d9d3c8;margin-top:36px}
 .eye{font-size:26px;font-weight:700;letter-spacing:.24em;color:#cfc8bc;margin-bottom:34px}
 .l{display:block;opacity:0}
-.price{font-size:200px;font-weight:800;line-height:1;margin-top:30px}
+.price{font-size:200px;font-weight:800;line-height:1;margin-top:30px;color:#D8B878}
 .foot{position:absolute;left:96px;right:96px;bottom:430px;display:flex;justify-content:space-between;font-size:28px;color:#cfc8bc;opacity:0}
 .foot b{color:#F5F1EA}
+.pw{position:relative;display:inline-block}
+#orn{position:absolute;left:calc(100% + 10px);top:22px;width:90px;height:180px;transform-origin:45px 0;overflow:visible;opacity:0}
 .bar{position:absolute;left:96px;bottom:390px;height:4px;background:#7A2E3A;width:0}
 </style></head><body>
 <div class="brand"><div class="w">LAUNCH STUDIO</div><div class="s">BY MEDMASTERS</div></div>
 
-<div class="sc" id="s1" data-a="0" data-b="3.2">
+<div class="sc" id="s1" data-a="0" data-b="3.7">
   <span class="l big" data-d="0.2">Ever had a</span>
   <span class="l it" data-d="0.6">great business idea?</span>
 </div>
-<div class="sc" id="s2" data-a="3.2" data-b="6.6">
+<div class="sc" id="s2" data-a="3.7" data-b="7.6">
   <span class="l mid" data-d="0.1">Then you hit the wall.</span>
   <span class="l body" data-d="0.7">The tech.</span>
   <span class="l body" data-d="1.2" style="margin-top:6px">The learning curve.</span>
   <span class="l body" data-d="1.7" style="margin-top:6px">Not enough time.</span>
 </div>
-<div class="sc" id="s3" data-a="6.6" data-b="9.8">
+<div class="sc" id="s3" data-a="7.6" data-b="11.3">
   <span class="l mid" data-d="0.1">So you ask for help...</span>
   <span class="l it" data-d="0.8" style="font-size:96px;margin-top:20px">and the quote is way out of budget.</span>
 </div>
-<div class="sc" id="s4" data-a="9.8" data-b="13">
+<div class="sc" id="s4" data-a="11.3" data-b="15">
   <span class="l eye" data-d="0.1">THAT'S WHAT THIS IS FOR</span>
   <span class="l big" data-d="0.4">Big business capabilities.</span>
   <span class="l it" data-d="1.0">Small business pricing.</span>
 </div>
-<div class="sc" id="s5" data-a="13" data-b="99">
+<div class="sc" id="s5" data-a="15" data-b="99">
   <span class="l eye" data-d="0.1">HOLIDAY GIFT · BUSINESS STARTER KIT</span>
   <span class="l mid" data-d="0.4">A landing page, built for you, starting in January.</span>
-  <span class="l price" data-d="0.9">$499</span>
+  <span class="l price" data-d="0.9"><span class="pw">$499<svg id="orn" viewBox="0 0 90 180" aria-hidden="true"><defs><radialGradient id="rg" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#E8676B"/><stop offset=".45" stop-color="#B3222B"/><stop offset="1" stop-color="#6E1219"/></radialGradient></defs><line x1="45" y1="0" x2="45" y2="70" stroke="#D8B878" stroke-width="2.5"/><circle cx="45" cy="70" r="5" fill="none" stroke="#D8B878" stroke-width="2.5"/><rect x="34" y="74" width="22" height="12" rx="2" fill="#D8B878"/><circle cx="45" cy="126" r="42" fill="url(#rg)"/><ellipse cx="31" cy="108" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-35 31 108)"/></svg></span></span>
   <span class="l body" data-d="1.3" style="margin-top:14px">Give it, or give it to yourself.<br>No expiration.</span>
 </div>
-<div class="foot" id="foot"><span>Available through December 24.</span><b>Tap Learn more</b></div>
+<div class="foot" id="foot"><span>Available through December 24.</span><b>Tap See details</b></div>
 <div class="bar" id="bar"></div>
 <script>
-const D=17;
+const D=19;
 const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
 window.setT=function(t){
   document.querySelectorAll('.sc').forEach(s=>{
@@ -63,7 +65,11 @@ window.setT=function(t){
       l.style.opacity=p; l.style.transform=`translateY(${(1-p)*36}px)`;
     });
   });
-  const f=ease((t-13.6)/0.5);document.getElementById('foot').style.opacity=f;
+  const f=ease((t-15.6)/0.5);document.getElementById('foot').style.opacity=f;
+  const o=document.getElementById('orn'),t0=16.6,u=t-t0,dp=ease(u/0.7);
+  const ang=u<0?0:14*Math.exp(-u*0.8)*Math.sin(u*4.4)+2*Math.sin(u*2.1);
+  o.style.opacity=u<0?0:Math.min(1,u/0.25);
+  o.style.transform=`translateY(${-(1-dp)*140}px) rotate(${ang}deg)`;
   document.getElementById('bar').style.width=(888*Math.min(1,t/D))+'px';
 };
 setT(0);
