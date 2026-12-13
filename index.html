@@ -237,6 +237,16 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .path p{margin:0;color:var(--soft);font-size:15px}.path .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--light)}.path strong{color:#fff}
 .path .btn{margin-top:auto}
 @media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
+.gift-band{padding:clamp(56px,8vw,96px) 0;background:#FAFAF9}
+.gift-card{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;background:#fff;border-radius:6px;padding:clamp(24px,3vw,40px);box-shadow:0 1px 3px rgba(0,0,0,.08);transition:transform 200ms ease,box-shadow 200ms ease}
+.gift-card:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.10)}
+.gift-card img{width:100%;height:auto;aspect-ratio:1080/1180;object-fit:cover;object-position:top;border-radius:4px}
+.gift-card h2{max-width:none;font-size:clamp(28px,3.2vw,40px)}
+.gift-card .sub{margin-top:16px}
+.gift-val{margin:18px 0 0;font-size:15px;color:var(--grey)}.gift-val b{font:800 28px var(--f);color:var(--navy);margin-right:6px}
+.gift-card .ctas{justify-content:flex-start;margin-top:24px}
+@media(max-width:720px){.gift-card{grid-template-columns:minmax(0,1fr)}.gift-card img{max-width:220px}}
+@media (prefers-reduced-motion:reduce){.gift-card:hover{transform:none}}
 .flow{margin-top:24px}
 .flow-start{display:table;margin:0 auto;padding:12px 24px;border:1px solid rgba(207,207,211,.45);border-radius:999px;font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--light)}
 .flow-branches{list-style:none;margin:0;padding:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
@@ -445,6 +455,22 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
       <text x="600" y="252" text-anchor="middle" aria-hidden="true">GROW</text>
       <text x="1000" y="252" text-anchor="middle" class="now" aria-hidden="true">SCALE</text>
     </svg>
+  </section>
+
+  <!-- HOLIDAY GIFT (hides itself after Dec 24, 2026) -->
+  <section id="gift" class="gift-band" aria-labelledby="gift-title">
+    <div class="wrap">
+      <div class="gift-card">
+        <img src="launch-studio-gift-01.png" alt="" width="1080" height="1350" loading="lazy">
+        <div>
+          <p class="eb">Holiday gift · Through December 24</p>
+          <h2 id="gift-title">Give a new website <em class="s">for the new year.</em></h2>
+          <p class="sub">The Business Starter Kit is a gift certificate for one landing page with a booking or contact option, one round of revisions, and a 30-minute kickoff call. Builds start the week of January 4.</p>
+          <p class="gift-val"><b>$499</b> value · No expiration</p>
+          <div class="ctas"><a class="btn ox" href="gift/" target="_top">See the gift</a></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- SERVICES -->
@@ -1003,6 +1029,7 @@ const PRICING = {
 }
 </script>
 
+<script>if(new Date()>new Date('2026-12-25T08:00:00Z')){var g=document.getElementById('gift');if(g)g.remove();}</script>
 <!-- Iframe height sender for Kajabi / GitHub Pages embeds -->
 <script>
 (function () {
