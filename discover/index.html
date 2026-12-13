@@ -319,7 +319,8 @@ footer ul a:hover{color:var(--light)}
 .f label,.grp legend{font:700 15px/1.4 var(--f);color:var(--navy)}
 .f .hint,.grp .hint{font-size:14px;color:var(--grey);margin:0}
 .f input,.f textarea,.f select{font:400 16px var(--f);color:var(--navy);background:#fff;border:1px solid #8A8A90;border-radius:4px;padding:12px 14px;min-height:48px;width:100%}
-.f textarea{min-height:110px;resize:vertical}
+.f textarea{min-height:110px;resize:vertical;overflow:hidden;line-height:1.5}
+.f textarea[rows="2"]{min-height:72px}
 .f input:focus,.f textarea:focus,.f select:focus{border-color:var(--navy)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -502,7 +503,7 @@ footer ul a:hover{color:var(--light)}
                   <label class="opt"><input type="checkbox" name="Liked site 1: likes" value="Overall feel"><span>Overall feel</span></label>
                 </div>
               </fieldset>
-              <div class="f"><label for="l1n">Anything specific? (optional)</label><input id="l1n" name="Liked site 1: notes"></div>
+              <div class="f"><label for="l1n">Anything specific? (optional)</label><textarea rows="2" id="l1n" name="Liked site 1: notes"></textarea></div>
             </div>
             <div class="site-row" data-site="Liked site 2">
               <div class="f"><label for="l2">Website 2 link</label><input id="l2" name="Liked site 2" type="url" inputmode="url" placeholder="https://"></div>
@@ -517,7 +518,7 @@ footer ul a:hover{color:var(--light)}
                   <label class="opt"><input type="checkbox" name="Liked site 2: likes" value="Overall feel"><span>Overall feel</span></label>
                 </div>
               </fieldset>
-              <div class="f"><label for="l2n">Anything specific? (optional)</label><input id="l2n" name="Liked site 2: notes"></div>
+              <div class="f"><label for="l2n">Anything specific? (optional)</label><textarea rows="2" id="l2n" name="Liked site 2: notes"></textarea></div>
             </div>
             <div class="site-row" data-site="Liked site 3">
               <div class="f"><label for="l3">Website 3 link</label><input id="l3" name="Liked site 3" type="url" inputmode="url" placeholder="https://"></div>
@@ -532,7 +533,7 @@ footer ul a:hover{color:var(--light)}
                   <label class="opt"><input type="checkbox" name="Liked site 3: likes" value="Overall feel"><span>Overall feel</span></label>
                 </div>
               </fieldset>
-              <div class="f"><label for="l3n">Anything specific? (optional)</label><input id="l3n" name="Liked site 3: notes"></div>
+              <div class="f"><label for="l3n">Anything specific? (optional)</label><textarea rows="2" id="l3n" name="Liked site 3: notes"></textarea></div>
             </div>
           </div>
           <div class="card q">
@@ -540,11 +541,11 @@ footer ul a:hover{color:var(--light)}
             <p class="note" style="margin:-6px 0 16px">This helps just as much. Knowing what feels wrong to you saves us a round of changes.</p>
             <div class="site-row">
               <div class="f"><label for="d1">Website link</label><input id="d1" name="Disliked site 1" type="url" inputmode="url" placeholder="https://"></div>
-              <div class="f"><label for="d1n">What turns you off about it?</label><input id="d1n" name="Disliked site 1: why"></div>
+              <div class="f"><label for="d1n">What turns you off about it?</label><textarea rows="2" id="d1n" name="Disliked site 1: why"></textarea></div>
             </div>
             <div class="site-row">
               <div class="f"><label for="d2">Another link (optional)</label><input id="d2" name="Disliked site 2" type="url" inputmode="url" placeholder="https://"></div>
-              <div class="f"><label for="d2n">What turns you off about it?</label><input id="d2n" name="Disliked site 2: why"></div>
+              <div class="f"><label for="d2n">What turns you off about it?</label><textarea rows="2" id="d2n" name="Disliked site 2: why"></textarea></div>
             </div>
           </div>
         </div>
@@ -554,10 +555,10 @@ footer ul a:hover{color:var(--light)}
           <h2>Ads and posts you like</h2>
           <p class="intro">Seen an ad or social post that made you stop scrolling? Take a screenshot and drop it in your upload folder (section 7), or paste a link here.</p>
           <div class="card q">
-            <div class="f"><label for="ad1">Ad or post 1 (link or short description)</label><input id="ad1" name="Inspiration ad 1"></div>
-            <div class="f"><label for="ad1n">What grabbed you?</label><input id="ad1n" name="Inspiration ad 1: why"></div>
-            <div class="f"><label for="ad2">Ad or post 2 (optional)</label><input id="ad2" name="Inspiration ad 2"></div>
-            <div class="f"><label for="ad2n">What grabbed you?</label><input id="ad2n" name="Inspiration ad 2: why"></div>
+            <div class="f"><label for="ad1">Ad or post 1 (link or short description)</label><textarea rows="2" id="ad1" name="Inspiration ad 1"></textarea></div>
+            <div class="f"><label for="ad1n">What grabbed you?</label><textarea rows="2" id="ad1n" name="Inspiration ad 1: why"></textarea></div>
+            <div class="f"><label for="ad2">Ad or post 2 (optional)</label><textarea rows="2" id="ad2" name="Inspiration ad 2"></textarea></div>
+            <div class="f"><label for="ad2n">What grabbed you?</label><textarea rows="2" id="ad2n" name="Inspiration ad 2: why"></textarea></div>
             <fieldset class="grp" style="margin:0">
               <legend>Which style of ad feels most like you?</legend>
               <div class="opts">
@@ -729,7 +730,7 @@ footer ul a:hover{color:var(--light)}
         <!-- 8 -->
         <div class="step finish" id="s8">
           <h2>Send it to me</h2>
-          <p class="intro">When you're done, tap Email my answers. Your email app opens with everything filled in, and you just hit Send. If your answers are long, download them too and drop the file in your upload folder.</p>
+          <p class="intro">When you're done, tap Email my answers. Your email app opens with everything filled in, and you just hit Send. If your answers are long, the page also downloads the full set as a file, so you can attach it. Nothing gets cut off.</p>
           <div class="card q">
             <div class="ctas">
               <button class="btn ox" type="button" id="send">Email my answers</button>
@@ -806,8 +807,11 @@ footer ul a:hover{color:var(--light)}
   /* Max 3 feel words */
   const vibe = form.querySelector('[data-max]'), vh = document.getElementById('vibe-hint');
   const vibeSync = () => { const n = vibe.querySelectorAll('input:checked').length; vibe.querySelectorAll('input').forEach(i => { i.disabled = !i.checked && n >= 3; }); vh.textContent = n >= 3 ? '3 chosen. Unselect one to change.' : 'Choose up to 3.'; };
-  medSync(); hexSync(); vibeSync();
-  form.addEventListener('input', () => { medSync(); hexSync(); vibeSync(); save(); });
+  const grow = t => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; };
+  const growAll = () => form.querySelectorAll('textarea').forEach(grow);
+  medSync(); hexSync(); vibeSync(); growAll();
+  window.addEventListener('resize', growAll);
+  form.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') grow(e.target); medSync(); hexSync(); vibeSync(); save(); });
   form.addEventListener('change', () => { medSync(); vibeSync(); save(); });
 
   /* Build plain-text summary */
@@ -832,17 +836,27 @@ footer ul a:hover{color:var(--light)}
   const status = document.getElementById('status');
   const bizName = () => (document.getElementById('biz').value.trim() || 'New client');
   document.getElementById('send').addEventListener('click', () => {
-    let body = summary();
-    if (body.length > 1800) body = body.slice(0, 1800) + '\n\n[Answers were long. I am also attaching or uploading the downloaded file.]';
+    const full = summary();
+    let body = full;
+    if (full.length > 1800) {
+      download();
+      body = full.slice(0, 1500) + '\n\n[My full answers are in the attached file: ' + fileName() + ']';
+      status.textContent = 'Your answers are long, so I also downloaded the full set as ' + fileName() + '. Please attach that file to the email before you hit Send, or drop it in your upload folder.';
+    } else {
+      status.textContent = 'Your email app should open now. If it doesn\u2019t, use Download or Copy and email the answers to launchstudio@medmasterscollaborative.com.';
+    }
     location.href = 'mailto:launchstudio@medmasterscollaborative.com?subject=' + encodeURIComponent('Discovery answers: ' + bizName()) + '&body=' + encodeURIComponent(body);
-    status.textContent = 'Your email app should open now. If it doesn’t, use Download or Copy and email the answers to launchstudio@medmasterscollaborative.com.';
   });
-  document.getElementById('dl').addEventListener('click', () => {
+  const fileName = () => bizName().replace(/[^A-Za-z0-9]+/g, '-') + '-discovery-answers.txt';
+  function download() {
     const blob = new Blob([summary()], { type: 'text/plain' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = bizName().replace(/[^A-Za-z0-9]+/g, '-') + '-discovery-answers.txt';
+    a.download = fileName();
     document.body.appendChild(a); a.click(); a.remove();
+  }
+  document.getElementById('dl').addEventListener('click', () => {
+    download();
     status.textContent = 'Downloaded. Drop the file into your upload folder or attach it to an email.';
   });
   document.getElementById('copy').addEventListener('click', async () => {
@@ -850,7 +864,7 @@ footer ul a:hover{color:var(--light)}
     catch (e) { status.textContent = 'Copy didn’t work in this browser. Please use Download instead.'; }
   });
   document.getElementById('clear').addEventListener('click', () => {
-    form.reset(); try { localStorage.removeItem(KEY); } catch (e) {}
+    form.reset(); form.querySelectorAll('textarea').forEach(t => t.style.height = ''); try { localStorage.removeItem(KEY); } catch (e) {}
     medSync(); hexSync(); vibeSync(); saved.textContent = ''; status.textContent = 'Your answers were cleared.';
   });
 
