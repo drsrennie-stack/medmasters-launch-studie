@@ -704,24 +704,24 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
             <li>
               <p class="flow-q">No ads for now</p>
               <div class="flow-card">
-                <p class="pr"><span id="up-none-price">$99</span> <small>a month</small></p>
-                <p>Organic posts only. You can add ads any time.</p>
+                <p class="pr">No change</p>
+                <p>Keep the plan you picked. Posts only, and you can add ads any time.</p>
                 <a class="btn gold" href="#contact" target="_top" id="up-none" data-plan="Establish"><span id="up-none-go">Keep my plan</span></a>
               </div>
             </li>
             <li>
               <p class="flow-q">Add ads to my plan</p>
               <div class="flow-card rec">
-                <p class="pr"><span id="up-add-price">$248</span> <small>a month</small></p>
-                <p>Your plan plus the ads add-on (<span data-price="addons.ads">$149</span>): ads on one platform, one campaign, a monthly tune-up and a short report.</p>
+                <p class="pr">+ <span data-price="addons.ads">$149</span> <small>a month</small></p>
+                <p>Added to your plan. Ads on one platform, one campaign, a monthly tune-up and a short report.</p>
                 <a class="btn ox" href="#contact" target="_top" id="up-add" data-plan="Establish + ads add-on">Add ads</a>
               </div>
             </li>
             <li>
               <p class="flow-q">Move up to Accelerate</p>
               <div class="flow-card">
-                <p class="pr"><span data-price="monthly.accelerate">$399</span> <small>a month</small></p>
-                <p>About 12 posts a month, ads managed on one platform, optimization, customer tracking and a monthly strategy review.</p>
+                <p class="pr"><span data-price="monthly.accelerate">$399</span> <small>a month total</small></p>
+                <p>Replaces your plan. About 12 posts a month, ads managed on one platform, optimization, customer tracking and a monthly strategy review.</p>
                 <a class="btn gold" href="#contact" target="_top" id="up-acc" data-plan="Accelerate">Choose Accelerate</a>
               </div>
             </li>
@@ -1087,12 +1087,10 @@ const PRICING = {
       e.preventDefault(); e.stopPropagation();
       const k = btn.dataset.upsell, name = label[k], base = num(PRICING.monthly[k]), add = num(PRICING.addons.ads);
       document.getElementById('up-lead').textContent = 'Your ' + name + ' plan builds your presence with posts. It does not include paid ads. Pick what fits, or skip ads for now.';
-      document.getElementById('up-none-price').textContent = money(base);
       document.getElementById('up-none-go').textContent = 'Keep ' + name + ' without ads';
       document.getElementById('up-none').dataset.plan = name;
       document.getElementById('up-start').textContent = 'Your ' + name + ' plan';
       document.getElementById('up-add').dataset.plan = name + ' + ads add-on';
-      document.getElementById('up-add-price').textContent = money(base + add);
       document.querySelectorAll('[data-upsell]').forEach(b => b.setAttribute('aria-expanded', String(b === btn)));
       opener = btn; panel.hidden = false;
       document.getElementById('up-h').focus({ preventScroll: true });
