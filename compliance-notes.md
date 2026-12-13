@@ -106,3 +106,8 @@ Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
 - Motion: no new animation; global prefers-reduced-motion rule applies. No horizontal overflow at 375px.
 - Known limitations: mailto body is capped at about 1,800 characters, so long answers also need Download. Screen reader pass (VoiceOver) still to be done by a person.
 - Reviewer: Claude (automated checks), pending Dr. Sharilyn Rennie.
+
+## Dec 13, 2026: Client setup guide (setup/index.html)
+- Client-facing access guide (domain, Meta partner, Google Business Profile), linked from the discovery page. Unlisted: noindex, not in main nav; sent to clients after they sign.
+- Structure: skip link, landmarks, one h1, h2 per step, details/summary accordions (keyboard operable, open automatically for print). Same palette and contrast as the discovery page (all text pairs 7:1+). No horizontal overflow at 375px (long email wraps).
+- Height sender also fires on accordion toggle.
