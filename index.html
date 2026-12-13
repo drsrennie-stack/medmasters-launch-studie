@@ -1018,7 +1018,7 @@ const PRICING = {
   // When embedded (Kajabi), in-page links ask the parent page to scroll instead of leaving it
   if (window.self !== window.top) {
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      var a = e.target.closest && e.target.closest('a[href^="#"],a[data-kajabi]');
       if (!a) return;
       if (a.dataset.kajabi) {
         e.preventDefault();
