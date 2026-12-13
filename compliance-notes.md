@@ -116,7 +116,7 @@ Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
 
 - Files: index.html (plans section, price estimator, request form).
 - The Establish and Grow buttons open an inline region (`#ads-upsell`, role="region", labelled by its heading) instead of a modal, so it works inside the Kajabi iframe. The buttons carry `aria-controls` and `aria-expanded`. Focus moves to the region heading on open; Escape or the Close button closes it and returns focus to the button that opened it.
-- The three choices are real links (`href="#contact"`, `target="_top"`), reachable by Tab and operable with Enter. Their choice fills the Plan field of the form.
+- The three choices are real links (`href="#contact"`, `target="_top"`) styled as a flow chart on a charcoal panel (light text #F5F1E8 on #1B1B1D, 16:1; grey #CFCFD3 on #1B1B1D, 11.9:1), reachable by Tab and operable with Enter. Their choice fills the Plan field of the form.
 - Colors reuse existing pairs: oxblood #8B3A2E on white (8.0:1) and grey #4A4A4F on white (8.9:1). Hover lift is turned off under prefers-reduced-motion.
 - Estimator: with an ad budget and Establish or Grow, it adds the $149 ads add-on line and includes it in the studio fee total; results stay in the existing aria-live region.
 - Checked: no console errors; no horizontal overflow at 375px.

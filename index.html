@@ -168,23 +168,16 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .plan.featured{border:2px solid var(--ox)}
 .plan.match{border:2px solid var(--gold);box-shadow:0 12px 28px rgba(27,27,29,.10)}
 .addon-line{font-size:14px;color:var(--grey);margin:-4px 0 18px}
-.upsell{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:32px 28px}
+.upsell{margin-top:28px;background:var(--navy);color:var(--light);border-radius:6px;padding:44px 32px 32px}
 .upsell[hidden]{display:none}
-.upsell h4{font-size:22px;margin:0 0 6px}
-.upsell .lead{color:var(--grey);margin:0 0 22px;max-width:62ch}
-.up-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.up-opt{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;padding:22px 20px;color:inherit;text-decoration:none;background:#fff;transition:transform 200ms ease,box-shadow 200ms ease,border-color 200ms ease}
-.up-opt:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.10);border-color:var(--ox)}
-.up-opt.rec{border:2px solid var(--ox)}
-.up-opt .lb{font:700 11px/1.4 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
-.up-opt .pr{font:800 22px/1.2 var(--f);color:var(--navy);margin:0 0 8px}
-.up-opt .pr small{font-size:14px;font-weight:600;color:var(--grey)}
-.up-opt .ds{font-size:15px;color:var(--grey);margin:0 0 16px;flex:1}
-.up-opt .go{font-weight:700;color:var(--ox)}
-.upsell .fine{margin:18px 0 0}
-.upsell .close{margin-top:14px;background:none;border:0;padding:6px 0;font:600 14px var(--f);color:var(--grey);text-decoration:underline;cursor:pointer}
-@media(max-width:860px){.up-opts{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.up-opt:hover{transform:none}}
+.upsell h4{font-size:26px;margin:0 0 8px;color:#fff;text-align:center}
+.upsell .lead{color:var(--soft);margin:0 auto 4px;max-width:60ch;text-align:center}
+.upsell .flow-card .pr{margin:0;font:800 26px/1.1 var(--f);color:#fff}
+.upsell .flow-card .pr small{font-size:14px;font-weight:600;color:var(--soft)}
+.upsell .flow-card.rec{box-shadow:inset 0 0 0 1px var(--champ)}
+.upsell .flow-note strong{color:var(--light)}
+.upsell .close{display:block;margin:16px auto 0;background:none;border:0;padding:6px 4px;font:600 14px var(--f);color:var(--light);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.upsell :focus-visible{outline-color:var(--champ)}
 .tab{position:absolute;top:-11px;left:22px;font:700 10px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border-radius:3px;background:var(--ox);color:#fff}
 .tab.you{background:var(--navy);color:var(--champ);display:none}
 .plan.match .tab.you{display:inline-block}
@@ -702,30 +695,39 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
           <a class="btn nv" href="#contact" target="_top" data-plan="Scale">Let's plan your growth</a>
         </article>
       </div>
-      <div class="upsell" id="ads-upsell" role="region" aria-labelledby="up-h" hidden>
+      <div class="upsell dark" id="ads-upsell" role="region" aria-labelledby="up-h" hidden>
         <h4 id="up-h" tabindex="-1">Want ads too?</h4>
         <p class="lead" id="up-lead">Your plan builds your presence with posts. It doesn't include paid ads. Pick what fits, or skip ads for now.</p>
-        <div class="up-opts">
-          <a class="up-opt" href="#contact" target="_top" id="up-none" data-plan="Establish">
-            <span class="lb">No ads for now</span>
-            <span class="pr"><span id="up-none-price">$99</span> <small>a month</small></span>
-            <span class="ds">Organic posts only. You can add ads any time.</span>
-            <span class="go" id="up-none-go">Keep my plan</span>
-          </a>
-          <a class="up-opt rec" href="#contact" target="_top" id="up-add" data-plan="Establish + ads add-on">
-            <span class="lb">Add ads</span>
-            <span class="pr"><span id="up-add-price">$248</span> <small>a month</small></span>
-            <span class="ds">Your plan plus the ads add-on (<span data-price="addons.ads">$149</span>): ads on one platform, one campaign, a monthly tune-up and a short report.</span>
-            <span class="go">Add ads to my plan</span>
-          </a>
-          <a class="up-opt" href="#contact" target="_top" id="up-acc" data-plan="Accelerate">
-            <span class="lb">Move up to Accelerate</span>
-            <span class="pr"><span data-price="monthly.accelerate">$399</span> <small>a month</small></span>
-            <span class="ds">About 12 posts a month, ads managed on one platform, optimization, customer tracking and a monthly strategy review.</span>
-            <span class="go">Choose Accelerate</span>
-          </a>
+        <div class="flow">
+          <p class="flow-start" id="up-start">Your plan</p>
+          <ol class="flow-branches">
+            <li>
+              <p class="flow-q">No ads for now</p>
+              <div class="flow-card">
+                <p class="pr"><span id="up-none-price">$99</span> <small>a month</small></p>
+                <p>Organic posts only. You can add ads any time.</p>
+                <a class="btn gold" href="#contact" target="_top" id="up-none" data-plan="Establish"><span id="up-none-go">Keep my plan</span></a>
+              </div>
+            </li>
+            <li>
+              <p class="flow-q">Add ads to my plan</p>
+              <div class="flow-card rec">
+                <p class="pr"><span id="up-add-price">$248</span> <small>a month</small></p>
+                <p>Your plan plus the ads add-on (<span data-price="addons.ads">$149</span>): ads on one platform, one campaign, a monthly tune-up and a short report.</p>
+                <a class="btn ox" href="#contact" target="_top" id="up-add" data-plan="Establish + ads add-on">Add ads</a>
+              </div>
+            </li>
+            <li>
+              <p class="flow-q">Move up to Accelerate</p>
+              <div class="flow-card">
+                <p class="pr"><span data-price="monthly.accelerate">$399</span> <small>a month</small></p>
+                <p>About 12 posts a month, ads managed on one platform, optimization, customer tracking and a monthly strategy review.</p>
+                <a class="btn gold" href="#contact" target="_top" id="up-acc" data-plan="Accelerate">Choose Accelerate</a>
+              </div>
+            </li>
+          </ol>
+          <p class="flow-note"><strong>Ad spend is always separate.</strong> You pay it directly to the ad platform, and you choose the amount.</p>
         </div>
-        <p class="fine"><strong class="k">Ad spend is always separate.</strong> You pay it directly to the ad platform, and you choose the amount.</p>
         <button type="button" class="close" id="up-close">Close</button>
       </div>
       <div class="notes">
@@ -1088,6 +1090,7 @@ const PRICING = {
       document.getElementById('up-none-price').textContent = money(base);
       document.getElementById('up-none-go').textContent = 'Keep ' + name + ' without ads';
       document.getElementById('up-none').dataset.plan = name;
+      document.getElementById('up-start').textContent = 'Your ' + name + ' plan';
       document.getElementById('up-add').dataset.plan = name + ' + ads add-on';
       document.getElementById('up-add-price').textContent = money(base + add);
       document.querySelectorAll('[data-upsell]').forEach(b => b.setAttribute('aria-expanded', String(b === btn)));
@@ -1097,7 +1100,7 @@ const PRICING = {
     }));
     document.getElementById('up-close').addEventListener('click', close);
     panel.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-    panel.querySelectorAll('.up-opt').forEach(a => a.addEventListener('click', () => {
+    panel.querySelectorAll('#up-none,#up-add,#up-acc').forEach(a => a.addEventListener('click', () => {
       document.getElementById('f-plan').value = a.dataset.plan;
       document.querySelectorAll('[data-upsell]').forEach(b => b.setAttribute('aria-expanded','false'));
     }));
