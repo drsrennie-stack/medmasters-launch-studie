@@ -102,7 +102,7 @@ Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
 - Contrast: charcoal #1B1B1D on white and #FAFAF9 (16:1+, AAA); grey #4A4A4F on #FAFAF9 (8.3:1, AAA); oxblood #8B3A2E on white (8.1:1, AAA); white on oxblood buttons (8.1:1); field borders #8A8A90 on white (3.5:1, passes 3:1 non-text).
 - Dynamic regions: "Saved on this device", the 3-word limit hint and the send status use aria-live. Disabled feel chips (after 3 picks) are native disabled inputs.
 - Keyboard: all chips, swatches, buttons and links reachable by Tab; arrows move within radio groups. Section list updates aria-current while scrolling.
-- Privacy: answers stay in the visitor's localStorage until they email, download or copy them. Page asks for no passwords and no patient or customer information. Uploads go to a Google Drive folder (link set per client with ?folder=ID).
+- Privacy: answers stay in the visitor's localStorage until they email, download or copy them. Page asks for no passwords and no patient or customer information. Uploads go to a private Google Drive folder per client, shared only with that client; the page shows the upload button only when opened with ?folder=ID.
 - Motion: no new animation; global prefers-reduced-motion rule applies. No horizontal overflow at 375px.
 - Known limitations: mailto body is capped at about 1,800 characters, so long answers also need Download. Screen reader pass (VoiceOver) still to be done by a person.
 - Reviewer: Claude (automated checks), pending Dr. Sharilyn Rennie.

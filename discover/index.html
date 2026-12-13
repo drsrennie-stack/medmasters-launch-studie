@@ -699,7 +699,7 @@ footer ul a:hover{color:var(--light)}
         <!-- 7 -->
         <div class="step" id="s7">
           <h2>Upload your photos, videos and logo</h2>
-          <p class="intro">Your files go into a private Google Drive folder. Phone photos and short videos are perfect.</p>
+          <p class="intro">Your files go into your own private Google Drive folder. Phone photos and short videos are perfect.</p>
           <div class="card q">
             <h3>What to upload</h3>
             <ul class="up-list">
@@ -711,9 +711,10 @@ footer ul a:hover{color:var(--light)}
             </ul>
             <p class="note" style="margin:0 0 20px">Tip: start each file name with your business name, so nothing gets mixed up. Only upload photos of people who agreed to be shown, and never photos of patients without their written permission.</p>
             <div class="ctas" style="justify-content:flex-start">
-              <a class="btn nv" id="folder-link" href="https://drive.google.com/drive/folders/1iOdKBb3ZojsgfUpcZK8dX0GdhQ9fLWU1" target="_blank" rel="noopener">Open my upload folder</a>
+              <a class="btn nv hidden" id="folder-link" href="#s7" target="_blank" rel="noopener">Open my upload folder</a>
             </div>
-            <p class="note">Opens Google Drive in a new tab. Drag your files into the folder, or tap New, then File upload. If you're asked to sign in, use any Google account. No Google account? Email your files to <a href="mailto:launchstudio@medmasterscollaborative.com">launchstudio@medmasterscollaborative.com</a> instead.</p>
+            <p class="note hidden" id="folder-yes">Opens your private Google Drive folder in a new tab. Only you and I can see it. Drag your files in, or tap New, then File upload. Sign in with the Google account for the email you gave me. No Google account? Email your files to <a href="mailto:launchstudio@medmasterscollaborative.com">launchstudio@medmasterscollaborative.com</a> instead.</p>
+            <p class="note" id="folder-no"><strong>Your private folder link comes in your welcome email.</strong> Each client gets their own Google Drive folder that only you and I can see. Use the link from that email to come back to this page, and the upload button will appear here. Can't find it? Email <a href="mailto:launchstudio@medmasterscollaborative.com">launchstudio@medmasterscollaborative.com</a> and I'll send it again.</p>
             <fieldset class="grp" style="margin:20px 0 0">
               <legend>Upload status</legend>
               <div class="opts">
@@ -774,7 +775,13 @@ footer ul a:hover{color:var(--light)}
   /* Per-client folder: send clients .../discover/?folder=DRIVE_FOLDER_ID */
   const params = new URLSearchParams(location.search);
   const fid = params.get('folder');
-  if (fid && /^[A-Za-z0-9_-]{10,}$/.test(fid)) document.getElementById('folder-link').href = 'https://drive.google.com/drive/folders/' + fid;
+  if (fid && /^[A-Za-z0-9_-]{10,}$/.test(fid)) {
+    const fl = document.getElementById('folder-link');
+    fl.href = 'https://drive.google.com/drive/folders/' + fid;
+    fl.classList.remove('hidden');
+    document.getElementById('folder-yes').classList.remove('hidden');
+    document.getElementById('folder-no').classList.add('hidden');
+  }
 
   const form = document.getElementById('disc'), KEY = 'ls-discovery-v1', saved = document.getElementById('saved');
   const ctrls = () => Array.from(form.querySelectorAll('input,textarea,select'));
