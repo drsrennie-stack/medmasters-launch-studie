@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Certificate | Launch Studio by MedMasters</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ch:#1B1B1D;--ox:#8B3A2E;--gold:#C9A14A;--champ:#D9BC82;--grey:#4A4A4F;--line:#E5E5E7;--f:"Plus Jakarta Sans",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:#FAFAF9;color:var(--ch);font:400 16px/1.55 var(--f)}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ch);color:#fff;padding:10px 16px;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+.tools{max-width:1000px;margin:0 auto;padding:28px 24px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.tools p{margin:0;color:var(--grey);font-size:15px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--ox);color:#fff;border:0;border-radius:4px;font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:#6F2D23}
+.cert{max-width:1000px;margin:24px auto 48px;background:var(--ch);color:#F5F1E8;padding:56px 64px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mark{text-align:center;line-height:1}
+.mark b{display:block;font:600 30px var(--serif);letter-spacing:.3em;text-transform:uppercase}
+.mark span{display:block;font:700 12px var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--champ);margin-top:10px}
+h1{margin:40px 0 6px;text-align:center;font:500 italic clamp(34px,5vw,54px)/1.1 var(--serif);color:var(--champ)}
+.kind{text-align:center;font:700 13px var(--f);letter-spacing:.26em;text-transform:uppercase;margin:0}
+.value{text-align:center;margin:26px 0 0;font:800 44px/1 var(--f);letter-spacing:-.02em;color:#fff}
+.value small{display:block;margin-top:8px;font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:#CFCFD3}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;margin:40px 0 0}
+.fields .full{grid-column:1/-1}
+label{display:block;font:700 11px var(--f);letter-spacing:.22em;text-transform:uppercase;color:#CFCFD3;margin-bottom:6px}
+input,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(207,207,211,.55);color:#fff;font:500 20px var(--serif);padding:6px 2px;border-radius:0}
+textarea{resize:none;min-height:60px}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:40px 0 0;font-size:14px;color:#E4E4E7}
+.inc h2{font:700 11px var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--champ);margin:0 0 8px}
+.inc ul{margin:0;padding-left:18px}
+.inc li{padding:2px 0}
+.foot{margin:36px 0 0;text-align:center;font-size:13px;color:#CFCFD3}
+.foot strong{color:#fff}
+@media(max-width:700px){.cert{padding:36px 24px}.fields,.inc{grid-template-columns:1fr}}
+@media print{
+  @page{size:letter landscape;margin:0.35in}
+  body{background:#fff}
+  .tools,.skip{display:none}
+  html,body{height:auto}
+  .cert{margin:0;max-width:none;box-shadow:none;padding:24px 40px;-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-inside:avoid}
+  h1{margin-top:14px;font-size:40px}.value{margin-top:12px;font-size:36px}.fields{margin-top:14px;gap:10px 28px}.inc{margin-top:14px;font-size:12.5px}.foot{margin-top:12px;font-size:11.5px}
+  textarea{min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#cert" target="_top">Skip to certificate</a>
+<main>
+<div class="tools">
+  <p>Type the names and a short message, then print or save as PDF. Use landscape and turn on background graphics.</p>
+  <button class="btn" type="button" id="print">Print certificate</button>
+</div>
+<article class="cert" id="cert" aria-labelledby="c-title">
+  <div class="mark" aria-label="Launch Studio by MedMasters"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <h1 id="c-title">A new website for the new year</h1>
+  <p class="kind">Business Starter Kit · Gift Certificate</p>
+  <p class="value">$499<small>Value · No expiration</small></p>
+  <div class="fields">
+    <div><label for="to">For</label><input id="to" type="text" autocomplete="off"></div>
+    <div><label for="from">From</label><input id="from" type="text" autocomplete="off"></div>
+    <div class="full"><label for="msg">Message</label><textarea id="msg" rows="2"></textarea></div>
+    <div><label for="num">Certificate number</label><input id="num" type="text" autocomplete="off"></div>
+    <div><label for="date">Date issued</label><input id="date" type="text" autocomplete="off"></div>
+  </div>
+  <div class="inc">
+    <div>
+      <h2>Includes</h2>
+      <ul>
+        <li>One landing page with a booking or contact option</li>
+        <li>One round of revisions</li>
+        <li>A 30-minute kickoff call</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <ul>
+        <li>Domain, platform fees, extra pages, monthly marketing and ad spend are not included</li>
+        <li>Builds start the week of January 4, 2027</li>
+        <li>No specific results are promised</li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot">To redeem, email <strong>launchstudio@medmasterscollaborative.com</strong> with your certificate number.<br>MedMasters Launch Studio, a service of MedMasters Collaborative, LLC</p>
+</article>
+</main>
+<script>document.getElementById('print').addEventListener('click',function(){window.print();});</script>
+<!-- Iframe height sender -->
+<script>
+(function () {
+  var id = 'medmasters-launch-studio-gift-certificate';
+  function send() {
+    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    try { window.parent.postMessage({ id: id, type: 'iframe-height', height: h }, '*'); } catch (e) {}
+  }
+  if ('ResizeObserver' in window) { new ResizeObserver(send).observe(document.body); }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+})();
+</script>
+</body>
+</html>
