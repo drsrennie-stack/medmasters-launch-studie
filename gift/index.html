@@ -383,6 +383,12 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
 .soft-bg .fine{color:var(--grey)}
 @media(max-width:760px){.kit{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+.founder{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:clamp(24px,4vw,48px);align-items:center}
+.founder h2{margin:0 0 18px}
+.founder img{grid-column:2;grid-row:1;width:200px;height:auto;aspect-ratio:220/310;object-fit:cover;border-radius:2px}
+.founder p{color:var(--grey);margin:0 0 1em;max-width:62ch}
+.founder .more{font-weight:600;color:var(--ox);text-underline-offset:4px}
+@media(max-width:640px){.founder{grid-template-columns:minmax(0,1fr)}.founder img{grid-column:auto;grid-row:auto;width:160px}}
 </style>
 <!-- Meta Pixel (Launch Studio website dataset). Page views plus checkout and booking clicks only; never form contents. -->
 <script>
@@ -420,12 +426,14 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
       <p class="eb" style="color:var(--light)">Holiday gift · Business Starter Kit</p>
       <h1 id="g-title">Give a <em class="s" style="color:var(--terra)">new website</em> for the new year.</h1>
       <p class="sub">Know someone with a business idea, a side hustle, or a shop that still has no website? Give them a landing page built by Launch Studio. You buy the gift now, and I build it with them in January.</p>
+      <p class="sub" style="margin-top:12px">Starting a business yourself? You can buy it for yourself, too.</p>
       <p class="val"><b>$499</b><span>Gift value · No expiration</span></p>
       <div class="ctas">
         <a class="btn ox" href="https://www.medmasterscollaborative.com/offers/3rgj8PFL/checkout" target="_blank" rel="noopener">Buy the gift</a>
         <a class="btn gold" href="#included" target="_top">See what's included</a>
       </div>
-      <p class="fine" style="color:var(--soft)">Available through December 24, 2026. Builds start the week of January 4, 2027.</p>
+      <p class="fine" style="color:var(--light);font-weight:600">Full refund if they can't use it.</p>
+      <p class="fine" style="color:var(--soft);margin-top:6px">Order by December 22 to have your printable certificate by email before Christmas. Available through December 24, 2026. Builds start the week of January 4, 2027.</p>
     </div>
   </section>
 
@@ -470,6 +478,18 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
     </div>
   </section>
 
+  <section aria-labelledby="h-who">
+    <div class="wrap founder">
+      <img src="../sharilyn.jpg" width="220" height="310" alt="Dr. Sharilyn Rennie" loading="lazy">
+      <div>
+        <h2 id="h-who">Who builds <em class="s">it.</em></h2>
+        <p>I'm Dr. Sharilyn Rennie, founder and Learning Architect of MedMasters Collaborative. I'm a doctor and an educator, and my work brings together three things I love: technology, course design and medical education. I build online courses, learning tools and websites that take something complicated and make it simple to use.</p>
+        <p>Launch Studio brings that same care to small businesses. I build every gift page myself, and I work with the person who receives it from the first kickoff call to launch day.</p>
+        <p><a class="more" href="../#about" target="_top">More about me and Launch Studio</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="soft-bg" aria-labelledby="h-fine">
     <div class="wrap legal">
       <h2 id="h-fine">Gift certificate terms</h2>
@@ -482,8 +502,9 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
         <li>Healthcare businesses such as clinics and med spas are welcome. The gift covers a fixed-price page and is never tied to patients, bookings or results.</li>
         <li>No specific results are promised from any website.</li>
       </ul>
-      <p>Questions before you buy? Email <a href="mailto:launchstudio@medmasterscollaborative.com">launchstudio@medmasterscollaborative.com</a>.</p>
+      <p>Questions before you buy? <a href="https://calendly.com/medmasterslaunchstudio/30min" target="_blank" rel="noopener">Book a free 30-minute call</a> or email <a href="mailto:launchstudio@medmasterscollaborative.com">launchstudio@medmasterscollaborative.com</a>.</p>
       <div class="ctas" style="justify-content:flex-start;margin-top:28px"><a class="btn ox" href="https://www.medmasterscollaborative.com/offers/3rgj8PFL/checkout" target="_blank" rel="noopener">Buy the gift, $499</a></div>
+      <p class="fine">No expiration. Full refund if they can't use it.</p>
     </div>
   </section>
 </main>
