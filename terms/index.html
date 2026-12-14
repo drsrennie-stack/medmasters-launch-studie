@@ -365,6 +365,16 @@ footer .legal-foot{margin-top:24px;padding-top:20px;border-top:1px solid rgba(20
 footer .legal-foot p{margin:0 0 8px;font-size:13px;line-height:1.6;color:var(--soft);max-width:none}
 footer .legal-foot a{color:var(--light);text-underline-offset:3px}
 </style>
+<!-- Meta Pixel (Launch Studio website dataset). Page views plus checkout and booking clicks only; never form contents. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1724766839100244');fbq('track','PageView');
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.href;
+if(h.indexOf('/offers/3rgj8PFL/checkout')>-1)fbq('track','InitiateCheckout',{value:499,currency:'USD',content_name:'Gift certificate'});
+else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1724766839100244&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <a class="skip" href="#main" target="_top">Skip to main content</a>
@@ -535,6 +545,7 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
       <section id="privacy" aria-labelledby="h-privacy">
         <h2 id="h-privacy">Your information</h2>
         <p>Information you send through this site's forms or booking tools is used only to reply to you and provide services. It is never sold. You can ask me to update or delete your information at any time by email.</p>
+        <p>This site uses the Meta Pixel, a small piece of code from Meta (Facebook and Instagram). It tells us which pages people visit after seeing one of our ads, so we can see which ads are useful and show them to people likely to care. It does not collect anything you type into forms. Meta may use cookies to do this, under <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's privacy policy</a>. You can limit ad tracking in your <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noopener">Meta ad preferences</a> or by blocking third-party cookies in your browser.</p>
       </section>
 
       <section id="liability" aria-labelledby="h-liability">

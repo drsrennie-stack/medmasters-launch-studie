@@ -121,3 +121,10 @@ Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
 - Estimator: with an ad budget and Establish or Grow, it adds the $149 ads add-on line and includes it in the studio fee total; results stay in the existing aria-live region.
 - Checked: no console errors; no horizontal overflow at 375px.
 - Reviewer: Claude (automated checks). Screen reader pass by a person still recommended.
+
+## Meta Pixel (added Dec 13, 2026)
+
+- Pixel script added to the main page, gift page, case studies and Terms. Not on the discovery page, setup guide or certificate.
+- Tracks PageView, plus InitiateCheckout (gift checkout link) and Schedule (Calendly link) clicks. It never reads form fields.
+- The script adds no visible elements; the noscript image is hidden and has an empty alt. No change to keyboard flow or contrast.
+- Disclosure added to Terms, "Your information" (#privacy), with links to Meta's privacy policy and ad preferences.
