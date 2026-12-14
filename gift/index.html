@@ -539,6 +539,14 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
   send();
   // When embedded (Kajabi), in-page links ask the parent page to scroll instead of leaving it
   if (window.self !== window.top) {
+    // On the Kajabi /gift page: site links go to the Kajabi Launch Studio page, checkout opens in the same tab
+    var LS = 'https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative';
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      var h = a.getAttribute('href');
+      if (h === '../') a.setAttribute('href', LS);
+      else if (h.indexOf('../#') === 0) a.setAttribute('href', LS + h.slice(2));
+      else if (h.indexOf('medmasterscollaborative.com/offers/') > -1) { a.setAttribute('target', '_top'); a.removeAttribute('rel'); }
+    });
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"],a[data-kajabi]');
       if (!a) return;
