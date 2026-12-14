@@ -7,18 +7,18 @@
 .cols b{display:block;font-size:24px;letter-spacing:.24em;color:#D8B878;margin-bottom:10px}
 </style></head><body>
 <div class="brand"><div class="w">LAUNCH STUDIO</div><div class="s">BY MEDMASTERS</div></div>
-<div class="sc" id="s1" data-a="0" data-b="3.6">
+<div class="sc" id="s1" data-a="0" data-b="4.6">
   <span class="l big" data-d="0.2">Everyone has to</span>
   <span class="l it" data-d="0.9">start somewhere.</span>
 </div>
-<div class="sc" id="s2" data-a="3.6" data-b="8.6">
+<div class="sc" id="s2" data-a="4.6" data-b="10.6">
   <span class="l eye" data-d="0.1">MAYBE YOU HAVE</span>
   <span class="l mid" data-d="0.5">A great idea.</span>
   <span class="l mid" data-d="1.1" style="margin-top:14px">A small budget.</span>
   <span class="l mid" data-d="1.7" style="margin-top:14px">No time to learn the tech.</span>
   <span class="l it" data-d="2.6" style="font-size:92px;margin-top:40px">That's enough to start.</span>
 </div>
-<div class="sc" id="s3" data-a="8.6" data-b="15">
+<div class="sc" id="s3" data-a="10.6" data-b="18">
   <span class="l mid" data-d="0.1">Start where you are.</span>
   <span class="l it" data-d="0.5" style="font-size:84px">Grow at your own pace.</span>
   <svg id="arc" class="l" data-d="0.9" viewBox="0 0 1200 420">
@@ -29,17 +29,17 @@
   </svg>
   <div class="cols"><div id="c0"><b>LAUNCH</b>A website that brings in customers.</div><div id="c1"><b>GROW</b>Monthly help from $99/mo.</div><div id="c2"><b>SCALE</b>Ads and more, when you're ready.</div></div>
 </div>
-<div class="sc" id="s4" data-a="15" data-b="99">
+<div class="sc" id="s4" data-a="18" data-b="99">
   <span class="l mid" data-d="0.2" style="font-size:80px">You don't have to build it alone.</span>
   <span class="l it" data-d="1.0" style="margin-top:20px">We grow together.</span>
 </div>
 <div class="foot" id="foot"><span>Free 30-minute consult.</span><b>Link on our Page</b></div>
 <div class="bar" id="bar"></div>
-<script>window.D=20;window.FOOT=15.6;
+<script>window.D=23;window.FOOT=18.6;
 const P=[[200,382],[600,280],[1000,98]];
 const g=document.getElementById('dots');P.forEach(([x,y],i)=>{g.insertAdjacentHTML('beforeend',`<g id="d${i}" opacity="0"><circle cx="${x}" cy="${y}" r="26" fill="none" stroke="#AD4D3F" stroke-width="2" opacity=".6"/><circle cx="${x}" cy="${y}" r="15" fill="#AD4D3F" stroke="#1B1B1D" stroke-width="5"/></g>`)});
 const ap=document.getElementById('ap');const L=ap.getTotalLength();ap.style.strokeDasharray=L;
-window.extra=t=>{const u=t-9.6;const pr=Math.max(0,Math.min(1,u/3.2));const e=pr<.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2;ap.style.strokeDashoffset=L*(1-e);
+window.extra=t=>{const u=t-11.6;const pr=Math.max(0,Math.min(1,u/3.2));const e=pr<.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2;ap.style.strokeDashoffset=L*(1-e);
  const fr=[0.15,0.5,0.86];fr.forEach((f,i)=>{const k=Math.max(0,Math.min(1,(e-f)/0.06));document.getElementById('d'+i).setAttribute('opacity',k);const c=document.getElementById('c'+i);c.style.opacity=k;c.style.transform=`translateY(${(1-k)*20}px)`;});
  document.getElementById('tip').setAttribute('opacity',e>=.99?1:0);};
 </script><script src="base.js"></script><script>setT(0)</script></body></html>

@@ -23,26 +23,26 @@ body{font-family:"Plus Jakarta Sans",sans-serif;color:#F5F1EA}
 </style></head><body>
 <div class="brand"><div class="w">LAUNCH STUDIO</div><div class="s">BY MEDMASTERS</div></div>
 
-<div class="sc" id="s1" data-a="0" data-b="3.7">
+<div class="sc" id="s1" data-a="0" data-b="4.7">
   <span class="l big" data-d="0.2">Ever had a</span>
   <span class="l it" data-d="0.6">great business idea?</span>
 </div>
-<div class="sc" id="s2" data-a="3.7" data-b="7.6">
+<div class="sc" id="s2" data-a="4.7" data-b="9.6">
   <span class="l mid" data-d="0.1">Then you hit the wall.</span>
   <span class="l body" data-d="0.7">The tech.</span>
   <span class="l body" data-d="1.2" style="margin-top:6px">The learning curve.</span>
   <span class="l body" data-d="1.7" style="margin-top:6px">Not enough time.</span>
 </div>
-<div class="sc" id="s3" data-a="7.6" data-b="11.3">
+<div class="sc" id="s3" data-a="9.6" data-b="14.3">
   <span class="l mid" data-d="0.1">So you ask for help...</span>
   <span class="l it" data-d="0.8" style="font-size:96px;margin-top:20px">and the quote is way out of budget.</span>
 </div>
-<div class="sc" id="s4" data-a="11.3" data-b="15">
+<div class="sc" id="s4" data-a="14.3" data-b="19">
   <span class="l eye" data-d="0.1">THAT'S WHAT THIS IS FOR</span>
   <span class="l big" data-d="0.4">Big business capabilities.</span>
   <span class="l it" data-d="1.0">Small business pricing.</span>
 </div>
-<div class="sc" id="s5" data-a="15" data-b="99">
+<div class="sc" id="s5" data-a="19" data-b="99">
   <span class="l eye" data-d="0.1">HOLIDAY GIFT · BUSINESS STARTER KIT</span>
   <span class="l mid" data-d="0.4">A landing page, built for you, starting in January.</span>
   <span class="l price" data-d="0.9"><span class="pw">$499<svg id="orn" viewBox="0 0 90 180" aria-hidden="true"><defs><radialGradient id="rg" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#E8676B"/><stop offset=".45" stop-color="#B3222B"/><stop offset="1" stop-color="#6E1219"/></radialGradient></defs><line x1="45" y1="0" x2="45" y2="70" stroke="#D8B878" stroke-width="2.5"/><circle cx="45" cy="70" r="5" fill="none" stroke="#D8B878" stroke-width="2.5"/><rect x="34" y="74" width="22" height="12" rx="2" fill="#D8B878"/><circle cx="45" cy="126" r="42" fill="url(#rg)"/><ellipse cx="31" cy="108" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-35 31 108)"/></svg></span></span>
@@ -51,7 +51,7 @@ body{font-family:"Plus Jakarta Sans",sans-serif;color:#F5F1EA}
 <div class="foot" id="foot"><span>Available through December 24.</span><b>Tap See details</b></div>
 <div class="bar" id="bar"></div>
 <script>
-const D=19;
+const D=23;
 const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
 window.setT=function(t){
   document.querySelectorAll('.sc').forEach(s=>{
@@ -65,8 +65,8 @@ window.setT=function(t){
       l.style.opacity=p; l.style.transform=`translateY(${(1-p)*36}px)`;
     });
   });
-  const f=ease((t-15.6)/0.5);document.getElementById('foot').style.opacity=f;
-  const o=document.getElementById('orn'),t0=16.6,u=t-t0,dp=ease(u/0.7);
+  const f=ease((t-19.6)/0.5);document.getElementById('foot').style.opacity=f;
+  const o=document.getElementById('orn'),t0=20.6,u=t-t0,dp=ease(u/0.7);
   const ang=u<0?0:14*Math.exp(-u*0.8)*Math.sin(u*4.4)+2*Math.sin(u*2.1);
   o.style.opacity=u<0?0:Math.min(1,u/0.25);
   o.style.transform=`translateY(${-(1-dp)*140}px) rotate(${ang}deg)`;
