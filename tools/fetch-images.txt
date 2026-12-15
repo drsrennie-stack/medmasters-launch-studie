@@ -1,5 +1,0 @@
-bakery-window.jpg https://images.unsplash.com/photo-1620830958756-46335282c574?w=1800&q=80&fm=jpg&fit=max
-bakery-baker.jpg https://images.unsplash.com/photo-1759459981049-1a658da71c33?w=1800&q=80&fm=jpg&fit=max
-groom-hero.jpg https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=1800&q=80&fm=jpg&fit=max
-groom-run.jpg https://images.unsplash.com/photo-1560807707-8cc77767d783?w=1800&q=80&fm=jpg&fit=max
-groom-shihtzu.jpg https://images.unsplash.com/photo-1534361960057-19889db9621e?w=1800&q=80&fm=jpg&fit=max
