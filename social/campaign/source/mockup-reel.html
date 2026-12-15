@@ -122,7 +122,7 @@ window.setT=function(t){
   p.style.transform=ck?'scale(.85)':'none';
   document.getElementById('done').style.opacity=ease((t-(pa+1.0))/0.3);
   // reveal scroll
-  const r=ease((t-12.1)/2.6);document.getElementById('dimg').style.transform=`translateY(${-r*520}px)`;
+  const r=ease((t-12.1)/2.6);document.getElementById('dimg').style.transform=`translateY(${-r*300}px)`;
   document.getElementById('foot').style.opacity=ease((t-15.8)/0.4);
   document.getElementById('bar').style.width=(888*Math.min(1,t/D))+'px';
 };
