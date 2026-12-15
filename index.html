@@ -138,17 +138,17 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
   .hero .scA{opacity:0;animation:scA 3.8s ease forwards}
   .hero .scA .hook2{opacity:0;animation:rise .7s ease forwards}
   .hero .s1{animation-delay:.3s}.hero .s1 .hook2{animation-delay:1s}
-  .hero .s2{animation-delay:4.2s}.hero .s2 .l1{animation-delay:4.9s}.hero .s2 .l2{animation-delay:5.4s}.hero .s2 .l3{animation-delay:5.9s}
-  .hero .s3{animation-delay:8.1s}.hero .s3 .hook2{animation-delay:8.9s}
-  .hero .s4{animation-delay:12s;animation-duration:5.4s}.hero .s4 .x1{animation-delay:12.5s}.hero .s4 .x2{animation-delay:12.8s}.hero .s4 .x3{animation-delay:13.1s}
-  .hero .s4 .pen path{stroke-dasharray:1;stroke-dashoffset:1;animation:pen .7s cubic-bezier(.45,0,.3,1) forwards}
-  .hero .s4 .x1 .pen path{animation-delay:13.8s}.hero .s4 .x2 .pen path{animation-delay:14.7s}.hero .s4 .x3 .pen path{animation-delay:15.6s}
-  .hero .scB{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) 17.5s forwards}
-  .hero .scB .what{opacity:0;animation:rise .8s ease 18.1s forwards}
-  .hero .st6{animation-delay:18.4s}.hero .st7{animation-delay:18.4s}.hero .st8{animation-delay:18.6s}
+  .hero .s2{animation-delay:4.2s;animation-duration:4.6s}.hero .s2 .l1{animation-delay:5s}.hero .s2 .l2{animation-delay:5.9s}.hero .s2 .l3{animation-delay:6.8s}
+  .hero .s3{animation-delay:8.9s}.hero .s3 .hook2{animation-delay:9.7s}
+  .hero .s4{animation-delay:12.8s;animation-duration:6.4s}.hero .s4 .x1{animation-delay:13.4s}.hero .s4 .x2{animation-delay:14.2s}.hero .s4 .x3{animation-delay:15s}
+  .hero .s4 .pen{clip-path:inset(0 100% 0 0);animation:pen .7s cubic-bezier(.45,0,.3,1) forwards}
+  .hero .s4 .x1 .pen{animation-delay:15.8s}.hero .s4 .x2 .pen{animation-delay:16.7s}.hero .s4 .x3 .pen{animation-delay:17.6s}
+  .hero .scB{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) 19.3s forwards}
+  .hero .scB .what{opacity:0;animation:rise .8s ease 19.9s forwards}
+  .hero .st6{animation-delay:.8s}.hero .st7{animation-delay:.8s}.hero .st8{animation-delay:1s}
 }
 @keyframes rise{to{opacity:1;transform:none}}
-@keyframes pen{to{stroke-dashoffset:0}}
+@keyframes pen{to{clip-path:inset(0 0 0 0)}}
 .hero .x .pen{position:absolute;left:-6%;top:-8%;width:112%;height:116%;overflow:visible;pointer-events:none}
 .hero .x .pen path{fill:none;stroke:#B5523F;stroke-width:3.5px;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .hero.done .st,.hero.done .scB,.hero.done .scB .what,.hero.done .scA .hook2{opacity:1!important;transform:none!important;animation:none!important}
@@ -174,7 +174,7 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
 .arc text{font-family:var(--f);font-size:12px;font-weight:700;letter-spacing:.28em;fill:var(--soft)}
 .arc .now{fill:var(--champ)}
 @media (prefers-reduced-motion:no-preference){
-  .arc .path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease 18.6s forwards}
+  .arc .path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease 20s forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
 }
 
@@ -1250,7 +1250,7 @@ const PRICING = {
 <script>
 /* Skip the opening animation as soon as the visitor scrolls, taps, clicks or presses a key. */
 (function(){var h=document.getElementById('top');if(!h)return;var done=false;function skip(){if(done)return;done=true;h.classList.add('done');['scroll','wheel','touchstart','pointerdown','keydown'].forEach(function(e){window.removeEventListener(e,skip,true);});}
-['scroll','wheel','touchstart','pointerdown','keydown'].forEach(function(e){window.addEventListener(e,skip,{capture:true,passive:true});});setTimeout(skip,20000);})();
+['scroll','wheel','touchstart','pointerdown','keydown'].forEach(function(e){window.addEventListener(e,skip,{capture:true,passive:true});});setTimeout(skip,21500);})();
 </script>
 </body>
 </html>
