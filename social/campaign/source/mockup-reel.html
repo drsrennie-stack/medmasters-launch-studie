@@ -8,7 +8,7 @@ body{font-family:"Plus Jakarta Sans",sans-serif;color:#F5F1EA}
 .brand .w{font-family:"Cormorant Garamond",serif;font-size:44px;letter-spacing:.32em}
 .brand .s{font-size:20px;letter-spacing:.3em;font-weight:700;margin-top:10px;color:#C9AE78}
 .sc{position:absolute;inset:0;opacity:0}
-.tag{display:inline-block;background:#7A2E3A;color:#fff;font-size:30px;font-weight:700;letter-spacing:.16em;padding:14px 26px;border-radius:6px}
+.tag{display:inline-block;background:#8B3A2E;color:#fff;font-size:30px;font-weight:700;letter-spacing:.16em;padding:14px 26px;border-radius:6px}
 .big{font-size:92px;font-weight:800;line-height:1.04;letter-spacing:-.02em}
 .it{font-family:"Cormorant Garamond",serif;font-style:italic;color:#D8B878;font-weight:400}
 .mid{font-size:60px;font-weight:700;line-height:1.15}
@@ -23,14 +23,14 @@ body{font-family:"Plus Jakarta Sans",sans-serif;color:#F5F1EA}
 .form h3{font-size:44px;font-weight:800;text-align:center;line-height:1.15}
 .form .s{text-align:center;font-size:28px;color:#4A4A4F;margin:14px 0 34px}
 .f{background:#F3F3F4;border-radius:10px;height:84px;margin-top:16px;padding:0 26px;display:flex;align-items:center;font-size:34px;color:#8A8A90;position:relative;border:3px solid transparent}
-.f.on{border-color:#7A2E3A;background:#fff}
+.f.on{border-color:#8B3A2E;background:#fff}
 .f.filled{color:#1B1B1D}
 .f .c{display:inline-block;width:3px;height:38px;background:#1B1B1D;margin-left:3px;vertical-align:middle}
-.sub{margin-top:30px;background:#7A2E3A;color:#fff;height:92px;border-radius:10px;display:grid;place-items:center;font-size:32px;font-weight:700;transition:none}
+.sub{margin-top:30px;background:#8B3A2E;color:#fff;height:92px;border-radius:10px;display:grid;place-items:center;font-size:32px;font-weight:700;transition:none}
 .ptr{position:absolute;width:54px;height:54px;z-index:9;opacity:0}
 .done{position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
 .done b{font-size:50px}.done span{font-size:30px;color:#4A4A4F;margin-top:12px}
-.chk{width:110px;height:110px;border-radius:50%;background:#7A2E3A;color:#fff;display:grid;place-items:center;font-size:64px;margin-bottom:26px}
+.chk{width:110px;height:110px;border-radius:50%;background:#8B3A2E;color:#fff;display:grid;place-items:center;font-size:64px;margin-bottom:26px}
 /* reveal */
 .lap{position:absolute;left:60px;right:60px;top:640px;height:700px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .lap .b{height:44px;background:#E3E1DD;display:flex;align-items:center;gap:10px;padding:0 18px}
@@ -42,7 +42,7 @@ body{font-family:"Plus Jakarta Sans",sans-serif;color:#F5F1EA}
 .foot{position:absolute;left:96px;right:96px;bottom:430px;display:flex;justify-content:space-between;font-size:28px;color:#cfc8bc;opacity:0}
 .foot b{color:#F5F1EA}
 .cap{font-size:26px;color:#a9a39a}
-.bar{position:absolute;left:96px;bottom:390px;height:4px;background:#7A2E3A;width:0}
+.bar{position:absolute;left:96px;bottom:390px;height:4px;background:#8B3A2E;width:0}
 </style></head><body>
 <div class="brand"><div class="w">LAUNCH STUDIO</div><div class="s">BY MEDMASTERS</div></div>
 
@@ -118,7 +118,7 @@ window.setT=function(t){
   const btn=document.getElementById('btn').getBoundingClientRect();
   const x0=900,y0=1700,x1=btn.left+btn.width*0.62,y1=btn.top+btn.height*0.45, e=ease(u);
   p.style.left=(x0+(x1-x0)*e)+'px';p.style.top=(y0+(y1-y0)*e)+'px';
-  const ck=t>pa+0.75&&t<pa+0.95;document.getElementById('btn').style.background=ck?'#5B1F2A':'#7A2E3A';
+  const ck=t>pa+0.75&&t<pa+0.95;document.getElementById('btn').style.background=ck?'#6F2D23':'#8B3A2E';
   p.style.transform=ck?'scale(.85)':'none';
   document.getElementById('done').style.opacity=ease((t-(pa+1.0))/0.3);
   // reveal scroll
