@@ -57,8 +57,9 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.08}
 h1{font-size:clamp(40px,6.4vw,76px)}
 h2{font-size:clamp(30px,3.8vw,44px);max-width:20ch}
 h3{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
-/* italic serif accent words (the part you loved) */
-em.s{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0;font-size:1.08em;color:var(--ox)}
+/* accent words: same font as the heading, colour only (no italics, her rule Dec 15) */
+em.s{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;font-size:1em;color:var(--ox)}
+@media (min-width:640px){#hero-title em.s{white-space:nowrap}}
 .dark em.s{color:var(--champ)}
 p{margin:0 0 1em}
 a{color:inherit}
@@ -158,7 +159,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .chips input:checked+label{background:var(--ox);border-color:var(--terra);color:var(--light);box-shadow:inset 0 0 0 1px var(--terra)}
 .chips input:focus-visible+label{outline:3px solid var(--champ);outline-offset:3px}
 .suggest{margin:24px 0 0;min-height:3.3em;font-size:17px;color:var(--soft)}
-.suggest strong{font:italic 500 24px var(--serif);color:var(--champ)}
+.suggest strong{font:700 20px var(--f);color:var(--champ)}
 .suggest a{color:var(--champ);text-underline-offset:4px}
 
 /* plan cards (MedMasters coaching cards) */
@@ -207,7 +208,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .duo .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
 .duo p{margin:0}
 @media(max-width:680px){.duo{grid-template-columns:minmax(0,1fr)}.duo>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:28px}}
-.line{font:500 italic clamp(20px,2.4vw,24px)/1.35 'Cormorant Garamond',Georgia,serif;color:var(--ox);margin:40px 0 0}
+.line{font:600 clamp(18px,2vw,21px)/1.4 var(--f);color:var(--ox);margin:40px 0 0}
 #better-together .ctas,#founding .ctas{margin-top:40px}
 /* Founding partners: maroon accents instead of gold (her ask, Dec 12).
    Maroon text is only used at heading size (3.2:1 passes AA large); small text stays light. */
@@ -265,7 +266,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .flow-branches::after{content:"";position:absolute;top:18px;left:calc(100%/6);right:calc(100%/6);height:1px;background:rgba(207,207,211,.45)}
 .flow-branches>li{position:relative;display:flex;flex-direction:column;align-items:center}
 .flow-branches>li::before{content:"";position:absolute;top:-18px;left:50%;width:1px;height:18px;background:rgba(207,207,211,.45)}
-.flow-q{margin:6px 0 0;text-align:center;font:italic 500 22px/1.3 var(--serif);color:var(--champ)}
+.flow-q{margin:6px 0 0;text-align:center;font:700 19px/1.35 var(--f);color:var(--champ)}
 .flow-q::after{content:"\2193";display:block;font:400 18px/1 var(--f);color:var(--soft);margin:10px 0}
 .flow-card{flex:1;width:100%;background:rgba(255,255,255,.05);border-radius:6px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .flow-card p{margin:0;color:var(--soft);font-size:15px}.flow-card .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--light)}.flow-card strong{color:#fff}

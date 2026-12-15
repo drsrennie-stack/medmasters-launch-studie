@@ -47,8 +47,8 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.08}
 h1{font-size:clamp(40px,6.4vw,76px)}
 h2{font-size:clamp(30px,3.8vw,44px);max-width:20ch}
 h3{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
-/* italic serif accent words (the part you loved) */
-em.s{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0;font-size:1.08em;color:var(--ox)}
+/* accent words: same font as the heading, colour only (no italics, her rule Dec 15) */
+em.s{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;font-size:1em;color:var(--ox)}
 .dark em.s{color:var(--champ)}
 p{margin:0 0 1em}
 a{color:inherit}
@@ -147,7 +147,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .chips input:checked+label{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .chips input:focus-visible+label{outline:3px solid var(--champ);outline-offset:3px}
 .suggest{margin:24px 0 0;min-height:3.3em;font-size:17px;color:var(--soft)}
-.suggest strong{font:italic 500 24px var(--serif);color:var(--champ)}
+.suggest strong{font:700 20px var(--f);color:var(--champ)}
 .suggest a{color:var(--champ);text-underline-offset:4px}
 
 /* plan cards (MedMasters coaching cards) */
@@ -178,7 +178,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .duo .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
 .duo p{margin:0}
 @media(max-width:680px){.duo{grid-template-columns:minmax(0,1fr)}.duo>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:28px}}
-.line{font:500 italic clamp(20px,2.4vw,24px)/1.35 'Cormorant Garamond',Georgia,serif;color:var(--ox);margin:40px 0 0}
+.line{font:600 clamp(18px,2vw,21px)/1.4 var(--f);color:var(--ox);margin:40px 0 0}
 #better-together .ctas,#founding .ctas{margin-top:40px}
 .prin.four{grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0}
 .prin>li{padding:0 28px;border-left:1px solid var(--line)}
