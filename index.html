@@ -126,7 +126,7 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
 
 .hero{min-height:100svh;background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(217,188,130,.10),rgba(217,188,130,0) 70%),var(--navy)}
 .hero .hook{margin:0 auto;max-width:30ch;font:800 clamp(30px,4.6vw,56px)/1.12 var(--f);letter-spacing:-.02em;color:#fff}
-.hero .s2 .hook2{margin-top:6px}.hero .hook2.big2{font-size:clamp(30px,4.6vw,56px)}
+.hero .s2 .hook2,.hero .s4 .hook2{margin-top:6px}.hero .s4 .x{position:relative;width:max-content;margin-left:auto;margin-right:auto}.hero .hook2.big2{font-size:clamp(30px,4.6vw,56px)}
 .hero .hook2{margin:14px auto 0;max-width:40ch;text-wrap:balance;font:300 clamp(22px,3vw,36px)/1.3 var(--f);color:var(--champ)}
 .hero h1#hero-title{margin-top:0;max-width:none}
 .hero .stage{display:grid;align-items:center;min-height:clamp(300px,42vh,440px)}
@@ -140,12 +140,15 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
   .hero .s1{animation-delay:.3s}.hero .s1 .hook2{animation-delay:.8s}
   .hero .s2{animation-delay:3.1s}.hero .s2 .l1{animation-delay:3.6s}.hero .s2 .l2{animation-delay:3.9s}.hero .s2 .l3{animation-delay:4.2s}
   .hero .s3{animation-delay:5.9s}.hero .s3 .hook2{animation-delay:6.5s}
-  .hero .s4{animation-delay:8.7s}.hero .s4 .hook2{animation-delay:9.2s}
-  .hero .scB{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) 11.5s forwards}
-  .hero .scB .what{opacity:0;animation:rise .8s ease 12s forwards}
-  .hero .st6{animation-delay:12.2s}.hero .st7{animation-delay:12.2s}.hero .st8{animation-delay:12.4s}
+  .hero .s4{animation-delay:8.7s;animation-duration:3s}.hero .s4 .x1{animation-delay:9.1s}.hero .s4 .x2{animation-delay:9.25s}.hero .s4 .x3{animation-delay:9.4s}
+  .hero .s4 .x::after{content:"";position:absolute;left:-4%;right:-4%;top:54%;height:3px;background:#B5523F;transform:scaleX(0);transform-origin:left;animation:strike .4s ease forwards}
+  .hero .s4 .x1::after{animation-delay:9.8s}.hero .s4 .x2::after{animation-delay:10.15s}.hero .s4 .x3::after{animation-delay:10.5s}
+  .hero .scB{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) 11.8s forwards}
+  .hero .scB .what{opacity:0;animation:rise .8s ease 12.3s forwards}
+  .hero .st6{animation-delay:12.5s}.hero .st7{animation-delay:12.5s}.hero .st8{animation-delay:12.7s}
 }
 @keyframes rise{to{opacity:1;transform:none}}
+@keyframes strike{to{transform:scaleX(1)}}
 .hero.done .st,.hero.done .scB,.hero.done .scB .what,.hero.done .scA .hook2{opacity:1!important;transform:none!important;animation:none!important}
 .hero.done .scA{display:none}
 .hero.done .arc .path{animation:none;stroke-dashoffset:0}
@@ -160,7 +163,7 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
 @media (prefers-reduced-motion:no-preference){.hero .tk-track{animation:tick 26s linear infinite}}
 @media (prefers-reduced-motion:reduce){.hero .tk-track{flex-wrap:wrap;justify-content:center;width:auto}.hero .tk-track>*:nth-child(n+9){display:none}}
 @keyframes tick{to{transform:translateX(-50%)}}
-.hero .what{margin:30px auto 0;max-width:34ch;font:600 clamp(20px,2.3vw,26px)/1.4 var(--f);color:var(--light)}
+.hero .what{text-wrap:balance;margin:30px auto 0;max-width:34ch;font:600 clamp(20px,2.3vw,26px)/1.4 var(--f);color:var(--light)}
 .hero .chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px auto 0;padding:0;max-width:720px}
 .hero .chips li{border:1px solid rgba(217,188,130,.55);border-radius:999px;padding:8px 16px;font:600 14px/1.2 var(--f);color:var(--light)}
 .hero .what+.chips+.sub{margin-top:24px}
@@ -521,12 +524,12 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
           <p class="hook2">and the quote is way out of budget.</p>
         </div>
         <div class="scA s4">
-          <p class="hook">Big business capabilities.</p>
-          <p class="hook2 big2">Small business pricing.</p>
+          <p class="hook">We cross them off your list.</p>
+          <p class="hook2 x x1">The tech.</p><p class="hook2 x x2">The learning curve.</p><p class="hook2 x x3">The cost.</p>
         </div>
         <div class="scB">
           <h1 id="hero-title"><span class="yr">This is your year.</span> Let's build your website and marketing <em class="s ox-dark">together.</em></h1>
-          <p class="what">You serve your customers. We handle the tech and get you out there.</p>
+          <p class="what">You bring the idea. We handle the rest.</p>
         </div>
       </div>
       <hr class="rule st st6">
