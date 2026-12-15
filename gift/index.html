@@ -613,6 +613,17 @@ document.addEventListener('submit',function(ev){var f=ev.target;if(f&&f.closest&
       if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
       t.focus({ preventScroll: true });
     });
+    /* Ad links like medmasterscollaborative.com/gift#mockup: the Kajabi page passes its hash to this frame. */
+    if (location.hash.length > 1) {
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var t = document.getElementById(location.hash.slice(1));
+          if (!t) return;
+          var top = t.getBoundingClientRect().top + window.pageYOffset;
+          try { window.parent.postMessage({ id: id, type: 'iframe-scroll', top: top }, '*'); } catch (err) {}
+        }, 700);
+      });
+    }
   }
 })();
 </script>
