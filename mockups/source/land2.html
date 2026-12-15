@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,sans-serif;background:#F3F0E8;color:#1E2A22}
+.hero{position:relative;height:960px;overflow:hidden;color:#F6F2EA}
+.hero .bg{position:absolute;inset:0;background:url(land-path.jpg) center 55%/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,22,16,.6) 0%,rgba(14,22,16,.15) 30%,rgba(14,22,16,.25) 55%,rgba(14,22,16,.88) 100%)}
+nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:32px 64px;font-size:14px;font-weight:600;letter-spacing:.06em}
+.logo{font-family:"Playfair Display",serif;font-size:28px;letter-spacing:0;font-weight:600}
+.logo small{display:block;font-family:Manrope;font-size:11px;letter-spacing:.32em;font-weight:700;opacity:.85;margin-top:2px}
+nav .l{display:flex;gap:36px;align-items:center}
+.pill{background:#F6F2EA;color:#1E2A22;padding:14px 24px;border-radius:999px}
+.content{position:absolute;z-index:2;left:64px;right:64px;bottom:80px;display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:end}
+.eye{font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:#D9C29A}
+h1{font-family:"Playfair Display",serif;font-weight:500;font-size:112px;line-height:.95;letter-spacing:-.02em;margin-top:22px}
+h1 em{font-style:italic;color:#D9C29A}
+.card{background:rgba(246,242,234,.96);color:#1E2A22;border-radius:22px;padding:32px}
+.card h3{font-family:"Playfair Display",serif;font-size:30px;font-weight:600}
+.card p{color:#4D5A50;margin:8px 0 18px;line-height:1.55}
+.card .f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card .i{background:#fff;border:1px solid #DCD5C6;border-radius:10px;height:50px;display:flex;align-items:center;padding:0 14px;color:#8A9188;font-size:14px}
+.card .i.w{grid-column:1/-1}
+.card .b{grid-column:1/-1;background:#2F4A35;color:#fff;border-radius:10px;height:54px;display:grid;place-items:center;font-weight:700}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #D8D1C2}
+.seasons div{padding:44px 40px;border-right:1px solid #D8D1C2}.seasons div:last-child{border:0}
+.seasons .s{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:#8C6A3B}
+.seasons h4{font-family:"Playfair Display",serif;font-size:30px;font-weight:500;margin:10px 0 6px}
+.seasons p{color:#4D5A50;line-height:1.5;font-size:15px}
+.feat{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;padding:110px 64px;align-items:center}
+.feat .ph{position:relative;height:640px}
+.feat .ph .a{position:absolute;left:0;top:0;width:72%;height:600px;background:url(land-firepit.jpg) center 70%/cover;border-radius:6px}
+.feat .ph .b{position:absolute;right:0;bottom:0;width:48%;height:330px;background:url(land-patio.jpg) center/cover;border-radius:6px;border:10px solid #F3F0E8}
+h2{font-family:"Playfair Display",serif;font-weight:500;font-size:68px;line-height:1;letter-spacing:-.02em;margin:18px 0 24px}
+h2 em{font-style:italic;color:#8C6A3B}
+.lead{font-size:18px;line-height:1.7;color:#4D5A50;max-width:500px}
+.stats{display:flex;gap:56px;margin-top:40px}
+.stats b{display:block;font-family:"Playfair Display",serif;font-size:52px;font-weight:500;color:#2F4A35}
+.stats span{font-size:13px;color:#4D5A50;letter-spacing:.04em}
+@media(max-width:700px){
+ nav{padding:20px}nav .l a:not(.pill){display:none}.logo{font-size:21px}.pill{padding:10px 14px;font-size:12px}
+ .hero{height:auto;min-height:900px}.content{position:relative;left:0;right:0;bottom:0;padding:300px 20px 30px;grid-template-columns:1fr;gap:28px}
+ h1{font-size:52px}.card{padding:24px}.card .f{grid-template-columns:1fr}
+ .seasons{grid-template-columns:1fr 1fr}.seasons div{padding:26px 20px}.seasons h4{font-size:22px}
+ .feat{grid-template-columns:1fr;padding:60px 20px;gap:40px}.feat .ph{height:420px}.feat .ph .a{height:380px}.feat .ph .b{height:200px}h2{font-size:42px}.stats{gap:28px}.stats b{font-size:38px}
+}
+</style></head><body>
+<section class="hero"><div class="bg"></div>
+<nav><div class="logo">Northwoods<small>STONE &amp; LANDSCAPE</small></div><div class="l"><a>Patios</a><a>Fire pits</a><a>Seasonal care</a><a>Our work</a><a class="pill">Free estimate</a></div></nav>
+<div class="content"><div><p class="eye">Stevens Point · Wausau · Plover</p><h1>Outdoor spaces built for <em>Wisconsin seasons.</em></h1></div>
+<div class="card"><h3>Get a free estimate</h3><p>Tell us about your yard. We'll reply within one business day.</p>
+<div class="f"><div class="i">Name</div><div class="i">Phone</div><div class="i w">What are you dreaming of? Patio, fire pit, cleanup...</div><div class="b">Request my estimate</div></div></div></div>
+</section>
+<section class="seasons">
+<div><p class="s">Spring</p><h4>Cleanup &amp; planting</h4><p>Beds, mulch and lawn revival after the thaw.</p></div>
+<div><p class="s">Summer</p><h4>Patios &amp; walls</h4><p>Pavers, retaining walls and stone steps.</p></div>
+<div><p class="s">Fall</p><h4>Leaves &amp; fire pits</h4><p>Cleanup, plus a fire pit for cool nights.</p></div>
+<div><p class="s">Winter</p><h4>Snow removal</h4><p>Reliable plowing for homes and businesses.</p></div>
+</section>
+<section class="feat"><div class="ph"><div class="a"></div><div class="b"></div></div>
+<div><p class="eye" style="color:#8C6A3B">Signature work</p><h2>Built to last through <em>freeze and thaw.</em></h2>
+<p class="lead">Every patio and wall starts with a proper base, so it stays level through central Wisconsin winters. One crew, start to finish.</p>
+<div class="stats"><div><b>1</b><span>crew, start to finish</span></div><div><b>4</b><span>seasons of service</span></div><div><b>24h</b><span>estimate reply</span></div></div></div></section>
+</body></html>
