@@ -371,6 +371,16 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
 .val{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;margin:32px 0 0}
 .val b{font:800 clamp(44px,5vw,60px)/1 var(--f);letter-spacing:-.03em;color:#fff}
 .val span{font:700 12px var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.mockup .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
+.mockup h2{margin-bottom:18px}
+.mockup .sub{margin:0 0 14px}
+.mock-form{background:#fff;border-radius:4px;padding:8px;color:var(--navy);min-height:200px}
+@media(max-width:860px){.mockup .wrap{grid-template-columns:minmax(0,1fr)}}
+.mock-link{margin:22px 0 0;font-size:16px;line-height:1.5;color:var(--soft)}
+.mock-link a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.mock-link a:hover,.mock-link a:focus-visible{text-decoration-thickness:2px}
+.mock-link span{display:block;font-size:14px}
+.mock-link.light{color:#4A4A4F}.mock-link.light a{color:var(--ox);text-decoration-color:currentColor}
 .gift-hero .ctas{justify-content:flex-start;margin-top:36px}
 .kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
 .card{background:#fff;border-radius:6px;padding:32px 30px;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:transform 200ms ease,box-shadow 200ms ease}
@@ -433,6 +443,7 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
         <a class="btn gold" href="#included" target="_top">See what's included</a>
       </div>
       <p class="fine" style="color:var(--light);font-weight:600">Full refund if they can't use it.</p>
+      <p class="mock-link"><a href="#mockup" target="_top">Not ready to buy? Get a free homepage mockup</a> <span>One image of what a homepage could look like, not a finished website. 5 free spots each week.</span></p>
       <p class="fine" style="color:var(--soft);margin-top:6px">Order by December 22 to have your printable certificate by email before Christmas. Available through December 24, 2026. Builds start the week of January 4, 2027.</p>
     </div>
   </section>
@@ -504,7 +515,23 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
       </ul>
       <p>Questions before you buy? <a href="https://calendly.com/medmasterslaunchstudio/30min" target="_blank" rel="noopener">Book a free 30-minute call</a> or email <a href="mailto:launchstudio@medmasterscollaborative.com">launchstudio@medmasterscollaborative.com</a>.</p>
       <div class="ctas" style="justify-content:flex-start;margin-top:28px"><a class="btn ox" href="https://www.medmasterscollaborative.com/offers/3rgj8PFL/checkout" target="_blank" rel="noopener">Buy the gift, $499</a></div>
+      <p class="mock-link light"><a href="#mockup" target="_top">Not ready to buy? Get a free homepage mockup</a> <span>One image, not a finished website. 5 free spots each week.</span></p>
       <p class="fine">No expiration. Full refund if they can't use it.</p>
+    </div>
+  </section>
+
+  <section id="mockup" class="dark mockup" aria-labelledby="h-mock">
+    <div class="wrap">
+      <div class="mock-copy">
+        <p class="eb" style="color:var(--light)">Free · 5 spots each week</p>
+        <h2 id="h-mock">Not ready to buy? Get a free <em class="s" style="color:var(--terra)">homepage mockup.</em></h2>
+        <p class="sub">Tell me about your business and what you like. I'll design one image of what your homepage could look like and email it to you.</p>
+        <p class="sub"><b style="color:#fff">It's an image, not a website.</b> You keep a picture of a homepage design. A working site is a separate, paid build.</p>
+        <p class="sub">I make 5 free mockups each week, first come, first served. If this week is full, your request moves to the next open week.</p>
+      </div>
+      <div class="mock-form">
+        <script src="https://www.medmasterscollaborative.com/forms/2149814107/embed.js"></script>
+      </div>
     </div>
   </section>
 </main>
