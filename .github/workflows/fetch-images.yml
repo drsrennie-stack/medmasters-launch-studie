@@ -1,0 +1,25 @@
+name: Fetch stock images
+on:
+  push:
+    paths: ['tools/fetch-images.txt']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download listed images
+        run: |
+          mkdir -p mockups/img
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            curl -sSfL "$url" -o "mockups/img/$name"
+          done < tools/fetch-images.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add mockups/img
+          git commit -m "Add stock images for sample mockups (Unsplash license)" || exit 0
+          git push

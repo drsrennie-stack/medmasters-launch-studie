@@ -1,0 +1,5 @@
+land-firepit.jpg https://images.unsplash.com/photo-1782914674090-e137795d8dc3?w=1800&q=80&fm=jpg&fit=max
+land-path.jpg https://images.unsplash.com/photo-1790426540560-081e8c62c563?w=1800&q=80&fm=jpg&fit=max
+land-patio.jpg https://images.unsplash.com/photo-1780838446281-9394772d07a8?w=1800&q=80&fm=jpg&fit=max
+land-deck.jpg https://images.unsplash.com/photo-1734079692147-c6fc9438a2d0?w=1800&q=80&fm=jpg&fit=max
+land-steps.jpg https://images.unsplash.com/photo-1761637824276-a75efae3adcf?w=1800&q=80&fm=jpg&fit=max
