@@ -1,0 +1,130 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#1B1B1D;overflow:hidden}
+body{font-family:"Plus Jakarta Sans",sans-serif;color:#F5F1EA}
+.brand{position:absolute;left:96px;top:150px;z-index:5}
+.brand .w{font-family:"Cormorant Garamond",serif;font-size:44px;letter-spacing:.32em}
+.brand .s{font-size:20px;letter-spacing:.3em;font-weight:700;margin-top:10px;color:#C9AE78}
+.sc{position:absolute;inset:0;opacity:0}
+.tag{display:inline-block;background:#7A2E3A;color:#fff;font-size:30px;font-weight:700;letter-spacing:.16em;padding:14px 26px;border-radius:6px}
+.big{font-size:92px;font-weight:800;line-height:1.04;letter-spacing:-.02em}
+.it{font-family:"Cormorant Garamond",serif;font-style:italic;color:#D8B878;font-weight:400}
+.mid{font-size:60px;font-weight:700;line-height:1.15}
+.body{font-size:46px;line-height:1.4;color:#d9d3c8}
+.pad{position:absolute;left:96px;right:96px}
+.l{opacity:0}
+/* scene 1 */
+#s1 .board{position:absolute;left:28px;right:28px;top:820px;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#s1 .board img{width:100%;display:block}
+/* form */
+.form{position:absolute;left:90px;right:90px;top:560px;background:#fff;color:#1B1B1D;border-radius:22px;padding:56px 56px 60px}
+.form h3{font-size:44px;font-weight:800;text-align:center;line-height:1.15}
+.form .s{text-align:center;font-size:28px;color:#4A4A4F;margin:14px 0 34px}
+.f{background:#F3F3F4;border-radius:10px;height:84px;margin-top:16px;padding:0 26px;display:flex;align-items:center;font-size:34px;color:#8A8A90;position:relative;border:3px solid transparent}
+.f.on{border-color:#7A2E3A;background:#fff}
+.f.filled{color:#1B1B1D}
+.f .c{display:inline-block;width:3px;height:38px;background:#1B1B1D;margin-left:3px;vertical-align:middle}
+.sub{margin-top:30px;background:#7A2E3A;color:#fff;height:92px;border-radius:10px;display:grid;place-items:center;font-size:32px;font-weight:700;transition:none}
+.ptr{position:absolute;width:54px;height:54px;z-index:9;opacity:0}
+.done{position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.done b{font-size:50px}.done span{font-size:30px;color:#4A4A4F;margin-top:12px}
+.chk{width:110px;height:110px;border-radius:50%;background:#7A2E3A;color:#fff;display:grid;place-items:center;font-size:64px;margin-bottom:26px}
+/* reveal */
+.lap{position:absolute;left:60px;right:60px;top:640px;height:700px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lap .b{height:44px;background:#E3E1DD;display:flex;align-items:center;gap:10px;padding:0 18px}
+.lap .b i{width:13px;height:13px;border-radius:50%;background:#C9C6C0}
+.lap .b span{margin-left:12px;background:#fff;border-radius:8px;height:26px;width:360px;font-size:16px;color:#77757a;line-height:26px;padding-left:12px}
+.lap .v{height:656px;overflow:hidden}.lap img{width:100%;display:block}
+.ph{position:absolute;right:80px;top:1060px;width:330px;height:700px;border-radius:48px;background:#0d0d0d;padding:13px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.ph .v{width:100%;height:100%;border-radius:36px;overflow:hidden}.ph img{width:100%;display:block}
+.foot{position:absolute;left:96px;right:96px;bottom:430px;display:flex;justify-content:space-between;font-size:28px;color:#cfc8bc;opacity:0}
+.foot b{color:#F5F1EA}
+.cap{font-size:26px;color:#a9a39a}
+.bar{position:absolute;left:96px;bottom:390px;height:4px;background:#7A2E3A;width:0}
+</style></head><body>
+<div class="brand"><div class="w">LAUNCH STUDIO</div><div class="s">BY MEDMASTERS</div></div>
+
+<!-- 1 hook: finished mockup on screen at frame 0 -->
+<div class="sc" id="s1" data-a="0" data-b="3.4">
+  <div class="pad" style="top:330px"><span class="tag">FREE · 5 SPOTS A WEEK</span>
+  <p class="big" style="margin-top:34px">See your business's<br><span class="it">new homepage.</span></p></div>
+  <div class="board"><img src="mockup-groom.png"></div>
+  <p class="pad cap" style="top:1660px">Sample mockup for a fictional business</p>
+</div>
+
+<!-- 2 the form -->
+<div class="sc" id="s2" data-a="3.4" data-b="11.2">
+  <p class="pad mid" style="top:340px">Tell me about your business.<br><span class="it" style="font-size:66px">Takes 2 minutes.</span></p>
+  <div class="form" id="form">
+    <h3>Request your free homepage mockup</h3>
+    <p class="s">One image of what your homepage could look like.</p>
+    <div class="f" data-ph="Business name" data-v="Blush &amp; Bark Grooming"></div>
+    <div class="f" data-ph="City and state" data-v="Vacaville, CA"></div>
+    <div class="f" data-ph="What does your business do?" data-v="Calm, one-at-a-time dog grooming"></div>
+    <div class="f" data-ph="Inspiration (sites or photos)" data-v="Soft pink, playful, clean"></div>
+    <div class="f" data-ph="One thing it must have" data-v="Online booking"></div>
+    <div class="sub" id="btn">Request my free mockup</div>
+    <div class="done" id="done"><div class="chk">✓</div><b>Request sent!</b><span>Your mockup arrives within 3 business days.</span></div>
+  </div>
+  <svg class="ptr" id="ptr" viewBox="0 0 24 24"><path d="M5 2l14 12-6 1 4 7-3 1.5-4-7-5 4z" fill="#fff" stroke="#1B1B1D" stroke-width="1.4"/></svg>
+</div>
+
+<!-- 3 reveal -->
+<div class="sc" id="s3" data-a="11.2" data-b="15.2">
+  <p class="pad mid" style="top:340px"><span class="it" style="font-size:66px">3 days later...</span><br>your homepage, designed.</p>
+  <div class="lap"><div class="b"><i></i><i></i><i></i><span>blushandbark.com</span></div><div class="v"><img id="dimg" src="groom-d.png"></div></div>
+  <div class="ph"><div class="v"><img src="groom-m.png"></div></div>
+</div>
+
+<!-- 4 CTA -->
+<div class="sc" id="s4" data-a="15.2" data-b="99">
+  <div class="pad" style="top:640px">
+   <span class="l tag" data-d="0.05">FREE · 5 SPOTS EACH WEEK</span>
+   <p class="l big" data-d="0.25" style="margin-top:40px">Get your free<br><span class="it">homepage mockup.</span></p>
+   <p class="l body" data-d="0.7" style="margin-top:36px">One image of your new homepage. Not a website. No cost, no obligation.</p>
+  </div>
+</div>
+<div class="foot" id="foot"><span>Spots fill first come, first served.</span><b>Tap Learn more</b></div>
+<div class="bar" id="bar"></div>
+<script>
+const D=19;
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const fields=[...document.querySelectorAll('.f')];
+// typing schedule (absolute seconds)
+const T0=4.3, per=0.95;
+window.setT=function(t){
+  document.querySelectorAll('.sc').forEach(s=>{
+    const a=+s.dataset.a,b=+s.dataset.b;
+    const out=ease((t-(b-0.3))/0.3), inn=a===0?1:ease((t-a)/0.35);
+    const vis=t>=a&&t<b;
+    s.style.opacity=vis?Math.min(inn,1-out):0;
+    s.querySelectorAll('.l').forEach(l=>{const p=ease((t-a-(+l.dataset.d))/0.4);l.style.opacity=p;l.style.transform=`translateY(${(1-p)*36}px)`;});
+  });
+  // board slow push
+  document.querySelector('#s1 .board').style.transform=`scale(${1+0.03*Math.min(1,t/3.4)})`;
+  // typing
+  fields.forEach((f,i)=>{
+    const st=T0+i*per, v=f.dataset.v.replace('&amp;','&');
+    const n=Math.max(0,Math.min(v.length,Math.floor((t-st)/(0.8/v.length))));
+    f.classList.toggle('on',t>=st&&t<st+per);
+    if(t<st){f.textContent=f.dataset.ph;f.classList.remove('filled');}
+    else{f.classList.add('filled');f.innerHTML='';f.append(v.slice(0,n));if(t<st+per){const c=document.createElement('span');c.className='c';f.append(c);}}
+  });
+  // pointer to button + click
+  const p=document.getElementById('ptr'),pa=T0+5*per, u=(t-pa)/0.6;
+  p.style.opacity=(t>pa&&t<pa+1.1)?1:0;
+  const btn=document.getElementById('btn').getBoundingClientRect();
+  const x0=900,y0=1700,x1=btn.left+btn.width*0.62,y1=btn.top+btn.height*0.45, e=ease(u);
+  p.style.left=(x0+(x1-x0)*e)+'px';p.style.top=(y0+(y1-y0)*e)+'px';
+  const ck=t>pa+0.75&&t<pa+0.95;document.getElementById('btn').style.background=ck?'#5B1F2A':'#7A2E3A';
+  p.style.transform=ck?'scale(.85)':'none';
+  document.getElementById('done').style.opacity=ease((t-(pa+1.0))/0.3);
+  // reveal scroll
+  const r=ease((t-12.1)/2.6);document.getElementById('dimg').style.transform=`translateY(${-r*520}px)`;
+  document.getElementById('foot').style.opacity=ease((t-15.8)/0.4);
+  document.getElementById('bar').style.width=(888*Math.min(1,t/D))+'px';
+};
+document.fonts.ready.then(()=>setT(0));setT(0);
+</script></body></html>

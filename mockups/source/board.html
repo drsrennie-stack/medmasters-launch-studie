@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1600px;height:1250px;background:#ECEAE6;font-family:"Plus Jakarta Sans",sans-serif;color:#1B1B1D;position:relative;overflow:hidden}
+.top{position:absolute;left:70px;right:70px;top:48px;display:flex;justify-content:space-between;align-items:flex-end}
+.eye{font-size:14px;font-weight:700;letter-spacing:.22em;color:#7A2E3A}
+h1{font-size:40px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.mark{text-align:right}.mark b{font:500 24px "Cormorant Garamond",serif;letter-spacing:.3em}.mark span{display:block;font-size:11px;font-weight:700;letter-spacing:.3em;color:#7A2E3A;margin-top:6px}
+.desk{position:absolute;left:70px;top:170px;width:1150px;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.22);background:#fff}
+.desk .b{height:40px;background:#E3E1DD;display:flex;align-items:center;gap:9px;padding:0 16px}
+.desk .b i{width:12px;height:12px;border-radius:50%;background:#C9C6C0}
+.desk .b span{margin-left:14px;background:#fff;border-radius:8px;height:24px;flex:1;max-width:420px;font-size:13px;color:#77757a;line-height:24px;padding-left:12px}
+.desk .v{height:900px;overflow:hidden}.desk img{width:100%;display:block}
+.phone{position:absolute;right:70px;top:250px;width:300px;height:640px;border-radius:44px;background:#111;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.phone .v{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}.phone img{width:100%;display:block}
+.note{position:absolute;right:70px;top:920px;width:300px;font-size:15px;line-height:1.5;color:#4A4A4F}
+.note b{color:#1B1B1D}
+.foot{position:absolute;left:70px;right:70px;bottom:40px;display:flex;justify-content:space-between;font-size:14px;color:#4A4A4F}
+</style></head><body>
+<div class="top"><div><p class="eye">HOMEPAGE MOCKUP</p><h1 id="t"></h1></div><div class="mark"><b>LAUNCH STUDIO</b><span>BY MEDMASTERS</span></div></div>
+<div class="desk"><div class="b"><i></i><i></i><i></i><span id="u"></span></div><div class="v"><img id="d"></div></div>
+<div class="phone"><div class="v"><img id="m"></div></div>
+<div class="note" id="n"></div>
+<div class="foot"><span>Sample design for a fictional business. A mockup is an image, not a working website.</span><span>medmasterscollaborative.com/gift</span></div>
+<script>
+const q=new URLSearchParams(location.search);
+t.textContent=q.get('t');u.textContent=q.get('u');d.src=q.get('n')+'-d.png';m.src=q.get('n')+'-m.png';n.innerHTML=q.get('note');
+</script></body></html>

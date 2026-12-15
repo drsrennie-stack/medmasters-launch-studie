@@ -1,0 +1,71 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;color:#2B2118;background:#FBF6EE}
+.w{max-width:1240px;margin:0 auto;padding:0 40px}
+header{background:#FBF6EE}
+.bar{display:flex;align-items:center;justify-content:space-between;height:88px}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:28px;color:#2F4A3A}
+.logo small{display:block;font-family:"DM Sans";font-weight:700;font-size:11px;letter-spacing:.3em;color:#A0642B;margin-top:2px}
+nav{display:flex;gap:32px;font-weight:500;font-size:16px;align-items:center}
+.btn{display:inline-block;background:#2F4A3A;color:#fff;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.btn.alt{background:transparent;color:#2F4A3A;border:2px solid #2F4A3A}
+.hero{position:relative;min-height:640px;background:url(bakery-window.jpg) center/cover;border-radius:28px;overflow:hidden;margin:0 40px}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,20,14,.82) 0%,rgba(26,20,14,.45) 55%,rgba(26,20,14,0) 100%)}
+.hero .in{position:relative;z-index:1;padding:90px 80px;max-width:720px;color:#fff}
+.eye{font-weight:700;letter-spacing:.22em;font-size:13px;color:#F2C48D;text-transform:uppercase}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:72px;line-height:1.02;margin:18px 0 20px;letter-spacing:-.02em}
+h1 em{font-weight:500;color:#F2C48D}
+.hero p{font-size:20px;line-height:1.55;color:#F1E8DC;max-width:520px}
+.hero .ctas{margin-top:34px;display:flex;gap:14px}
+.hero .btn{background:#F2C48D;color:#2B2118}
+.hero .btn.alt{border-color:#fff;color:#fff;background:transparent}
+.strip{display:flex;justify-content:center;gap:56px;padding:34px 0;font-weight:500;color:#5C4A3A;font-size:17px}
+.strip b{color:#2F4A3A}
+.sec{padding:80px 0}
+h2{font-family:Fraunces,serif;font-weight:800;font-size:46px;letter-spacing:-.02em;color:#2F4A3A}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:38px}
+.card{background:#fff;border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(60,40,20,.08)}
+.card .tag{display:inline-block;background:#F6E6D2;color:#A0642B;font-weight:700;font-size:12px;letter-spacing:.12em;padding:6px 12px;border-radius:999px}
+.card h3{font-family:Fraunces,serif;font-size:26px;margin:16px 0 8px}
+.card p{color:#6A5848;line-height:1.5}
+.card .pr{margin-top:16px;font-weight:700;color:#2F4A3A;font-size:20px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.split img{width:100%;height:520px;object-fit:cover;border-radius:24px}
+.split p{font-size:19px;line-height:1.65;color:#5C4A3A;margin:18px 0 26px}
+.visit{background:#2F4A3A;color:#fff;border-radius:28px;margin:0 40px 60px;padding:60px 80px;display:flex;justify-content:space-between;align-items:center}
+.visit h2{color:#fff}.visit p{color:#DCE6DD;font-size:18px;margin-top:10px;line-height:1.6}
+.visit .btn{background:#F2C48D;color:#2B2118}
+@media(max-width:700px){
+ .w{padding:0 20px}nav a:not(.btn){display:none}.logo{font-size:22px}.bar{height:72px}nav .btn{padding:11px 16px;font-size:14px}
+ .hero{margin:0 14px;min-height:560px;background-position:30% center}.hero:after{background:linear-gradient(180deg,rgba(26,20,14,.25),rgba(26,20,14,.85))}
+ .hero .in{padding:200px 24px 30px}h1{font-size:44px}.hero p{font-size:17px}.hero .ctas{flex-direction:column}
+ .strip{flex-direction:column;gap:8px;padding:24px 20px;font-size:15px;text-align:center}
+ .sec{padding:44px 0}h2{font-size:32px}.cards{grid-template-columns:1fr}
+ .split{grid-template-columns:1fr;gap:24px}.split img{height:300px}
+ .visit{margin:0 14px 40px;padding:36px 24px;flex-direction:column;align-items:flex-start;gap:20px}
+}
+</style></head><body>
+<header><div class="w bar"><div class="logo">Golden Crumb<small>BAKERY · FAIRFIELD</small></div>
+<nav><a>Menu</a><a>Holiday orders</a><a>About</a><a>Visit</a><a class="btn">Pre-order pies</a></nav></div></header>
+<section class="hero"><div class="in">
+<p class="eye">Baked fresh every morning</p>
+<h1>Warm bread, <em>made by hand,</em> right down the street.</h1>
+<p>Sourdough, croissants and seasonal pies from our ovens to your table. Order ahead and skip the line.</p>
+<div class="ctas"><a class="btn">Pre-order a holiday pie</a><a class="btn alt">See today's menu</a></div>
+</div></section>
+<div class="strip"><span><b>Open</b> Tue to Sun, 7 AM to 2 PM</span><span><b>Pickup</b> ready in 24 hours</span><span><b>★ 4.9</b> from local neighbors</span></div>
+<section class="sec"><div class="w">
+<h2>Holiday pre-orders are open</h2>
+<div class="cards">
+<div class="card"><span class="tag">BEST SELLER</span><h3>Brown butter apple pie</h3><p>Flaky all-butter crust, local apples, a little cinnamon.</p><p class="pr">$32</p></div>
+<div class="card"><span class="tag">FAMILY SIZE</span><h3>Sourdough loaf trio</h3><p>Country, seeded and rosemary loaves for the holiday table.</p><p class="pr">$24</p></div>
+<div class="card"><span class="tag">BRUNCH</span><h3>Croissant box of 12</h3><p>Butter, chocolate and almond. Bake at home, or ready to go.</p><p class="pr">$42</p></div>
+</div></div></section>
+<section class="sec" style="padding-top:20px"><div class="w split">
+<img src="bakery-baker.jpg" alt="">
+<div><h2>Small batches. No shortcuts.</h2><p>Every loaf starts the night before. We bake in small batches each morning, so what you take home is always fresh.</p><a class="btn alt">Our story</a></div>
+</div></section>
+<section class="visit"><div><h2>Come say hi</h2><p>123 Main Street, Fairfield, CA<br>Tue to Sun, 7 AM to 2 PM</p></div><a class="btn">Get directions</a></section>
+</body></html>
