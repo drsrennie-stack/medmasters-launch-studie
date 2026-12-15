@@ -126,6 +126,7 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
 
 .hero{min-height:100svh;background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(217,188,130,.10),rgba(217,188,130,0) 70%),var(--navy)}
 .hero .hook{margin:0 auto;max-width:30ch;font:800 clamp(30px,4.6vw,56px)/1.12 var(--f);letter-spacing:-.02em;color:#fff}
+.hero .s2 .hook2{margin-top:6px}.hero .hook2.big2{font-size:clamp(30px,4.6vw,56px)}
 .hero .hook2{margin:14px auto 0;max-width:40ch;text-wrap:balance;font:300 clamp(22px,3vw,36px)/1.3 var(--f);color:var(--champ)}
 .hero h1#hero-title{margin-top:0;max-width:none}
 .hero .stage{display:grid;align-items:center;min-height:clamp(300px,42vh,440px)}
@@ -134,11 +135,15 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
 @media (prefers-reduced-motion:no-preference){
   .hero .st{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
   .hero .st1{animation-delay:.2s}.hero .st2{animation-delay:.7s}.hero .st3{animation-delay:1.7s}
-  .hero .scA{opacity:0;animation:scA 2.9s ease .3s forwards}
-  .hero .scA .hook2{opacity:0;animation:rise .7s ease .9s forwards}
-  .hero .scB{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) 3.1s forwards}
-  .hero .scB .what{opacity:0;animation:rise .8s ease 3.6s forwards}
-  .hero .st6{animation-delay:3.8s}.hero .st7{animation-delay:3.8s}.hero .st8{animation-delay:4s}
+  .hero .scA{opacity:0;animation:scA 2.8s ease forwards}
+  .hero .scA .hook2{opacity:0;animation:rise .6s ease forwards}
+  .hero .s1{animation-delay:.3s}.hero .s1 .hook2{animation-delay:.8s}
+  .hero .s2{animation-delay:3.1s}.hero .s2 .l1{animation-delay:3.6s}.hero .s2 .l2{animation-delay:3.9s}.hero .s2 .l3{animation-delay:4.2s}
+  .hero .s3{animation-delay:5.9s}.hero .s3 .hook2{animation-delay:6.5s}
+  .hero .s4{animation-delay:8.7s}.hero .s4 .hook2{animation-delay:9.2s}
+  .hero .scB{opacity:0;transform:translateY(14px);animation:rise 1s cubic-bezier(.2,.7,.2,1) 11.5s forwards}
+  .hero .scB .what{opacity:0;animation:rise .8s ease 12s forwards}
+  .hero .st6{animation-delay:12.2s}.hero .st7{animation-delay:12.2s}.hero .st8{animation-delay:12.4s}
 }
 @keyframes rise{to{opacity:1;transform:none}}
 .hero.done .st,.hero.done .scB,.hero.done .scB .what,.hero.done .scA .hook2{opacity:1!important;transform:none!important;animation:none!important}
@@ -164,7 +169,7 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
 .arc text{font-family:var(--f);font-size:12px;font-weight:700;letter-spacing:.28em;fill:var(--soft)}
 .arc .now{fill:var(--champ)}
 @media (prefers-reduced-motion:no-preference){
-  .arc .path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease 4s forwards}
+  .arc .path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease 12.4s forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
 }
 
@@ -503,9 +508,21 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
         <div class="tk-track" aria-hidden="true"><span>Websites</span><b aria-hidden="true">·</b><span>Online booking</span><b aria-hidden="true">·</b><span>Marketing</span><b aria-hidden="true">·</b><span>Custom tools and apps</span><b aria-hidden="true">·</b><span>Websites</span><b aria-hidden="true">·</b><span>Online booking</span><b aria-hidden="true">·</b><span>Marketing</span><b aria-hidden="true">·</b><span>Custom tools and apps</span><b aria-hidden="true">·</b><span>Websites</span><b aria-hidden="true">·</b><span>Online booking</span><b aria-hidden="true">·</b><span>Marketing</span><b aria-hidden="true">·</b><span>Custom tools and apps</span><b aria-hidden="true">·</b><span>Websites</span><b aria-hidden="true">·</b><span>Online booking</span><b aria-hidden="true">·</b><span>Marketing</span><b aria-hidden="true">·</b><span>Custom tools and apps</span><b aria-hidden="true">·</b></div>
       </div>
       <div class="stage">
-        <div class="scA">
-          <p class="hook">Always wanted to start a business,</p>
-          <p class="hook2">but tech or startup costs held you back?</p>
+        <div class="scA s1">
+          <p class="hook">Ever had a</p>
+          <p class="hook2 big2">great business idea?</p>
+        </div>
+        <div class="scA s2">
+          <p class="hook">Then you hit the wall.</p>
+          <p class="hook2 l1">The tech.</p><p class="hook2 l2">The learning curve.</p><p class="hook2 l3">Not enough time.</p>
+        </div>
+        <div class="scA s3">
+          <p class="hook">So you ask for help...</p>
+          <p class="hook2">and the quote is way out of budget.</p>
+        </div>
+        <div class="scA s4">
+          <p class="hook">Big business capabilities.</p>
+          <p class="hook2 big2">Small business pricing.</p>
         </div>
         <div class="scB">
           <h1 id="hero-title"><span class="yr">This is your year.</span> Let's build your website and marketing <em class="s ox-dark">together.</em></h1>
@@ -1228,7 +1245,7 @@ const PRICING = {
 <script>
 /* Skip the opening animation as soon as the visitor scrolls, taps, clicks or presses a key. */
 (function(){var h=document.getElementById('top');if(!h)return;var done=false;function skip(){if(done)return;done=true;h.classList.add('done');['scroll','wheel','touchstart','pointerdown','keydown'].forEach(function(e){window.removeEventListener(e,skip,true);});}
-['scroll','wheel','touchstart','pointerdown','keydown'].forEach(function(e){window.addEventListener(e,skip,{capture:true,passive:true});});setTimeout(skip,5000);})();
+['scroll','wheel','touchstart','pointerdown','keydown'].forEach(function(e){window.addEventListener(e,skip,{capture:true,passive:true});});setTimeout(skip,13500);})();
 </script>
 </body>
 </html>
