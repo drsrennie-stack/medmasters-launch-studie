@@ -100,7 +100,7 @@ textarea{resize:none;min-height:60px}
 (function () {
   var id = 'medmasters-launch-studio-gift-certificate';
   function send() {
-    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    var h = Math.ceil(document.body.getBoundingClientRect().bottom + window.pageYOffset); // content height only, so the frame can shrink
     try { window.parent.postMessage({ id: id, type: 'iframe-height', height: h }, '*'); } catch (e) {}
   }
   if ('ResizeObserver' in window) { new ResizeObserver(send).observe(document.body); }

@@ -331,6 +331,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .book-line{margin:22px 0 0;text-align:center;font-size:15px}
 .book-line a{color:var(--champ);text-underline-offset:4px}
 .book-line a:hover{color:var(--light)}
+html.embedded .hero{min-height:680px} /* in Kajabi the frame height is the whole page, so 100svh would grow forever */
 html.embedded #consult{display:none}
 html.embedded .kajabi-cta{display:block}
 .notes p{margin:0;font-size:15px}
@@ -1220,7 +1221,7 @@ const PRICING = {
 (function () {
   var id = 'medmasters-launch-studio';
   function send() {
-    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    var h = Math.ceil(document.body.getBoundingClientRect().bottom + window.pageYOffset); // content height only, so the frame can shrink
     try { window.parent.postMessage({ id: id, type: 'iframe-height', height: h }, '*'); } catch (e) {}
   }
   if ('ResizeObserver' in window) { var heightObserver = new ResizeObserver(send); heightObserver.observe(document.body); }

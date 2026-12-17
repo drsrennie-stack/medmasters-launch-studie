@@ -478,7 +478,7 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
 (function () {
   var id = 'medmasters-launch-studio-refer';
   function send() {
-    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    var h = Math.ceil(document.body.getBoundingClientRect().bottom + window.pageYOffset); // content height only, so the frame can shrink
     try { window.parent.postMessage({ id: id, type: 'iframe-height', height: h }, '*'); } catch (e) {}
   }
   if ('ResizeObserver' in window) { var heightObserver = new ResizeObserver(send); heightObserver.observe(document.body); }
