@@ -166,8 +166,6 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
 @media (prefers-reduced-motion:reduce){.hero .tk-track{flex-wrap:wrap;justify-content:center;width:auto}.hero .tk-track>*:nth-child(n+9){display:none}}
 @keyframes tick{to{transform:translateX(-50%)}}
 .hero .what{text-wrap:balance;margin:30px auto 0;max-width:34ch;font:600 clamp(20px,2.3vw,26px)/1.4 var(--f);color:var(--light)}
-.hero .chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px auto 0;padding:0;max-width:720px}
-.hero .chips li{border:1px solid rgba(217,188,130,.55);border-radius:999px;padding:8px 16px;font:600 14px/1.2 var(--f);color:var(--light)}
 .hero .what+.chips+.sub{margin-top:24px}
 
 .arc{display:block;width:100%;height:auto;margin-top:clamp(48px,7vw,88px)}
@@ -178,22 +176,19 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
   @keyframes draw{to{stroke-dashoffset:0}}
 }
 
-/* numbered rows (MedMasters "how the build works") */
-.num{font:800 clamp(44px,5vw,60px)/1 var(--f);letter-spacing:-.03em;color:var(--ox)}
-.dark .num{color:var(--terra)}
+/* service rows */
 .rows{list-style:none;margin:64px 0 0;padding:0;border-top:1px solid var(--line)}
-.rows li{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.2fr);gap:12px 40px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 40px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line)}
 .rows h3{font-size:21px;padding-top:6px}
 .rows p{margin:0;color:var(--grey);padding-top:6px}
 strong.k{color:var(--ox);font-weight:700}
 .dark strong.k{color:var(--champ)}
-@media(max-width:860px){.rows li{grid-template-columns:84px minmax(0,1fr)}.rows p{grid-column:2}.rows .num{font-size:40px}}
+@media(max-width:860px){.rows li{grid-template-columns:minmax(0,1fr)}}
 
 /* columns with vertical hairlines (MedMasters "where the work breaks down") */
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:52px}
 .cols>div{padding:0 28px;border-left:1px solid var(--dline)}
 .cols>div:first-child{padding-left:0;border-left:0}
-.cols .num{margin-bottom:18px}
 .cols h3{color:#fff;margin-bottom:10px}
 .cols p{color:var(--soft);font-size:15px;margin:0}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:32px}.cols>div{padding:24px 0 0;border-left:0;border-top:1px solid var(--dline)}.cols>div:first-child{border-top:0;padding-top:0}}
@@ -229,17 +224,16 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .upsell .flow-note strong{color:var(--light)}
 .upsell .close{display:block;margin:16px auto 0;background:none;border:0;padding:6px 4px;font:600 14px var(--f);color:var(--light);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .upsell :focus-visible{outline-color:var(--champ)}
-.tab{position:absolute;top:-11px;left:22px;font:700 10px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border-radius:3px;background:var(--ox);color:#fff}
+.tab{position:absolute;top:-11px;left:22px;font:700 15px/1 var(--f);padding:6px 10px;border-radius:3px;background:var(--ox);color:#fff}
 .tab.you{background:var(--navy);color:var(--champ);display:none}
 .plan.match .tab.you{display:inline-block}
 .plan.match .tab.rec{display:none}
-.plan .num{font-size:34px;margin-bottom:8px}
-.plan h3{font-size:22px}
+.plan .plan h3{font-size:22px}
 .price{font:800 17px var(--f);color:var(--ox);margin:8px 0 2px}
 .sample{font:600 12px var(--f);color:var(--grey);margin:0 0 14px}
 .tag{color:var(--grey);font-size:15px;margin:0}
 .div{height:1px;background:var(--line);margin:20px 0 16px}
-.inc{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--grey);margin:0 0 10px}
+.inc{font:700 15px var(--f);color:var(--grey);margin:0 0 10px}
 .plan ul{list-style:none;padding:0;margin:0 0 26px;flex:1}
 .plan li{font-size:15px;padding:5px 0}
 .plan .btn{align-self:stretch}
@@ -248,14 +242,13 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .whyp .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
 .whyp .grid3>div{background:#fff;border-radius:6px;padding:26px 24px;box-shadow:0 1px 3px rgba(27,27,29,.08),0 10px 24px rgba(27,27,29,.08)}
 .whyp h4{font:700 17px/1.3 "Plus Jakarta Sans",sans-serif;color:var(--navy);margin:0 0 14px;padding-bottom:12px;position:relative}
-.whyp h4::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:1px;background:var(--navy)}
 .whyp .grid3 p{margin:0;font-size:15px;color:var(--grey)}
 @media(max-width:820px){.whyp .grid3{grid-template-columns:1fr}}
 .notes{margin-top:26px;display:grid;gap:8px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
 .duo>div{padding:28px 32px 0 0}
 .duo>div+div{padding:28px 0 0 32px;border-left:1px solid var(--line)}
-.duo .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
+.duo .lb{font:700 15px var(--f);color:var(--ox);margin:0 0 10px}
 .duo p{margin:0}
 @media(max-width:680px){.duo{grid-template-columns:minmax(0,1fr)}.duo>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:28px}}
 .line{font:600 clamp(18px,2vw,21px)/1.4 var(--f);color:var(--ox);margin:40px 0 0}
@@ -296,7 +289,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .kajabi-cta{display:none;margin-top:36px}
 .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
 .path{background:rgba(255,255,255,.05);border-radius:6px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.path p{margin:0;color:var(--soft);font-size:15px}.path .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--light)}.path strong{color:#fff}
+.path p{margin:0;color:var(--soft);font-size:15px}.path .lb{font:700 15px var(--f);color:var(--light)}.path strong{color:#fff}
 .path .btn{margin-top:auto}
 @media(max-width:760px){.paths{grid-template-columns:minmax(0,1fr)}}
 .gift-band{padding:clamp(56px,8vw,96px) 0;background:#FAFAF9}
@@ -310,7 +303,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 @media(max-width:720px){.gift-card{grid-template-columns:minmax(0,1fr)}.gift-card img{max-width:220px}}
 @media (prefers-reduced-motion:reduce){.gift-card:hover{transform:none}}
 .flow{margin-top:24px}
-.flow-start{display:table;margin:0 auto;padding:12px 24px;border:1px solid rgba(207,207,211,.45);border-radius:999px;font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--light)}
+.flow-start{display:table;margin:0 auto;padding:12px 24px;border:1px solid rgba(207,207,211,.45);border-radius:4px;font:700 12px var(--f);color:var(--light)}
 .flow-branches{list-style:none;margin:0;padding:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
 .flow-branches::before{content:"";position:absolute;top:0;left:50%;width:1px;height:18px;background:rgba(207,207,211,.45)}
 .flow-branches::after{content:"";position:absolute;top:18px;left:calc(100%/6);right:calc(100%/6);height:1px;background:rgba(207,207,211,.45)}
@@ -319,7 +312,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .flow-q{margin:6px 0 0;text-align:center;font:700 19px/1.35 var(--f);color:var(--champ)}
 .flow-q::after{content:"\2193";display:block;font:400 18px/1 var(--f);color:var(--soft);margin:10px 0}
 .flow-card{flex:1;width:100%;background:rgba(255,255,255,.05);border-radius:6px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.flow-card p{margin:0;color:var(--soft);font-size:15px}.flow-card .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--light)}.flow-card strong{color:#fff}
+.flow-card p{margin:0;color:var(--soft);font-size:15px}.flow-card .lb{font:700 15px var(--f);color:var(--light)}.flow-card strong{color:#fff}
 .flow-card .btn{margin-top:auto}
 .flow-alt{color:var(--light);font-size:14px;text-underline-offset:4px}
 .flow-note{margin:20px 0 0;text-align:center;font-size:14px;color:var(--soft)}
@@ -355,7 +348,7 @@ html.embedded .kajabi-cta{display:block}
 .slide .hint{font-size:14px;color:var(--grey);margin:4px 0 0}
 .slide.off{opacity:.45}
 .calc-out{position:sticky;top:110px;background:var(--navy);color:var(--light);border-radius:6px;padding:30px 28px}
-.calc-out .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--light);margin:0 0 16px}
+.calc-out .lb{font:700 15px var(--f);color:var(--light);margin:0 0 16px}
 .calc-out dl{margin:0}
 .calc-out .ln{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(173,77,63,.6)}
 .calc-out .ln:first-child{border-top:0;padding-top:0}
@@ -372,7 +365,6 @@ html.embedded .kajabi-cta{display:block}
 #better-together .box{border:0;gap:20px}
 #better-together .box>div{border:0!important;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(27,27,29,.08),0 10px 24px rgba(27,27,29,.08);transition:transform 200ms ease,box-shadow 200ms ease}
 #better-together .box .lb{position:relative;padding-bottom:14px;margin-bottom:16px}
-#better-together .box .lb::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:1px;background:var(--navy)}
 #better-together .box>div:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(27,27,29,.08),0 16px 32px rgba(27,27,29,.12)}
 
 /* referral thank-you card */
@@ -414,7 +406,7 @@ html.embedded .kajabi-cta{display:block}
 .box>div{padding:30px 28px;border-bottom:1px solid var(--line)}
 .box>div:nth-child(odd){border-right:1px solid var(--line)}
 .box>div:nth-last-child(-n+2){border-bottom:0}
-.box .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 12px}
+.box .lb{font:700 15px var(--f);color:var(--ox);margin:0 0 12px}
 .box .tx{font:600 17px/1.45 var(--f);margin:0}
 @media(max-width:720px){.box{grid-template-columns:minmax(0,1fr)}.box>div:nth-child(odd){border-right:0}.box>div:nth-last-child(2){border-bottom:1px solid var(--line)}}
 
@@ -431,14 +423,14 @@ html.embedded .kajabi-cta{display:block}
 /* final cta */
 .bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:20px 0 0;padding:0;list-style:none}
 .bens li{border-top:1px solid var(--dline);padding-top:18px}
-.bens .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.bens .lb{font:700 15px var(--f);color:var(--gold);margin:0 0 8px}
 .bens p{margin:0;color:var(--soft);font-size:15px}
 @media(max-width:820px){.bens{grid-template-columns:minmax(0,1fr)}}
 form{margin-top:52px;max-width:820px}
 form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
 @media(max-width:560px){form .row{grid-template-columns:minmax(0,1fr)}}
 .field{display:flex;flex-direction:column;margin-bottom:20px}
-.field label{font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.field label{font:700 15px var(--f);color:var(--soft);margin-bottom:8px}
 .field input,.field select,.field textarea{font:400 16px var(--f);color:var(--light);background:rgba(255,255,255,.04);border:1px solid #7A7A80;border-radius:4px;padding:12px 14px;min-height:50px}
 .field select option{color:var(--navy)}
 .field textarea{min-height:120px;resize:vertical}
@@ -472,6 +464,8 @@ footer ul a:hover{color:var(--light)}
 footer .legal-foot{margin-top:24px;padding-top:20px;border-top:1px solid rgba(207,207,211,.18)}
 footer .legal-foot p{margin:0 0 8px;font-size:13px;line-height:1.6;color:var(--soft);max-width:none}
 footer .legal-foot a{color:var(--light);text-underline-offset:3px}
+.note{font:600 15px/1.5 var(--f);color:var(--grey);margin:0 0 18px}
+.dark .note{color:var(--soft)}
 </style>
 <!-- Meta Pixel (Launch Studio website dataset). Page views plus checkout and booking clicks only; never form contents. -->
 <script>
@@ -560,8 +554,8 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
       <div class="gift-card">
         <img src="launch-studio-gift-01.png?v=2" alt="" width="1080" height="1350" loading="lazy">
         <div>
-          <p class="eb">Holiday gift · Through December 24</p>
-          <h2 id="gift-title">Give a new website <em class="s">for the new year.</em></h2>
+          <p class="note">Holiday gift, available through December 24.</p>
+          <h2 id="gift-title">Give a new website for the new year.</h2>
           <p class="sub">The Business Starter Kit is a gift certificate for one landing page with a booking or contact option, one round of revisions, and a 30-minute kickoff call. Builds start the week of January 4.</p>
           <p class="gift-val"><b>$499</b> value · No expiration</p>
           <div class="ctas"><a class="btn ox" href="gift/" target="_top">See the gift</a></div>
@@ -573,16 +567,16 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
   <!-- SERVICES -->
   <section id="services" aria-labelledby="svc-title">
     <div class="wrap">
-      <h2 id="svc-title">Everything between a new idea and a <em class="s">full calendar.</em></h2>
+      <h2 id="svc-title">Everything between a new idea and a full calendar.</h2>
       <p class="sub">Built for brick-and-mortar businesses and clinics: practices, med spas, salons, studios and local shops. Other businesses are welcome too. Nothing here is a fixed package. We choose the pieces that fit your business now and add more as your needs change.</p>
       <ol class="rows">
-        <li><div class="num" aria-hidden="true">01</div><h3>Websites and landing pages.</h3><p>From a <strong class="k">single landing page</strong> to a <strong class="k">full site with booking</strong>, shaped around your input. Polished, mobile-ready, and accessible from day one. <strong class="k">Low-cost hosting</strong> is available too, so a simple site doesn't need a monthly platform fee.</p></li>
-        <li><div class="num" aria-hidden="true">02</div><h3>Online booking, connected.</h3><p>Your scheduling system <strong class="k">linked to every Book button</strong>, with confirmation and thank-you pages so clients know what happens next.</p></li>
-        <li><div class="num" aria-hidden="true">03</div><h3>Local visibility.</h3><p>Your <strong class="k">business listings and profile</strong> set up and kept current, so nearby customers can find you and trust what they see.</p></li>
-        <li><div class="num" aria-hidden="true">04</div><h3>Organic content, every month.</h3><p>The heart of the studio. <strong class="k">Branded posts planned with you and scheduled for you.</strong> We test what your audience responds to and build on what works.</p></li>
-        <li><div class="num" aria-hidden="true">05</div><h3>Paid ads, when you're ready.</h3><p>A strategic step, <strong class="k">never a requirement.</strong> When the timing and budget make sense, we run targeted local campaigns and track what each dollar brings in.</p></li>
-        <li><div class="num" aria-hidden="true">06</div><h3>Reporting and growth, together.</h3><p>A <strong class="k">plain-language report and a check-in</strong> where we review results side by side and agree on next steps. When something works, we put more behind it. When it doesn't, we adjust.</p></li>
-        <li><div class="num" aria-hidden="true">07</div><h3>Online courses that build a following.</h3><p>A custom build, designed by a Learning Architect. Turn what you know into a <strong class="k">free mini-course</strong> that brings in new leads, or a <strong class="k">paid course</strong> that earns while you work.</p></li>
+        <li><h3>Websites and landing pages.</h3><p>From a <strong class="k">single landing page</strong> to a <strong class="k">full site with booking</strong>, shaped around your input. Polished, mobile-ready, and accessible from day one. <strong class="k">Low-cost hosting</strong> is available too, so a simple site doesn't need a monthly platform fee.</p></li>
+        <li><h3>Online booking, connected.</h3><p>Your scheduling system <strong class="k">linked to every Book button</strong>, with confirmation and thank-you pages so clients know what happens next.</p></li>
+        <li><h3>Local visibility.</h3><p>Your <strong class="k">business listings and profile</strong> set up and kept current, so nearby customers can find you and trust what they see.</p></li>
+        <li><h3>Organic content, every month.</h3><p>The heart of the studio. <strong class="k">Branded posts planned with you and scheduled for you.</strong> We test what your audience responds to and build on what works.</p></li>
+        <li><h3>Paid ads, when you're ready.</h3><p>A strategic step, <strong class="k">never a requirement.</strong> When the timing and budget make sense, we run targeted local campaigns and track what each dollar brings in.</p></li>
+        <li><h3>Reporting and growth, together.</h3><p>A <strong class="k">plain-language report and a check-in</strong> where we review results side by side and agree on next steps. When something works, we put more behind it. When it doesn't, we adjust.</p></li>
+        <li><h3>Online courses that build a following.</h3><p>A custom build, designed by a Learning Architect. Turn what you know into a <strong class="k">free mini-course</strong> that brings in new leads, or a <strong class="k">paid course</strong> that earns while you work.</p></li>
       </ol>
     </div>
   </section>
@@ -590,8 +584,7 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
   <!-- HOW WE WORK + PICKER -->
   <section id="process" class="dark" aria-labelledby="prin-title">
     <div class="wrap">
-      <p class="eb">How we work</p>
-      <h2 id="prin-title">A partner for <em class="s">every stage.</em></h2>
+            <h2 id="prin-title">A partner for every stage.</h2>
       <p class="sub">You won't be handed a package and left to figure it out. We start with what you need, build a strong foundation, and add paid advertising only when it makes sense for your business.</p>
       <ol class="prin four">
         <li>
@@ -634,8 +627,7 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
   <!-- BETTER TOGETHER -->
   <section id="better-together" aria-labelledby="bt-title">
     <div class="wrap">
-      <p class="eb">Better Together · Our philosophy and signature program</p>
-      <h2 id="bt-title">Better <em class="s">Together.</em></h2>
+            <h2 id="bt-title">Better <em class="s">Together.</em></h2>
       <p class="sub" style="color:var(--navy);font-weight:700">Partnership. Collaboration. Shared success.</p>
       <p class="sub">Better Together is how we work with every client. It is also <strong class="k">an optional arrangement for owners who want to grow</strong> but can't buy everything they need upfront. It isn't another tier. It's a way to make professional work fit your business, with terms we set together in your consult.</p>
       <div class="prin">
@@ -656,10 +648,10 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
         </div>
       </div>
       <div class="box">
-        <div><p class="lb">01 · Payment plans</p><p class="tx">A <span data-price="websites.essential">$750</span> website can be paid in full, in three payments of $250, or <strong class="k">$150 down and six monthly payments of $100</strong>.</p></div>
-        <div><p class="lb">02 · Start smaller</p><p class="tx">Begin with the foundation you need today and <strong class="k">add services in stages</strong> as your business grows.</p></div>
-        <div><p class="lb">03 · Growth-aligned options</p><p class="tx">For eligible businesses, pricing that grows with results. Every business is different, so terms are set in your consult, never one formula for everyone.</p></div>
-        <div><p class="lb">04 · Partnership reviews</p><p class="tx">Reduced-fee arrangements are reviewed every 90 days so they stay fair and sustainable for both of us.</p></div>
+        <div><p class="lb">Payment plans</p><p class="tx">A <span data-price="websites.essential">$750</span> website can be paid in full, in three payments of $250, or <strong class="k">$150 down and six monthly payments of $100</strong>.</p></div>
+        <div><p class="lb">Start smaller</p><p class="tx">Begin with the foundation you need today and <strong class="k">add services in stages</strong> as your business grows.</p></div>
+        <div><p class="lb">Growth-aligned options</p><p class="tx">For eligible businesses, pricing that grows with results. Every business is different, so terms are set in your consult, never one formula for everyone.</p></div>
+        <div><p class="lb">Partnership reviews</p><p class="tx">Reduced-fee arrangements are reviewed every 90 days so they stay fair and sustainable for both of us.</p></div>
       </div>
       <p class="sub" style="font-size:15px;margin-top:24px"><strong>Healthcare clients:</strong> For medical practices, clinics and med spas, Better Together always uses a fixed monthly fee. Healthcare rules on fee-splitting and patient referrals do not allow marketing fees tied to revenue or to the number of patients booked.</p>
       <div class="duo">
@@ -667,7 +659,7 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
         <div><p class="lb">What I ask of you</p><ul><li>Respond to new inquiries promptly</li><li>Keep room for new customers</li><li>Share photos and approve content on time</li><li>Follow up, and tell me what booked</li></ul></div>
       </div>
       <div class="refer" id="refer" role="region" aria-labelledby="refer-title">
-        <h3 id="refer-title">Refer a business. <em class="s">Pick a thank-you.</em></h3>
+        <h3 id="refer-title">Refer a business. Pick a thank-you.</h3>
         <p>For current clients. When a business you refer becomes a client and pays its first invoice, you choose one small upgrade on us:</p>
         <ul>
           <li><strong class="k">A new ad or post design</strong> added to your month</li>
@@ -679,7 +671,7 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
       </div>
       <p class="line">Your vision. My expertise. Better Together.</p>
       <p class="sub" style="font-size:15px">No one can honestly guarantee revenue. What I can promise is honest work, clear reporting, and a partner who adjusts with you.</p>
-      <blockquote class="sig"><p>When we invest in each other's success, <em class="s">we're better together.</em></p></blockquote>
+      <blockquote class="sig"><p>When we invest in each other's success, we're better together.</p></blockquote>
       <div class="ctas">
         <a class="btn ox" href="#contact" target="_top" data-plan="Better Together">Explore Better Together</a>
       </div>
@@ -689,8 +681,7 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
   <!-- PRICING -->
   <section id="plans" aria-labelledby="plan-title" style="padding-top:0">
     <div class="wrap">
-      <p class="eb">Pricing · Find your starting point</p>
-      <h2 id="plan-title">A starting point for <em class="s">every budget.</em></h2>
+            <h2 id="plan-title">A starting point for every budget.</h2>
       <p class="sub"><strong class="k">These are starting points, not boxes.</strong> Every plan is shaped around your business, and work beyond a plan's scope is always quoted and approved before it starts. <strong class="k">Even the smallest budget is welcome here.</strong></p>
 
       <h3 class="ph">Websites</h3>
@@ -718,7 +709,7 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
       </div>
       <article class="refresh" id="refresh" aria-labelledby="refresh-h">
         <div>
-          <p class="eb" style="margin-bottom:10px">Already have a website?</p>
+          <p class="note" style="margin-bottom:10px"><strong>Already have a website?</strong></p>
           <h4 id="refresh-h">Website refresh + ad launch</h4>
           <p class="price">Starting at <span data-price="websites.refresh">$349</span> for your first month</p>
           <p class="tag">A lower-cost way to start when your site just needs a tune-up and a push.</p>
@@ -882,8 +873,8 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
   <!-- FOUNDING PARTNERS -->
   <section id="founding" class="dark" aria-labelledby="fp-title">
     <div class="wrap">
-      <p class="eb">Founding partners · <span data-spots>5</span> of 5 spots open</p>
-      <h2 id="fp-title">Five founding partner spots. <em class="s">A 90-day pilot.</em></h2>
+      <p class="note"><span data-spots>5</span> of 5 founding partner spots open.</p>
+      <h2 id="fp-title">Five founding partner spots. A 90-day pilot.</h2>
       <p class="sub">I'm opening five Better Together founding partnerships to launch the studio. We'll <strong class="k">work closely, measure everything</strong>, and shape the program together.</p>
       <div class="duo">
         <div><p class="lb">What you receive</p><ul><li>Introductory pilot pricing</li><li>Flexible payment terms</li><li>Close, hands-on collaboration</li><li>A voice in how Better Together grows</li></ul></div>
@@ -897,7 +888,7 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
   <!-- FOUNDER -->
   <section id="about" aria-labelledby="about-title">
     <div class="wrap">
-      <h2 id="about-title">Big business capabilities. <em class="s">Small business pricing.</em></h2>
+      <h2 id="about-title">Big business capabilities. Small business pricing.</h2>
       <p class="sub" style="color:var(--navy);font-weight:700">Built on partnership. Driven by collaboration.</p>
       <div class="about">
         <img src="sharilyn.jpg" width="220" height="310" alt="Dr. Sharilyn Rennie">
@@ -911,7 +902,7 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
           <h3 class="why-h">Why I started Launch Studio.</h3>
           <p>I know what it's like to have a good idea and no idea where to start. The learning curve was huge, everything else still needed doing, and the delay cost me time I couldn't get back. I built Launch Studio so no one has to start that way. If you have a good idea and about $100 a month, you have a place to start. No following yet? We'll help you build one. It just takes a little more time.</p>
           <hr class="rule">
-          <p class="close">Start where you are. Grow at your own pace. <em class="s">I'll be there as you scale.</em></p>
+          <p class="close">Start where you are. Grow at your own pace. I'll be there as you scale.</p>
         </div>
       </div>
     </div>
@@ -920,13 +911,13 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
   <!-- STANDARDS -->
   <section aria-labelledby="std-title">
     <div class="wrap">
-      <h2 id="std-title">The parts most sites skip, <em class="s">built in.</em></h2>
+      <h2 id="std-title">The parts most sites skip, built in.</h2>
       <p class="sub">The same standards apply whether we start with one landing page or a full campaign.</p>
       <div class="box">
-        <div><p class="lb">01 · Accessibility</p><p class="tx">Built to WCAG 2.2 AA, so <strong class="k">every customer</strong> can read your site and book, including people using screen readers or keyboards.</p></div>
-        <div><p class="lb">02 · Every screen</p><p class="tx">Designed for phones first, where most customers will find you, then scaled up for tablets and desktops.</p></div>
-        <div><p class="lb">03 · Booking that works</p><p class="tx">Every Book button checked and pointed to the right place before launch, and again whenever something changes.</p></div>
-        <div><p class="lb">04 · Plain reports</p><p class="tx"><strong class="k">What was spent, who clicked, and who booked</strong>, written in plain language and reviewed with you.</p></div>
+        <div><p class="lb">Accessibility</p><p class="tx">Built to WCAG 2.2 AA, so <strong class="k">every customer</strong> can read your site and book, including people using screen readers or keyboards.</p></div>
+        <div><p class="lb">Every screen</p><p class="tx">Designed for phones first, where most customers will find you, then scaled up for tablets and desktops.</p></div>
+        <div><p class="lb">Booking that works</p><p class="tx">Every Book button checked and pointed to the right place before launch, and again whenever something changes.</p></div>
+        <div><p class="lb">Plain reports</p><p class="tx"><strong class="k">What was spent, who clicked, and who booked</strong>, written in plain language and reviewed with you.</p></div>
       </div>
     </div>
   </section>
@@ -934,7 +925,7 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
   <!-- FAQ -->
   <section id="faq" aria-labelledby="faq-title" style="padding-top:0">
     <div class="wrap">
-      <h2 id="faq-title">What owners want to know <em class="s">upfront.</em></h2>
+      <h2 id="faq-title">What owners want to know upfront.</h2>
       <div class="faq">
         <details><summary><span>Do I need an advertising budget?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">No. Many businesses start with a professional online presence, local visibility and consistent organic content. When paid ads make sense, we recommend a budget based on your goals, your competition, your finances and how many new customers you can take on. Ad spend is always paid directly to the platform, separate from studio fees.</p></details>
         <details><summary><span>Do I need a full website before running ads?</span><span class="pm" aria-hidden="true">+</span></summary><p class="ans">No. A single landing page built for your offer, with one clear way to book, is often all an ad needs. A full website still helps over time, for search and for customers who want to look around first. We will recommend what fits your budget.</p></details>
@@ -954,14 +945,13 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
   <!-- FINAL CTA -->
   <section id="contact" class="dark" aria-labelledby="contact-title">
     <div class="wrap">
-      <p class="eb">Free consult · Let's talk</p>
-      <h2 id="contact-title">Let's build something <em class="s">together.</em></h2>
+            <h2 id="contact-title">Let's build something together.</h2>
       <p class="sub">Let's talk about your business. A relaxed first conversation about where you are, where you want to go, and what feels comfortable to invest. Together, we'll find your starting point.</p>
       <h3 style="color:#fff;margin-top:44px">What happens next</h3>
       <ol class="bens">
-        <li><p class="lb">01 · You reach out</p><p>Send a short note. Tell me a little about your business and what you hope to change.</p></li>
-        <li><p class="lb">02 · We get to know each other</p><p>A conversation about your customers, your goals, your current site and booking, and your budget.</p></li>
-        <li><p class="lb">03 · We plan together</p><p>We map your starting point and what could come next. You decide if and when to begin, with no pressure.</p></li>
+        <li><p class="lb">You reach out</p><p>Send a short note. Tell me a little about your business and what you hope to change.</p></li>
+        <li><p class="lb">We get to know each other</p><p>A conversation about your customers, your goals, your current site and booking, and your budget.</p></li>
+        <li><p class="lb">We plan together</p><p>We map your starting point and what could come next. You decide if and when to begin, with no pressure.</p></li>
       </ol>
       <h3 style="color:#fff;margin-top:56px" id="flow-title">Which path fits you?</h3>
       <div class="flow" role="group" aria-labelledby="flow-title">

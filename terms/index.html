@@ -119,21 +119,18 @@ header .btn.gold:hover{background:var(--navy);color:#fff}
   @keyframes draw{to{stroke-dashoffset:0}}
 }
 
-/* numbered rows (MedMasters "how the build works") */
-.num{font:800 clamp(44px,5vw,60px)/1 var(--f);letter-spacing:-.03em;color:var(--ox)}
-.dark .num{color:var(--terra)}
+/* service rows */
 .rows{list-style:none;margin:64px 0 0;padding:0;border-top:1px solid var(--line)}
-.rows li{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.2fr);gap:12px 40px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 40px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line)}
 .rows h3{font-size:21px;padding-top:6px}
 .rows p{margin:0;color:var(--grey);padding-top:6px}
 .rows strong.k{color:var(--ox);font-weight:700}
-@media(max-width:860px){.rows li{grid-template-columns:84px minmax(0,1fr)}.rows p{grid-column:2}.rows .num{font-size:40px}}
+@media(max-width:860px){.rows li{grid-template-columns:minmax(0,1fr)}}
 
 /* columns with vertical hairlines (MedMasters "where the work breaks down") */
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:52px}
 .cols>div{padding:0 28px;border-left:1px solid var(--dline)}
 .cols>div:first-child{padding-left:0;border-left:0}
-.cols .num{margin-bottom:18px}
 .cols h3{color:#fff;margin-bottom:10px}
 .cols p{color:var(--soft);font-size:15px;margin:0}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:32px}.cols>div{padding:24px 0 0;border-left:0;border-top:1px solid var(--dline)}.cols>div:first-child{border-top:0;padding-top:0}}
@@ -158,17 +155,16 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .plan:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(27,27,29,.08)}
 .plan.featured{border:2px solid var(--ox)}
 .plan.match{border:2px solid var(--gold);box-shadow:0 12px 28px rgba(27,27,29,.10)}
-.tab{position:absolute;top:-11px;left:22px;font:700 10px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border-radius:3px;background:var(--ox);color:#fff}
+.tab{position:absolute;top:-11px;left:22px;font:700 15px/1 var(--f);padding:6px 10px;border-radius:3px;background:var(--ox);color:#fff}
 .tab.you{background:var(--navy);color:var(--champ);display:none}
 .plan.match .tab.you{display:inline-block}
 .plan.match .tab.rec{display:none}
-.plan .num{font-size:34px;margin-bottom:8px}
-.plan h3{font-size:22px}
+.plan .plan h3{font-size:22px}
 .price{font:800 17px var(--f);color:var(--ox);margin:8px 0 2px}
 .sample{font:600 12px var(--f);color:var(--grey);margin:0 0 14px}
 .tag{color:var(--grey);font-size:15px;margin:0}
 .div{height:1px;background:var(--line);margin:20px 0 16px}
-.inc{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--grey);margin:0 0 10px}
+.inc{font:700 15px var(--f);color:var(--grey);margin:0 0 10px}
 .plan ul{list-style:none;padding:0;margin:0 0 26px;flex:1}
 .plan li{font-size:15px;padding:5px 0}
 .plan .btn{align-self:stretch}
@@ -177,7 +173,7 @@ legend{font:700 20px var(--f);color:#fff;margin-bottom:18px;padding:0}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
 .duo>div{padding:28px 32px 0 0}
 .duo>div+div{padding:28px 0 0 32px;border-left:1px solid var(--line)}
-.duo .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
+.duo .lb{font:700 15px var(--f);color:var(--ox);margin:0 0 10px}
 .duo p{margin:0}
 @media(max-width:680px){.duo{grid-template-columns:minmax(0,1fr)}.duo>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:28px}}
 .line{font:600 clamp(18px,2vw,21px)/1.4 var(--f);color:var(--ox);margin:40px 0 0}
@@ -237,7 +233,7 @@ html.embedded .kajabi-cta{display:block}
 .box>div{padding:30px 28px;border-bottom:1px solid var(--line)}
 .box>div:nth-child(odd){border-right:1px solid var(--line)}
 .box>div:nth-last-child(-n+2){border-bottom:0}
-.box .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 12px}
+.box .lb{font:700 15px var(--f);color:var(--ox);margin:0 0 12px}
 .box .tx{font:600 17px/1.45 var(--f);margin:0}
 @media(max-width:720px){.box{grid-template-columns:minmax(0,1fr)}.box>div:nth-child(odd){border-right:0}.box>div:nth-last-child(2){border-bottom:1px solid var(--line)}}
 
@@ -254,14 +250,14 @@ html.embedded .kajabi-cta{display:block}
 /* final cta */
 .bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:20px 0 0;padding:0;list-style:none}
 .bens li{border-top:1px solid var(--dline);padding-top:18px}
-.bens .lb{font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.bens .lb{font:700 15px var(--f);color:var(--gold);margin:0 0 8px}
 .bens p{margin:0;color:var(--soft);font-size:15px}
 @media(max-width:820px){.bens{grid-template-columns:minmax(0,1fr)}}
 form{margin-top:52px;max-width:820px}
 form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
 @media(max-width:560px){form .row{grid-template-columns:minmax(0,1fr)}}
 .field{display:flex;flex-direction:column;margin-bottom:20px}
-.field label{font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.field label{font:700 15px var(--f);color:var(--soft);margin-bottom:8px}
 .field input,.field select,.field textarea{font:400 16px var(--f);color:var(--light);background:rgba(255,255,255,.04);border:1px solid #7A7A80;border-radius:4px;padding:12px 14px;min-height:50px}
 .field select option{color:var(--navy)}
 .field textarea{min-height:120px;resize:vertical}
@@ -333,8 +329,7 @@ strong.k{color:var(--ox);font-weight:700}
 .gifts{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .gifts li{background:#fff;border-radius:6px;padding:30px 28px;box-shadow:0 1px 3px rgba(27,27,29,.08),0 10px 24px rgba(27,27,29,.08);transition:transform 200ms ease,box-shadow 200ms ease}
 .gifts li:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(27,27,29,.08),0 16px 32px rgba(27,27,29,.12)}
-.gifts .lb{position:relative;font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 16px;padding-bottom:14px}
-.gifts .lb::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:1px;background:var(--navy)}
+.gifts .lb{position:relative;font:700 15px var(--f);color:var(--ox);margin:0 0 16px;padding-bottom:14px}
 .gifts h3{font-size:20px;margin:0 0 8px}
 .gifts p{margin:0;color:var(--grey);font-size:15px}
 @media(max-width:860px){.gifts{grid-template-columns:minmax(0,1fr)}}
@@ -403,7 +398,6 @@ else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
 <main id="main">
   <section class="dark terms-hero" aria-labelledby="t-title">
     <div class="wrap">
-      <p class="eb" style="color:var(--light)">Launch Studio · The fine print</p>
       <h1 id="t-title">Terms and <em class="s" style="color:var(--terra)">disclaimers.</em></h1>
       <p class="sub">Plain-language terms for working with Launch Studio. My goal is to give you as much value as your budget and circumstances allow, and to be honest about what no one can promise.</p>
       <nav aria-label="On this page">
