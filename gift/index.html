@@ -406,6 +406,9 @@ footer .legal-foot a{color:var(--light);text-underline-offset:3px}
 .founder .more{font-weight:600;color:var(--ox);text-underline-offset:4px}
 @media(max-width:640px){.founder{grid-template-columns:minmax(0,1fr)}.founder img{grid-column:auto;grid-row:auto;width:100px}}
 .gift-hero .what{margin:18px 0 0;max-width:60ch;font:500 17px/1.55 var(--f);color:var(--light)}
+.mock-done{padding:32px 24px;text-align:center}
+.mock-done h3{margin:0 0 10px;font:800 24px/1.2 var(--f);color:var(--navy)}
+.mock-done p{margin:0 auto;max-width:40ch;color:var(--grey)}
 </style>
 <!-- Meta Pixel (Launch Studio website dataset). Page views, checkout and booking clicks, and mockup form submits only; never form contents. -->
 <script>
@@ -414,7 +417,7 @@ fbq('init','1724766839100244');if(window.self===window.top)fbq('track','PageView
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.href;
 if(h.indexOf('/offers/3rgj8PFL/checkout')>-1)fbq('track','InitiateCheckout',{value:499,currency:'USD',content_name:'Gift certificate'});
 else if(h.indexOf('calendly.com/')>-1)fbq('track','Schedule');},true);
-document.addEventListener('submit',function(ev){var f=ev.target;if(f&&f.closest&&f.closest('.mock-form'))fbq('track','Lead',{content_name:'Free homepage mockup'});},true);
+document.addEventListener('submit',function(ev){var f=ev.target;if(f&&f.closest&&f.closest('.mock-form')&&(!f.checkValidity||f.checkValidity()))fbq('track','Lead',{content_name:'Free homepage mockup'});},true);
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1724766839100244&ev=PageView&noscript=1"></noscript>
 <!-- End Meta Pixel -->
@@ -637,6 +640,27 @@ document.addEventListener('submit',function(ev){var f=ev.target;if(f&&f.closest&
       });
     }
   }
+})();
+</script>
+<script>
+// Free mockup form: Kajabi's own confirmation page can't load inside this page, which left visitors on a blank screen.
+// Send the form into a hidden frame instead and show the confirmation here.
+(function(){
+  document.addEventListener('submit',function(ev){
+    var f=ev.target, box=f&&f.closest&&f.closest('.mock-form');
+    if(!box||(f.checkValidity&&!f.checkValidity()))return;
+    var sink=document.getElementById('ls-mock-sink');
+    if(!sink){sink=document.createElement('iframe');sink.name=sink.id='ls-mock-sink';sink.title='Form submission';sink.setAttribute('aria-hidden','true');sink.tabIndex=-1;sink.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden';document.body.appendChild(sink);}
+    f.setAttribute('target','ls-mock-sink');
+    var done=false;
+    function thanks(){
+      if(done)return;done=true;
+      box.innerHTML='<div class="mock-done" role="status" aria-live="polite" tabindex="-1"><h3>Thank you. Your request is in.</h3><p>I\'ll email your homepage mockup within 3 business days. A confirmation email is on its way now.</p></div>';
+      var d=box.querySelector('.mock-done');if(d&&d.focus)d.focus();
+    }
+    sink.addEventListener('load',thanks,{once:true});
+    setTimeout(thanks,3000);
+  },true);
 })();
 </script>
 </body>
