@@ -42,6 +42,8 @@ If you want to see your plan again, here's your walkthrough: https://drsrennie-s
 Sharilyn Rennie
 Launch Studio by MedMasters
 
+P.S. You can unsubscribe at any time with the link at the bottom of this email.
+
 ---
 
 ## Email 4, day 7
@@ -68,6 +70,8 @@ Every business and market is different, so results vary. But the order works for
 Sharilyn Rennie
 Launch Studio by MedMasters
 
+P.S. You can unsubscribe at any time with the link at the bottom of this email.
+
 ---
 
 ## Email 5, day 10
@@ -92,3 +96,5 @@ No pressure either way. The walkthrough is yours to use as often as you like.
 
 Sharilyn Rennie
 Launch Studio by MedMasters
+
+P.S. You can unsubscribe at any time with the link at the bottom of this email.

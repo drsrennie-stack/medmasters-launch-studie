@@ -110,6 +110,8 @@ Prefer paper? Here's the printable version: https://drsrennie-stack.github.io/me
 Sharilyn Rennie
 Launch Studio by MedMasters
 
+P.S. You can unsubscribe at any time with the link at the bottom of this email.
+
 ### Email 2, two days later (step 6)
 
 **Subject:** Need help with step 6?
@@ -129,3 +131,5 @@ Not there yet? That's fine. Keep testing. The walkthrough will still be here.
 
 Sharilyn Rennie
 Launch Studio by MedMasters
+
+P.S. You can unsubscribe at any time with the link at the bottom of this email.
