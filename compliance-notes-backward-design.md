@@ -54,3 +54,17 @@
 - Contrast on the dark walkthrough: #FAFAF9 on #1B1B1D 16.47:1, #D9BC82 on #1B1B1D 9.39:1, #CFCFD3 on #1B1B1D 11.07:1, white on #8B3A2E 7.66:1, #CFCFD3 on #26262A card about 9.8:1.
 - Motion: card lift, the reveal rise and the live-panel glow are all turned off under prefers-reduced-motion.
 - Scoring is shown as plan readiness from the visitor's own answers, with a note that it is not a prediction of success. No income claims.
+
+## Addendum, December 18, 2026: new pages
+
+Files: worksheet/index.html (new "who do you want to help", "what keeps them up at night" and "what would help them sleep better" steps), worksheet/diy-or-hire/index.html (new), launch-worksheet/index.html (rebuilt as a guided walkthrough).
+
+- Same palette and text/background pairs as above, so the contrast results carry over.
+- New chips use buttons with aria-pressed; audience and launch choices use native radio and checkbox inputs inside labels.
+- DIY or Hire It: sliders have labels, live outputs and aria-valuetext; each task's three-way choice is a group of buttons with aria-pressed; number fields have visible labels; results panel is aria-live="polite".
+- Launch walkthrough: same engine as the business walkthrough (skip link, focus moves to each question heading, progress announced, reduced motion respected, print stylesheet for the PDF).
+- Keyboard: checked by tabbing through every control in headless Chrome; no traps.
+- Screen reader testing with VoiceOver or NVDA is still to do by a person.
+- Iframe height sender included on all three pages; internal links use target="_top", external links use target="_blank" rel="noopener".
+
+Reviewer: Claude (automated checks). Human review pending.
