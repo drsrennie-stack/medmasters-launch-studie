@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../ls-favicon-32.png">
+<link rel="apple-touch-icon" href="../ls-favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backward Design Launch Plan | Launch Studio by MedMasters</title>
+<meta name="description" content="You have an idea and a small test that worked. Now plan the launch the same way: decide what success looks like, then work backward, one step at a tim">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ch:#1B1B1D;--ox:#8B3A2E;--ox-dk:#6F2D23;--champ:#D9BC82;--white:#FAFAF9;--soft:#CFCFD3;--grey:#4A4A4F;--line:#D4D4D8;--rule:#C9C9CE;--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:#FAFAF9;color:var(--ch);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ch);color:#fff;padding:10px 16px;text-decoration:none;z-index:9}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header{background:#fff}
+.mark{display:inline-block;padding:22px 0;text-decoration:none;color:var(--ch);line-height:1}
+.mark b{display:block;font:600 20px var(--serif);letter-spacing:.3em;text-transform:uppercase}
+.mark span{display:block;font:700 10px var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--ox);margin-top:6px}
+.hero{background:var(--ch);color:var(--white);padding:clamp(48px,8vw,96px) 0}
+.eyebrow{margin:0 0 18px;font:700 12px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+h1{margin:0;font:800 clamp(34px,5vw,56px)/1.08 var(--f);letter-spacing:-.02em}
+h1 .s{display:block;font-weight:300;color:var(--champ)}
+.hero p.intro{margin:22px 0 0;max-width:60ch;color:var(--soft);font-size:clamp(17px,1.6vw,19px)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--champ);background:transparent;color:var(--white);border-radius:4px;text-decoration:none;font:700 12px var(--f);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.btn.solid{background:var(--ox);border-color:var(--ox);color:#fff}
+.btn.solid:hover{background:var(--ox-dk);border-color:var(--ox-dk)}
+.btn:hover{background:rgba(217,188,130,.12)}
+.btn.dark{border-color:var(--ch);color:var(--ch)}
+.btn.dark:hover{background:#F0F0F1}
+.hero :focus-visible,.close :focus-visible{outline-color:var(--champ)}
+.saved{margin:14px 0 0;font-size:14px;color:var(--soft)}
+form{padding:clamp(32px,5vw,56px) 0 8px}
+.step{background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:clamp(24px,4vw,44px);margin:0 0 28px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px}
+.num{margin:0;font:300 72px/.85 var(--f);color:var(--ox);letter-spacing:-.04em}
+h2{margin:0 0 6px;font:800 clamp(24px,3vw,30px)/1.2 var(--f);letter-spacing:-.01em}
+.prompt{margin:0 0 14px;color:var(--grey);font-size:18px}
+.why{margin:0 0 26px;padding:0 0 0 16px;border-left:3px solid var(--champ);color:var(--grey);font-size:15px}
+.why b{color:var(--ch)}
+.tip{margin:0 0 26px;padding:16px 18px;border:1px solid var(--ox);border-radius:4px;background:#fff;color:var(--grey);font-size:15px}
+.tip b{color:var(--ox);text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.field{margin:0 0 26px}
+label,.legend{display:block;font:700 16px/1.4 var(--f);margin-bottom:4px;color:var(--ch)}
+input[type=text],textarea{width:100%;font:400 18px/32px var(--f);color:var(--ch);background:transparent;border:0;border-bottom:1.5px solid var(--rule);border-radius:0;padding:2px 2px 0}
+textarea{resize:vertical;overflow:hidden;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);border-bottom:0;padding-top:0;min-height:64px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--ox);background-color:rgba(139,58,46,.04)}
+textarea:focus{box-shadow:inset 0 -2px 0 var(--ox)}
+input[type=text]:focus-visible,textarea:focus-visible{outline:2px solid var(--ox);outline-offset:4px}
+fieldset{border:0;margin:0 0 26px;padding:0}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 22px;margin-top:8px}
+.checks label{display:flex;gap:12px;align-items:center;font-weight:400;font-size:17px;margin:0;min-height:40px;cursor:pointer}
+.checks input{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--ox);border-radius:50%;background:#fff;display:grid;place-content:center;cursor:pointer;transition:background .15s}
+.checks input::after{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg);opacity:0}
+.checks input:checked{background:var(--ox)}
+.checks input:checked::after{opacity:1}
+.checks input:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+.calc{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:end}
+.calc .op{padding-bottom:6px;font-weight:300;font-size:26px;color:var(--ox)}
+.calc output{display:block;min-height:34px;padding:2px;font:800 22px/32px var(--f);color:var(--ox);border-bottom:1.5px solid var(--ox)}
+.calc label{font-weight:400;font-size:14px;color:var(--grey)}
+.vision-cta{background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:clamp(24px,4vw,44px);margin:0 0 40px;text-align:left}
+.vision-cta h2 .s{font-weight:300;color:var(--ox)}
+.vision-cta p{margin:6px 0 20px;color:var(--grey);max-width:60ch}
+.close{background:var(--ch);color:var(--white);padding:clamp(40px,6vw,72px) 0}
+.close h2{color:var(--white)}
+.close p{margin:8px 0 0;max-width:60ch;color:var(--soft)}
+.close .btn{margin-top:24px}
+footer{padding:24px 0;font-size:14px;color:var(--grey)}
+/* ---------- vision page ---------- */
+#vision-wrap{padding:0 0 48px}
+#vision-wrap[hidden]{display:none}
+#vision-wrap:focus{outline:none}
+.v-grid + .v-grid,.v-pills + .v-grid,.v-grid + .v-k{margin-top:14px}
+.vbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 16px}
+.vbar p{margin:0;color:var(--grey);font-size:15px}
+.vbar .tools{margin:0}
+.vision{background:#fff;max-width:816px;margin:0 auto;box-shadow:0 8px 16px rgba(0,0,0,.10);color:var(--ch);font-size:13.5px;line-height:1.5}
+.v-head{background:var(--ch);color:var(--white);padding:40px 48px 36px}
+.v-mark{font:600 14px var(--serif);letter-spacing:.32em;text-transform:uppercase;color:var(--white)}
+.v-mark span{display:block;font:700 8px var(--f);letter-spacing:.3em;color:var(--champ);margin-top:4px}
+.v-eye{margin:30px 0 8px;font:700 10px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.v-h{margin:0;font:800 38px/1.05 var(--f);letter-spacing:-.02em;color:var(--white)}
+.v-h span{display:block;font-weight:300;color:var(--champ)}
+.v-quote{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--ox);font:300 20px/1.4 var(--f);color:var(--white)}
+.v-body{padding:30px 48px 36px}
+.v-sec{padding:18px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.v-sec:last-child{border-bottom:0}
+.v-lab{margin:0 0 8px;font:700 10px var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--ox)}
+.v-lab b{font:300 22px/1 var(--f);letter-spacing:-.02em;color:var(--ox);margin-right:10px;vertical-align:-3px}
+.v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.v-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v-k{margin:0;font:700 12px var(--f);color:var(--ch)}
+.v-v{margin:2px 0 0;color:var(--grey);white-space:pre-wrap;overflow-wrap:anywhere}
+.v-big{font:800 40px/1 var(--f);letter-spacing:-.03em;color:var(--ch)}
+.v-big small{font:300 18px var(--f);color:var(--grey);letter-spacing:0}
+.v-note{margin:6px 0 0;font-size:11px;color:var(--grey)}
+.v-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.v-pills li{display:flex;align-items:center;gap:8px;font-weight:600}
+.v-pills li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ox);flex:none}
+.v-pills li{margin-right:14px}
+.v-ladder{list-style:none;margin:0;padding:0;counter-reset:l}
+.v-ladder li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:8px 0;align-items:start}
+.v-ladder li::before{counter-increment:l;content:counter(l);width:26px;height:26px;border-radius:50%;background:var(--ox);color:#fff;font:700 12px/26px var(--f);text-align:center}
+.v-ladder li:last-child::before{background:var(--champ);color:var(--ch)}
+.v-ladder.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.v-ladder.row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v-ladder.row li{grid-template-columns:1fr;gap:6px;padding:0}
+.v-ladder.row.three li:last-child::before{background:var(--ox);color:#fff}
+.v-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.v-empty{color:#8A8A90}
+.v-foot{display:flex;justify-content:space-between;gap:20px;padding:16px 48px;background:var(--ch);color:var(--soft);font-size:11px}
+.v-foot b{color:var(--champ);font-weight:700}
+@media (max-width:640px){.step{grid-template-columns:1fr;gap:4px}.num{font-size:52px}.calc{grid-template-columns:1fr}.calc .op{padding:0}.v-grid,.v-grid.two,.v-grid.four,.v-ladder.row,.v-ladder.row.three{grid-template-columns:1fr}.v-head,.v-body{padding-left:24px;padding-right:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{size:letter;margin:.45in}
+  body.print-vision{zoom:.8}
+  body.print-vision .v-head{padding:30px 40px 26px}
+  body.print-vision .v-body{padding:16px 40px 20px}
+  body.print-vision .v-sec{padding:12px 0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:12px}
+  .skip,.tools,.saved,.close,.vision-cta,body > footer,.vbar,body > header{display:none!important}
+  .hero{background:#fff;color:var(--ch);padding:0 0 10px}
+  .hero p.intro,.eyebrow{color:var(--grey)}
+  h1 .s{color:var(--ox)}
+  .step{box-shadow:none;padding:10px 0;break-inside:avoid;grid-template-columns:56px 1fr;margin:0}
+  .num{font-size:40px}
+  .why{display:none}
+  .wrap{max-width:none;padding:0}
+  #vision-wrap{display:none}
+  body.print-vision .hero,body.print-vision form,body.print-vision .vision-cta,body.print-vision .close,body.print-vision > footer,body.print-vision > header{display:none!important}
+  body.print-vision .wrap{padding:0}
+  body.print-vision #vision-wrap{display:block!important;padding:0}
+  body.print-vision .vision{box-shadow:none;max-width:none}
+  body.print-vision{margin:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" target="_top">Skip to the worksheet</a>
+<header>
+  <div class="wrap"><a class="mark" href="../" target="_top" aria-label="Launch Studio by MedMasters home"><b>Launch Studio</b><span>by MedMasters</span></a></div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="ws-title">
+    <div class="wrap">
+      <p class="eyebrow">Launch planning worksheet</p>
+      <h1 id="ws-title">Plan your launch <span class="s">from the sale backward.</span></h1>
+      <p class="intro">You have an idea and a small test that worked. Now plan the launch the same way: decide what success looks like, then work backward, one step at a time, to the first place a customer meets you. Each stage asks what has to happen just before the one after it.</p>
+      <div class="tools">
+        <button type="button" class="btn solid" id="print">Print my answers</button>
+        <a class="btn" href="backward-design-launch-plan.pdf" download>Download the fillable PDF</a>
+        <button type="button" class="btn" id="clear">Clear my answers</button>
+      </div>
+      <p class="saved" id="saved" aria-live="polite">Your answers save on this device only. Nothing is sent to anyone.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <form id="ws" aria-label="Backward Design Launch Plan worksheet" onsubmit="return false">
+      <section class="step" aria-labelledby="h-launch-worksheet-01">
+        <p class="num" aria-hidden="true">01</p>
+        <div>
+          <h2 id="h-launch-worksheet-01"><span class="sr">Step 01. </span>Set the finish line.</h2>
+          <p class="prompt">Picture the day 90 days after you launch. What would make you say it worked?</p>
+          <p class="why"><b>Why start here:</b> when you know what success looks like, you can tell which launch tasks matter and which can wait.</p>
+          
+          <div class="field"><label for="l1_success">Launch success looks like</label><textarea id="l1_success" name="l1_success" rows="3"></textarea></div><div class="field"><label for="l1_date">Launch date</label><input type="text" id="l1_date" name="l1_date" autocomplete="off"></div><div class="field"><label for="l1_goal">My target (number of sales, clients or bookings)</label><input type="text" id="l1_goal" name="l1_goal" autocomplete="off"></div>
+        </div>
+      </section>
+      <section class="step" aria-labelledby="h-launch-worksheet-02">
+        <p class="num" aria-hidden="true">02</p>
+        <div>
+          <h2 id="h-launch-worksheet-02"><span class="sr">Step 02. </span>Work the numbers backward.</h2>
+          <p class="prompt">Not everyone who hears about your offer will buy. Make a guess, then let real results correct it.</p>
+          <p class="why"><b>Why guess at all:</b> a rough number tells you how many people you need to reach, so you can plan your time and outreach.</p>
+          <p class="tip"><b>Planning guesses only:</b> if you have no idea, start with 1 in 10. Change it once you see real numbers. This is not a prediction of sales.</p>
+          <fieldset class="field"><legend class="legend">Your numbers</legend><div class="calc" data-calc="rate"><div><label for="l2_b">Buyers I want</label><input type="text" inputmode="decimal" id="l2_b" name="l2_b"></div><span class="op" aria-hidden="true">÷</span><div><label for="l2_r">Out of every 10 people who hear the offer, how many might buy?</label><input type="text" inputmode="decimal" id="l2_r" name="l2_r"></div><span class="op" aria-hidden="true">=</span><div><label for="l2_t">People who need to hear the offer</label><output id="l2_t" for="l2_b l2_r" aria-live="polite"></output></div></div></fieldset><div class="field"><label for="l2_week">That means reaching about this many people each week</label><input type="text" id="l2_week" name="l2_week" autocomplete="off"></div>
+        </div>
+      </section>
+      <section class="step" aria-labelledby="h-launch-worksheet-03">
+        <p class="num" aria-hidden="true">03</p>
+        <div>
+          <h2 id="h-launch-worksheet-03"><span class="sr">Step 03. </span>Shape the offer.</h2>
+          <p class="prompt">Write it from your customer&#x27;s side. What do they get, and why does it matter to them?</p>
+          <p class="why"><b>Why their side:</b> people buy the change they want, not the list of things you will do.</p>
+          
+          <div class="field"><label for="l3_who">Who it is for</label><input type="text" id="l3_who" name="l3_who" autocomplete="off"></div><div class="field"><label for="l3_problem">The problem it solves</label><input type="text" id="l3_problem" name="l3_problem" autocomplete="off"></div><div class="field"><label for="l3_after">What their life looks like after</label><input type="text" id="l3_after" name="l3_after" autocomplete="off"></div><div class="field"><label for="l3_includes">What is included</label><textarea id="l3_includes" name="l3_includes" rows="3"></textarea></div><div class="field"><label for="l3_price">Price</label><input type="text" id="l3_price" name="l3_price" autocomplete="off"></div><div class="field"><label for="l3_now">Why someone would say yes now instead of later</label><input type="text" id="l3_now" name="l3_now" autocomplete="off"></div>
+        </div>
+      </section>
+      <section class="step" aria-labelledby="h-launch-worksheet-04">
+        <p class="num" aria-hidden="true">04</p>
+        <div>
+          <h2 id="h-launch-worksheet-04"><span class="sr">Step 04. </span>Map the path to yes.</h2>
+          <p class="prompt">Fill this in from the top down. Start with the sale and ask, &quot;What has to happen right before this?&quot;</p>
+          <p class="why"><b>Why backward:</b> starting from the sale keeps every step pointed at it. Nothing gets built that the path doesn&#x27;t use.</p>
+          
+          <div class="field"><label for="l4_yes">The yes: how they pay or book (online checkout, invoice, booking link)</label><textarea id="l4_yes" name="l4_yes" rows="2"></textarea></div><div class="field"><label for="l4_decide">Right before that, the decision: what they see or do before buying (a sales page, a call, a sample)</label><textarea id="l4_decide" name="l4_decide" rows="2"></textarea></div><div class="field"><label for="l4_trust">Right before that, the trust builder: how they get to know you (emails, reviews, before and after photos)</label><textarea id="l4_trust" name="l4_trust" rows="2"></textarea></div><div class="field"><label for="l4_first">Right before that, the first step: a free or low-cost start (a checklist, a mini session, a sample)</label><textarea id="l4_first" name="l4_first" rows="2"></textarea></div><div class="field"><label for="l4_find">Right before that, where they find you: places your people already spend time</label><textarea id="l4_find" name="l4_find" rows="2"></textarea></div>
+        </div>
+      </section>
+      <section class="step" aria-labelledby="h-launch-worksheet-05">
+        <p class="num" aria-hidden="true">05</p>
+        <div>
+          <h2 id="h-launch-worksheet-05"><span class="sr">Step 05. </span>Prove it before you build it.</h2>
+          <p class="prompt">Run one small version of the path above before you spend money on the full build.</p>
+          <p class="why"><b>Why prove it:</b> a small version of the path shows you where people drop off before you pay to build the whole thing.</p>
+          
+          <div class="field"><label for="l5_test">My test</label><textarea id="l5_test" name="l5_test" rows="2"></textarea></div><div class="field"><label for="l5_pass">It passes if</label><input type="text" id="l5_pass" name="l5_pass" autocomplete="off"></div><div class="field"><label for="l5_date">Test dates</label><input type="text" id="l5_date" name="l5_date" autocomplete="off"></div><div class="field"><label for="l5_change">What I will change based on the results</label><textarea id="l5_change" name="l5_change" rows="3"></textarea></div>
+        </div>
+      </section>
+      <section class="step" aria-labelledby="h-launch-worksheet-06">
+        <p class="num" aria-hidden="true">06</p>
+        <div>
+          <h2 id="h-launch-worksheet-06"><span class="sr">Step 06. </span>Make the build list.</h2>
+          <p class="prompt">Check what your path to yes needs. Build only what the path uses.</p>
+          <p class="why"><b>Why a list:</b> it keeps the build to what your launch actually needs, which saves time and money.</p>
+          
+          <fieldset><legend class="legend">My launch needs</legend><div class="checks"><label><input type="checkbox" name="l6_build_0" id="l6_build_0"> A homepage</label><label><input type="checkbox" name="l6_build_1" id="l6_build_1"> A booking or order page</label><label><input type="checkbox" name="l6_build_2" id="l6_build_2"> A way to take payment</label><label><input type="checkbox" name="l6_build_3" id="l6_build_3"> An email list and a welcome email</label><label><input type="checkbox" name="l6_build_4" id="l6_build_4"> A free first step (worksheet, checklist, sample)</label><label><input type="checkbox" name="l6_build_5" id="l6_build_5"> Social media profiles</label><label><input type="checkbox" name="l6_build_6" id="l6_build_6"> An app or custom tool</label><label><input type="checkbox" name="l6_build_7" id="l6_build_7"> Something else</label></div></fieldset><div class="field"><label for="l6_t1">This week I will: 1</label><input type="text" id="l6_t1" name="l6_t1" autocomplete="off"></div><div class="field"><label for="l6_t2">This week I will: 2</label><input type="text" id="l6_t2" name="l6_t2" autocomplete="off"></div><div class="field"><label for="l6_t3">This week I will: 3</label><input type="text" id="l6_t3" name="l6_t3" autocomplete="off"></div>
+        </div>
+      </section>
+    </form>
+    <section class="vision-cta" aria-labelledby="vc-title">
+      <h2 id="vc-title">See your launch plan <span class="s">on one page.</span></h2>
+      <p>Turn your answers into a one-page launch plan you can save as a PDF and keep beside you while you build.</p>
+      <button type="button" class="btn solid" id="make-vision">See my launch plan</button>
+    </section>
+    <section id="vision-wrap" hidden aria-labelledby="v-title" tabindex="-1">
+      <div class="vbar">
+        <p>This page updates as you change your answers.</p>
+        <div class="tools">
+          <button type="button" class="btn solid" id="print-vision">Save my vision as a PDF</button>
+          <button type="button" class="btn dark" id="hide-vision">Back to the worksheet</button>
+        </div>
+      </div>
+      <article class="vision" id="vision" aria-live="polite"></article>
+    </section>
+  </div>
+  <section class="close" aria-labelledby="close-title">
+    <div class="wrap">
+      <h2 id="close-title">Ready to build?</h2>
+      <p>Bring this plan to Launch Studio. I build the site, the app or the tool, around the path you just mapped.</p>
+      <a class="btn solid" href="../" target="_top">See Launch Studio</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">© 2026 MedMasters Collaborative, LLC. Money examples on this worksheet show how to do the math. They are not a promise of income or results.</div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('ws');
+  var KEY = 'ls-launch-worksheet';
+  var status = document.getElementById('saved');
+  function num(v) { v = String(v || '').replace(/[$,\s]/g, ''); var n = parseFloat(v); return isFinite(n) ? n : null; }
+  function money(n) { return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  function calc() {
+    Array.prototype.forEach.call(form.querySelectorAll('.calc'), function (c) {
+      var ins = c.querySelectorAll('input'), out = c.querySelector('output');
+      var a = num(ins[0].value), b = num(ins[1].value), text = '';
+      if (c.dataset.calc === 'mul' && a !== null && b !== null) text = money(a * b);
+      if (c.dataset.calc === 'rate' && a !== null && b) text = Math.ceil(a / (b / 10)).toLocaleString('en-US');
+      out.value = text; out.textContent = text;
+    });
+  }
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function save() {
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      data[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); status.textContent = 'Saved on this device.'; } catch (e) {}
+  }
+  function load() {
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!data) return;
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || !(el.name in data)) return;
+      if (el.type === 'checkbox') el.checked = !!data[el.name]; else el.value = data[el.name];
+    });
+  }
+  load(); calc();
+  Array.prototype.forEach.call(form.querySelectorAll('textarea'), grow);
+  form.addEventListener('input', function (ev) { if (ev.target.tagName === 'TEXTAREA') grow(ev.target); calc(); save(); });
+  form.addEventListener('change', save);
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+  document.getElementById('clear').addEventListener('click', function () {
+    if (!window.confirm('Clear every answer on this worksheet?')) return;
+    form.reset(); calc();
+    Array.prototype.forEach.call(form.querySelectorAll('textarea'), grow);
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    status.textContent = 'Worksheet cleared.';
+  });
+})();
+</script>
+<!-- Iframe height sender for Kajabi / GitHub Pages embeds -->
+<script>
+(function () {
+  var id = 'medmasters-launch-studio-launch-plan';
+  function send() {
+    var h = Math.ceil(document.body.getBoundingClientRect().bottom + window.pageYOffset);
+    try { window.parent.postMessage({ id: id, type: 'iframe-height', height: h }, '*'); } catch (e) {}
+  }
+  if ('ResizeObserver' in window) { new ResizeObserver(send).observe(document.body); }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+  if (window.self !== window.top) {
+    var LS = 'https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative';
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="../"]'), function (a) { a.setAttribute('href', LS); });
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  var EMPTY = '<span class="v-empty">Not filled in yet</span>';
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function val(id) { var x = el(id); return x ? String(x.value || x.textContent || '').trim() : ''; }
+  function out(id) { var x = el(id); return x ? String(x.textContent || '').trim() : ''; }
+  function money(v) { var n = parseFloat(String(v).replace(/[$,\s]/g, '')); return isFinite(n) ? '$' + n.toLocaleString('en-US') : v; }
+  function picks(prefix, labels) { var r = []; labels.forEach(function (l, i) { var c = el(prefix + '_' + i); if (c && c.checked) r.push(l); }); return r; }
+  function kvText(k, v) { return '<div><p class="v-k">' + esc(k) + '</p><p class="v-v">' + (v ? esc(v) : EMPTY) + '</p></div>'; }
+  function kv(k, id) { return kvText(k, val(id)); }
+  function grid2(a, b) { return '<div class="v-grid two">' + a + b + '</div>'; }
+  function grid3(a, b, c) { return '<div class="v-grid">' + a + b + c + '</div>'; }
+  function sec(n, title, body) { return '<section class="v-sec"><h3 class="v-lab"><b aria-hidden="true">' + n + '</b>' + esc(title) + '</h3>' + body + '</section>'; }
+  function dots(items) { return '<ul class="v-pills">' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>'; }
+  function q(s) { return '<p class="v-quote">' + esc(s) + '</p>'; }
+  function li(k, id) { var v = val(id); return '<li><div>' + (k ? '<p class="v-k">' + esc(k) + '</p>' : '') + '<p class="v-v">' + (v ? esc(v) : EMPTY) + '</p></div></li>'; }
+  function calcText(p) { var c = val(p + '_c'), pr = val(p + '_p'), t = out(p + '_t'); if (!c && !pr) return ''; return (c || '?') + ' x ' + (pr ? money(pr) : '?') + (t ? ' = ' + t + ' a month' : ''); }
+  function head(h, s, extra) { return '<header class="v-head"><p class="v-mark">Launch Studio<span>by MedMasters</span></p><p class="v-eye">Backward Design Launch Plan</p><h2 class="v-h" id="v-title">' + esc(h) + ' <span>' + esc(s) + '</span></h2>' + extra + '</header>'; }
+  function foot(line) { return '<footer class="v-foot"><span><b>' + esc(line) + '</b></span><span>medmasterscollaborative.com</span></footer>'; }
+  
+function renderVision(){
+  var b = picks('l6_build', ['A homepage','A booking or order page','A way to take payment','An email list and a welcome email','A free first step','Social media profiles','An app or custom tool','Something else']);
+  var after = val('l3_after');
+  return head('My launch plan', 'Built from the sale backward.', after ? q(after) : '') +
+  '<div class="v-body">' +
+  sec('01', 'The finish line',
+    grid3(kv('Success looks like', 'l1_success'), kv('Launch date', 'l1_date'), kv('Target', 'l1_goal'))) +
+  sec('02', 'The numbers',
+    '<div class="v-grid four">' + kv('Buyers I want', 'l2_b') + kvText('Out of every 10 who hear it', val('l2_r') ? val('l2_r') + ' might buy' : '') + kvText('People to reach', out('l2_t')) + kv('Each week', 'l2_week') + '</div>' + '<p class="v-note">Planning guesses, not a prediction of sales. I will update them with real numbers.</p>') +
+  sec('03', 'The offer',
+    grid3(kv('For', 'l3_who'), kv('Solves', 'l3_problem'), kv('Price', 'l3_price')) + grid2(kv('Included', 'l3_includes'), kv('Why now', 'l3_now'))) +
+  sec('04', 'The path to yes',
+    '<ol class="v-ladder row">' + li('Where they find me', 'l4_find') + li('The first step', 'l4_first') + li('How they get to trust me', 'l4_trust') + li('The decision', 'l4_decide') + li('The yes', 'l4_yes') + '</ol>') +
+  sec('05', 'Proof first',
+    grid3(kv('My test', 'l5_test'), kv('It passes if', 'l5_pass'), kv('Dates', 'l5_date'))) +
+  sec('06', 'What I will build',
+    (b.length ? dots(b) : '<p class="v-v v-empty">Nothing checked yet.</p>') +
+    '<p class="v-k" style="margin-top:12px">This week I will</p><ol class="v-ladder row three">' + li('', 'l6_t1') + li('', 'l6_t2') + li('', 'l6_t3') + '</ol>') +
+  '</div>' + foot('Ready to build? Bring this plan to Launch Studio.');
+}
+
+  var wrap = el('vision-wrap'), box = el('vision');
+  function draw() { box.innerHTML = renderVision(); }
+  el('make-vision').addEventListener('click', function () { draw(); wrap.hidden = false; wrap.focus(); wrap.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  el('hide-vision').addEventListener('click', function () { wrap.hidden = true; el('make-vision').focus(); });
+  el('ws').addEventListener('input', function () { if (!wrap.hidden) draw(); });
+  el('ws').addEventListener('change', function () { if (!wrap.hidden) draw(); });
+  el('print-vision').addEventListener('click', function () {
+    draw(); document.body.classList.add('print-vision');
+    var t = document.title; document.title = 'My Backward Design Launch Plan';
+    window.print();
+    setTimeout(function () { document.body.classList.remove('print-vision'); document.title = t; }, 500);
+  });
+})();
+</script>
+
+</body>
+</html>
