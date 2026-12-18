@@ -62,6 +62,11 @@ footer{padding:28px 0;font-size:14px;color:var(--grey)}
 .done h2{margin:0 0 8px;font-size:24px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
 </style>
+<!-- Meta Pixel (Launch Studio website dataset): PageView here, one Lead when the form is sent. Never sends names, emails or form answers. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if (window.self === window.top) { fbq('init','1724766839100244'); fbq('track','PageView'); }
+</script>
 </head>
 <body>
 <a class="skip" href="#main" target="_top">Skip to main content</a>
@@ -87,7 +92,7 @@ footer{padding:28px 0;font-size:14px;color:var(--grey)}
         <div class="form-box" id="form-box">
           <script src="https://www.medmasterscollaborative.com/forms/2149817762/embed.js"></script>
         </div>
-        <p class="note">Name and email only. You'll get the walkthrough right away, plus one short follow-up email. Unsubscribe any time.</p>
+        <p class="note">Name and email only. The walkthrough opens right away. You'll also get a few short emails with tips. Unsubscribe any time.</p>
       </div>
     </div>
   </section>
@@ -97,7 +102,7 @@ footer{padding:28px 0;font-size:14px;color:var(--grey)}
 </footer>
 <script>
 // Kajabi's own confirmation page can't load inside this page, so the form posts into a hidden frame,
-// then this page moves to the thank-you page, which delivers the worksheet.
+// then this page opens the walkthrough right away.
 (function(){
   document.addEventListener('submit',function(ev){
     var f=ev.target, box=f&&f.closest&&f.closest('.form-box');
@@ -108,8 +113,9 @@ footer{padding:28px 0;font-size:14px;color:var(--grey)}
     var done=false;
     function next(){
       if(done)return;done=true;
+      try { if (window.self === window.top) fbq('track','Lead',{content_name:'Backward Design Your Business walkthrough'}); } catch (e) {}
       box.innerHTML='<div class="done" role="status" aria-live="polite" tabindex="-1"><h2>You\'re in.</h2><p>Opening your walkthrough now.</p></div>';
-      setTimeout(function(){ location.href='../thanks/'; },600);
+      setTimeout(function(){ location.href='../'; },600);
     }
     sink.addEventListener('load',next,{once:true});
     setTimeout(next,3000);

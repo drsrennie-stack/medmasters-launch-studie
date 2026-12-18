@@ -78,17 +78,17 @@ Paste one per image where the platform allows it (Instagram: Advanced settings, 
 
 ## 3. Kajabi form and thank-you page
 
-**Done in Kajabi (December 18):** form "Launch Studio Backward Design Worksheet" (id 2149817762). Fields: Name and Email only. Embed title "Try the free walkthrough", subtitle "10 minutes. See your business idea on one page.", button "Start my walkthrough" in oxblood #8B3A2E. Opt-in is Kajabi's default, Double Opt-In.
+**Done in Kajabi (December 18):** form "Launch Studio Backward Design Worksheet" (id 2149817762). Fields: Name and Email only. Embed title "Try the free walkthrough", subtitle "10 minutes. See your business idea on one page.", button "Start my walkthrough" in oxblood #8B3A2E. Opt-in: Single Opt-In (switched December 18, so emails start right away; Kajabi turns on reCAPTCHA for single opt-in forms).
 
 **How the pieces connect**
 1. Post links to the sign-up page `worksheet/get/`, which loads the Kajabi form with `https://www.medmasterscollaborative.com/forms/2149817762/embed.js`.
-2. On submit, the form posts into a hidden frame (same fix as your free mockup form) and the visitor moves to `worksheet/thanks/`, which opens the walkthrough (and offers the printable PDF). No Kajabi redirect setting is needed.
+2. On submit, the form posts into a hidden frame (same fix as your free mockup form), the Meta Pixel Lead event fires, and the walkthrough opens right away. No email check needed. `worksheet/thanks/` stays as a backup landing page.
 
 **Still to do in Kajabi**
 1. Push `worksheet/` and `launch-worksheet/` to the repo.
-2. Email sequence: create "Backward Design Worksheet" with the two emails in section 4. Email 1 right away, email 2 after 2 days. Then on the form, Automations, Add: when form is submitted, subscribe to that sequence. With Double Opt-In, the sequence starts after the person confirms their email. Switch the form to Single Opt-In if you want it to start right away.
+2. Email sequence: create "Backward Design Walkthrough" with the 5 emails (section 4 here, plus `backward-design-nurture-emails.md`): right away, day 2, day 4, day 7, day 10. Then on the form, Automations, Add: when form is submitted, subscribe to that sequence.
 3. Optional tag: `lead-backward-design`.
-4. Test with your own email: sign up, land on the thank-you page, open the walkthrough and the PDF link, check that email 1 arrives.
+4. Test with your own email: sign up, check that the walkthrough opens right away, and that email 1 arrives.
 
 ---
 

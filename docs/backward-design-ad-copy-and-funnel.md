@@ -3,10 +3,9 @@
 ## The funnel (already built)
 
 1. **Ad** on Facebook and Instagram. Click goes to the sign-up page.
-2. **Sign-up page** `worksheet/get/`: name and email in your Kajabi form.
-3. **Thank-you page** `worksheet/thanks/`: fires the Meta Pixel "Lead" event and opens the walkthrough.
-4. **Walkthrough** `worksheet/`: 10 minutes, ends with their vision, the idea check-up and your offer (free mockup, Launch Studio).
-5. **Email 1** right away (link back to the walkthrough). **Email 2** two days later: "Need help with step 6?" with the free mockup offer.
+2. **Sign-up page** `worksheet/get/`: name and email in your Kajabi form. On submit, the Meta Pixel "Lead" event fires.
+3. **Walkthrough** `worksheet/` opens right away, no email check: 10 minutes, ends with their vision, the idea check-up and your offer (free mockup, Launch Studio).
+4. **Emails:** delivery right away, "Need help with step 6?" on day 2, then 3 nurture emails on days 4, 7 and 10.
 
 ## Link for the ad
 
