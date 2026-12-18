@@ -324,6 +324,41 @@ textarea.line{resize:none;min-height:96px}
     return '<div class="dots" aria-hidden="true">' + h + '</div><p class="note">' + (per > 1 ? 'Each dot is about ' + per + ' customers.' : 'Each dot is one customer.') + '</p>';
   }
 
+
+  // ---------- "up at night" lists (prompts to think with, not research data) ----------
+  var AUD = [
+    ['Students', 'College, high school or adult learners'],
+    ['Busy parents', 'Juggling kids, work and home'],
+    ['Small business owners', 'Running something on their own'],
+    ['Family caregivers', 'Caring for a parent or loved one'],
+    ['Health care workers', 'Nurses, aides, techs and more'],
+    ['Pet owners', 'People whose pets are family'],
+    ['Someone else', 'I will add my own worries']
+  ];
+  var WORRY = {
+    'Students': [['Too much on my plate', 't'], ['Not enough time to study', 't'], ['Working and going to school', 't'], ['Not enough money', 'm'], ['Paying for books and fees', 'm'], ['Stress and anxiety about grades', 's'], ['Falling behind', 's'], ['Not sure how to study for this', 'k'], ['Feeling alone or lost', 'a'], ['Running on no sleep', 'h']],
+    'Busy parents': [['No time for myself', 't'], ['What\'s for dinner, every night', 't'], ['Keeping up with the kids\' schedules', 't'], ['Childcare costs', 'm'], ['A stretched budget', 'm'], ['Guilt that I\'m not doing enough', 's'], ['Not knowing who to trust for help', 'k'], ['Always exhausted', 'h']],
+    'Small business owners': [['Not enough customers', 'm'], ['Cash flow', 'm'], ['Doing everything myself', 't'], ['Tech and marketing feel confusing', 'k'], ['Burning out', 'h'], ['No one to bounce ideas off', 'a']],
+    'Family caregivers': [['Keeping track of appointments and medicines', 't'], ['The cost of care', 'm'], ['Worry and guilt', 's'], ['Not knowing what help exists', 'k'], ['My own health slipping', 'h'], ['Feeling alone in it', 'a']],
+    'Health care workers': [['Long shifts, no time left', 't'], ['Burnout', 'h'], ['Student loans', 'm'], ['Keeping up with new skills and CE', 'k'], ['Bringing the stress home', 's'], ['No one outside work gets it', 'a']],
+    'Pet owners': [['Who watches my pet when I\'m away', 't'], ['Vet bills', 'm'], ['Behavior problems', 'k'], ['My pet is getting older', 's'], ['Keeping them active and healthy', 'h']],
+    'Someone else': [['Not enough time', 't'], ['Not enough money', 'm'], ['Stress and worry', 's'], ['Not knowing how', 'k'], ['Feeling alone', 'a'], ['Low energy or health', 'h']]
+  };
+  var FIX = {
+    t: ['Do it for them', 'A shortcut or template', 'Bring it to them'],
+    m: ['A low-cost starter version', 'Small packages instead of one big price', 'A group option that shares the cost'],
+    s: ['A simple step-by-step plan', 'Regular check-ins', 'A calm, done-for-you option'],
+    k: ['Teach it in a short class', 'A checklist or guide', 'One-on-one help'],
+    a: ['A small group or community', 'A buddy or partner system'],
+    h: ['Something that saves their energy', 'A routine that is easy to keep']
+  };
+  var RESULT = { t: 'get hours back', m: 'spend less and stress less about money', s: 'feel calm and in control', k: 'know exactly what to do next', a: 'feel supported', h: 'have more energy' };
+  function worryCats() {
+    var list = WORRY[S.nAud] || [], cats = [];
+    arr('nWorry').forEach(function (w) { list.forEach(function (x) { if (x[0] === w && cats.indexOf(x[1]) < 0) cats.push(x[1]); }); });
+    return cats;
+  }
+
   // ---------- the steps ----------
   var STEPS = [
     { id: 'intro', kick: '', h: ['Want to start a business', 'but don\'t know what?'],
@@ -391,19 +426,43 @@ textarea.line{resize:none;min-height:96px}
       help: 'These are the people who might buy first, spread the word or give advice. Groups, not names.',
       body: function () { return tags('who', ['Coworkers', 'Parents at school', 'Faith community', 'Neighbors', 'Gym or sports friends', 'Online groups', 'Family', 'Past clients or customers', 'Local business owners'], 'Another group', 'Tap to choose'); },
       bind: function () { bindTags('who'); } },
+    { id: 'aud', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who do you', 'want to help?'],
+      help: 'Pick the group closest to the people you have in mind. Next you\'ll see what tends to keep them up at night.',
+      body: function () { return cards('nAud', AUD, false, 'Who you want to help'); },
+      bind: function () { bindCards('nAud'); } },
+    { id: 'night', step: '04', kick: 'Find a problem people will pay to solve', h: ['What keeps them', 'up at night?'],
+      help: 'Picture them lying awake at 2 a.m. What are they worried about? Tap everything that fits, and add what you know from your own life.',
+      why: 'The worries people lose sleep over are often the problems they are most willing to pay to solve.',
+      body: function () { var list = (WORRY[S.nAud] || WORRY['Someone else']).map(function (x) { return x[0]; }); return tags('nWorry', list, 'Another worry', 'Tap to choose'); },
+      bind: function () { bindTags('nWorry'); } },
+    { id: 'fix', step: '04', kick: 'Find a problem people will pay to solve', h: ['What would help them', 'sleep better?'],
+      help: 'These are kinds of help that fit the worries you picked. Mix and match. They are starting points, not rules.',
+      body: function () {
+        var cats = worryCats(); if (!cats.length) cats = ['t', 'm', 's', 'k'];
+        var list = []; cats.forEach(function (c) { FIX[c].forEach(function (f) { if (list.indexOf(f) < 0) list.push(f); }); });
+        return tags('nFix', list, 'Your own way to help', 'Tap to choose');
+      },
+      bind: function () { bindTags('nFix'); } },
     { id: 'problem', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who could you help,', 'and with what?'],
       why: 'People pay to make a problem go away more readily than they pay for something that is just nice to have.',
-      body: function () { return text('pWho', 'Who has the problem?', 'Example: Busy parents planning kids\' parties') + '<div style="margin-top:26px">' + text('pNow', 'What do they do about it now?', 'Example: Buy a plain grocery store cake and stress') + '</div>' +
+      body: function () { if (!S.pWho && S.nAud && S.nAud !== 'Someone else') S.pWho = S.nAud.charAt(0).toUpperCase() + S.nAud.slice(1).toLowerCase(); return text('pWho', 'Who has the problem?', 'Example: Busy parents planning kids\' parties') + '<div style="margin-top:26px">' + text('pNow', 'What do they do about it now?', 'Example: Buy a plain grocery store cake and stress') + '</div>' +
         '<p class="sub-l">Would they pay to make it easier?</p>' + cards('pPay', [['Yes', 'They already pay for something like it'], ['Maybe', 'Some would, some wouldn\'t'], ['Not sure yet', 'I need to ask']], false, 'Would they pay'); },
       bind: function () { bindText('pWho'); bindText('pNow'); bindCards('pPay'); } },
     { id: 'idea', step: '04', kick: 'Find a problem people will pay to solve', h: ['Now put it', 'in one sentence.'],
       help: 'Fill in the blanks. This becomes the headline of your vision. No idea is too big or too silly. Dream big and see what it looks like.',
       body: function () {
         function blank(k, ph, lab) { return '<label class="sr" for="f-' + k + '">' + lab + '</label><input id="f-' + k + '" type="text" autocomplete="off" placeholder="' + ph + '" value="' + esc(S[k] || '') + '" size="' + Math.max(8, (S[k] || ph).length) + '">'; }
-        if (!S.iWho && S.pWho) S.iWho = S.pWho;
-        return '<p class="sentence">I help ' + blank('iWho', 'who', 'Who you help') + ' with ' + blank('iWhat', 'what', 'What you help with') + ' so they can ' + blank('iResult', 'what result', 'The result they get') + '.</p>';
+        if (!S.iWho && S.pWho) S.iWho = (S.nAud && S.pWho.toLowerCase() === S.nAud.toLowerCase()) ? S.pWho.toLowerCase() : S.pWho;
+        return '<p class="sentence">I help ' + blank('iWho', 'who', 'Who you help') + ' with ' + blank('iWhat', 'what', 'What you help with') + ' so they can ' + blank('iResult', 'what result', 'The result they get') + '.</p>' +
+          (S.nAud || arr('nWorry').length ? '<p style="margin-top:22px"><button type="button" class="mini" id="starter">Fill empty blanks from my answers</button></p><p class="note">You can change every word after.</p>' : '');
       },
       bind: function () {
+        if ($('starter')) $('starter').addEventListener('click', function () {
+          var w = arr('nWorry')[0] || '', c = worryCats()[0], fx = arr('nFix')[0] || '';
+          var sug = { iWho: S.nAud && S.nAud !== 'Someone else' ? S.nAud.toLowerCase() : (S.pWho || ''), iWhat: w ? '"' + w.charAt(0).toLowerCase() + w.slice(1) + '"' : '', iResult: c ? RESULT[c] : '' };
+          ['iWho', 'iWhat', 'iResult'].forEach(function (k) { if (!(S[k] || '').trim() && sug[k]) { S[k] = sug[k]; var el = $('f-' + k); el.value = sug[k]; el.size = Math.max(8, sug[k].length); } });
+          changed('idea'); $('announce').textContent = 'Empty blanks filled. Edit any of them.';
+        });
         ['iWho', 'iWhat', 'iResult'].forEach(function (k) { var el = $('f-' + k); el.addEventListener('input', function () { S[k] = el.value; el.size = Math.max(8, el.value.length || el.placeholder.length); changed('idea'); }); });
         changed('idea');
       } },
@@ -425,9 +484,9 @@ textarea.line{resize:none;min-height:96px}
         $('another').addEventListener('click', function () {
           var ideas = arr('ideas').slice(); ideas.push({ idea: ideaSentence() || 'Idea ' + (ideas.length + 1), total: scores().total });
           S.ideas = ideas.slice(-5);
-          ['pWho', 'pNow', 'pPay', 'iWho', 'iWhat', 'iResult', 'tType', 'tYes', 'tDate'].forEach(function (k) { delete S[k]; });
+          ['nAud', 'nWorry', 'nFix', 'pWho', 'pNow', 'pPay', 'iWho', 'iWhat', 'iResult', 'tType', 'tYes', 'tDate'].forEach(function (k) { delete S[k]; });
           save(); $('announce').textContent = 'Idea saved. Your goal, number and strengths are kept.';
-          show(STEPS.map(function (s) { return s.id; }).indexOf('problem'));
+          show(STEPS.map(function (s) { return s.id; }).indexOf('aud'));
         });
       } }
   ];
@@ -451,7 +510,7 @@ textarea.line{resize:none;min-height:96px}
         '<div class="v-grid two" style="margin-top:10px"><div><p class="v-k">Way A: ' + (na ? na + ' customers at ' + money(a) : '') + '</p>' + vdots(na) + '</div><div><p class="v-k">Way B: ' + (nb ? nb + ' customers at ' + money(b) : '') + '</p>' + vdots(nb) + (nb > 40 ? '<p class="v-note">Showing 40 of ' + nb + '.</p>' : '') + '</div></div>' +
         '<p class="v-note">This is my planning number, not a promise of income. I will adjust it as I learn.</p>') +
       vsec('03', 'What I already bring', '<div class="v-grid"><div><p class="v-k">My skills</p>' + tagList(arr('skills')) + '</div>' + kv('People ask me for', S.asked) + '<div><p class="v-k">Who I know</p>' + tagList(arr('who')) + '</div></div>') +
-      vsec('04', 'The problem I will solve', '<div class="v-grid">' + kv('Who has it', S.pWho) + kv('What they do now', S.pNow) + kv('Would they pay', S.pPay) + '</div>') +
+      vsec('04', 'The problem I will solve', (arr('nWorry').length || arr('nFix').length ? '<div class="v-grid two" style="margin-bottom:12px"><div><p class="v-k">What keeps them up at night</p>' + tagList(arr('nWorry')) + '</div><div><p class="v-k">How I could help</p>' + tagList(arr('nFix')) + '</div></div>' : '') + '<div class="v-grid">' + kv('Who has it', S.pWho) + kv('What they do now', S.pNow) + kv('Would they pay', S.pPay) + '</div>') +
       vsec('05', 'My first small test', '<div class="v-grid">' + kv('The test', S.tType) + kv('A yes means', S.tYes) + kv('Run it by', S.tDate) + '</div>') +
       '</div><footer class="v-foot"><span><b>Step 06: when the test says yes, build it.</b></span><span>medmasterscollaborative.com</span></footer></article>';
   }
@@ -471,7 +530,7 @@ textarea.line{resize:none;min-height:96px}
     var bring = Math.min(arr('skills').length, 3) * 15 + ((S.asked || '').trim() ? 30 : 0) + Math.round(Math.min(arr('who').length, 3) * 25 / 3);
     var pay = { 'Yes': 35, 'Maybe': 20, 'Not sure yet': 10 }[S.pPay] || 0;
     var idea = (S.iWho && S.iWhat && S.iResult) ? 25 : ((S.iWho || S.iWhat) ? 10 : 0);
-    var problem = ((S.pWho || '').trim() ? 20 : 0) + ((S.pNow || '').trim() ? 20 : 0) + pay + idea;
+    var problem = (arr('nWorry').length ? 10 : 0) + ((S.pWho || '').trim() ? 15 : 0) + ((S.pNow || '').trim() ? 15 : 0) + pay + idea;
     var test = (S.tType ? 35 : 0) + (S.tYes ? 35 : 0) + ((S.tDate || '').trim() ? 30 : 0);
     var d = [
       { k: 'goal', name: 'A clear target', v: goal },
@@ -552,6 +611,8 @@ textarea.line{resize:none;min-height:96px}
     ['02', 'Two ways', function () { var g = num(S.goal); if (!g || !S.priceA) return ''; return Math.ceil(g / num(S.priceA)) + ' at ' + money(num(S.priceA)) + ' or ' + Math.ceil(g / num(S.priceB)) + ' at ' + money(num(S.priceB)); }, 'ways'],
     ['03', 'I bring', function () { return arr('skills').concat(S.asked ? [S.asked] : []).join(', '); }, 'skills'],
     ['03', 'I know', function () { return arr('who').join(', '); }, 'who'],
+    ['04', 'They worry about', function () { return arr('nWorry').join(', '); }, 'nWorry'],
+    ['04', 'I could help with', function () { return arr('nFix').join(', '); }, 'nFix'],
     ['04', 'My idea', ideaSentence, 'idea'],
     ['05', 'My test', function () { return [S.tType, S.tYes && 'yes = ' + S.tYes, S.tDate].filter(Boolean).join(', '); }, 'test']
   ];
