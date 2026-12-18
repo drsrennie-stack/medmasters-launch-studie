@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../ls-favicon-32.png">
+<link rel="apple-touch-icon" href="../../ls-favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do It Yourself or Hire It? | Launch Studio by MedMasters</title>
+<meta name="description" content="A quick interactive calculator: what your startup budget covers, what you can do yourself, and what your time is worth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ch:#1B1B1D;--ch2:#26262A;--ox:#8B3A2E;--ox-dk:#6F2D23;--champ:#D9BC82;--white:#FAFAF9;--soft:#CFCFD3;--grey:#4A4A4F;--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ch);color:var(--white);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;color:var(--ch);padding:10px 16px;text-decoration:none;z-index:9}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--champ);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,48px)}
+.mark{text-decoration:none;color:var(--white);line-height:1}
+.mark b{display:block;font:600 18px var(--serif);letter-spacing:.3em;text-transform:uppercase}
+.mark span{display:block;font:700 9px var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--champ);margin-top:5px}
+main{max-width:1200px;margin:0 auto;padding:clamp(16px,4vw,40px) clamp(20px,4vw,48px) 80px}
+.kick{margin:0 0 14px;font:700 12px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--champ)}
+h1{margin:0;font:800 clamp(32px,4.6vw,54px)/1.06 var(--f);letter-spacing:-.02em}
+h1 .s{display:block;font-weight:300;color:var(--champ)}
+.lead{margin:16px 0 0;max-width:62ch;color:var(--soft);font-size:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+h2{margin:0 0 6px;font:800 24px/1.2 var(--f)}
+h2 .n{font-weight:300;color:var(--champ);margin-right:10px}
+.help{margin:0 0 18px;color:var(--soft);font-size:15px}
+section.blk{padding:28px 0;border-bottom:1px solid #333338}
+section.blk:first-child{padding-top:0}
+.tag{display:inline-block;margin:0 0 12px;padding:5px 11px;background:var(--ox);color:#fff;font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase;border-radius:3px}
+.slider{margin:18px 0 6px}
+.slider label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px}
+.slider output{font:800 22px var(--f);color:var(--white)}
+.range{width:100%;accent-color:var(--ox);height:32px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;padding:16px 0;border-top:1px solid #333338}
+.task:first-of-type{border-top:0}
+.task h3{margin:0;font:700 17px var(--f)}
+.task p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.seg{display:flex;border:1.5px solid #4A4A50;border-radius:6px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:var(--ch2);color:var(--white);font-size:14px;font-weight:600;border-left:1px solid #4A4A50}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ox)}
+.nums{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--soft)}
+.nums label{display:flex;align-items:center;gap:8px}
+.nums input{width:86px;min-height:40px;padding:4px 8px;background:transparent;border:1.5px solid #5A5A60;border-radius:5px;color:var(--white);font:600 15px var(--f)}
+.nums input:focus{outline:none;border-color:var(--champ)}
+.learn{display:flex;align-items:center;gap:8px;cursor:pointer}
+.learn input{width:22px;height:22px;accent-color:var(--ox)}
+/* results */
+.res{position:sticky;top:20px;background:#fff;color:var(--ch);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+.res .hd{background:var(--ox);color:#fff;padding:14px 22px;font:700 12px var(--f);letter-spacing:.22em;text-transform:uppercase}
+.res .bd{padding:20px 22px 24px}
+.stat{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid #E5E5E7}
+.stat span{font-size:14px;color:var(--grey)}
+.stat b{font:800 22px var(--f)}
+.meter{margin:16px 0 6px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--grey);font-weight:600}
+.track{height:14px;background:#EDEDEF;border-radius:7px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--ch);border-radius:7px;transition:width .3s}
+.track i.over{background:var(--ox)}
+.verdict{margin:16px 0 0;padding:14px 16px;background:var(--ch);color:var(--white);border-radius:8px;font-size:15px;line-height:1.5}
+.verdict b{color:var(--champ)}
+.picks{list-style:none;margin:14px 0 0;padding:0;font-size:14px}
+.picks li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid #EDEDEF}
+.picks em{font-style:normal;font-weight:700}
+.picks .h{color:var(--ox)}
+.fine{margin:14px 0 0;font-size:12px;color:var(--grey)}
+.offer{margin-top:40px;padding:clamp(24px,4vw,40px);background:var(--ox);border-radius:10px}
+.offer h2{font-size:clamp(24px,3vw,32px)}
+.offer h2 .s{display:block;font-weight:300;color:#fff}
+.offer p{margin:10px 0 18px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid #fff;border-radius:6px;background:#fff;color:var(--ox);font:700 14px var(--f);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;margin:0 10px 10px 0}
+.btn.ghost{background:transparent;color:#fff}
+.btn:hover{background:#F2E9E7}.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.offer :focus-visible{outline-color:#fff}
+.foot{margin-top:28px;color:var(--soft);font-size:13px}
+.foot a{color:var(--champ)}
+@media (max-width:980px){.grid{grid-template-columns:1fr}.res{position:static}}
+@media (max-width:560px){.task{grid-template-columns:1fr}.seg button{flex:1;padding:0 8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" target="_top">Skip to the calculator</a>
+<div class="top"><a class="mark" href="../../" target="_top" aria-label="Launch Studio by MedMasters home"><b>Launch Studio</b><span>by MedMasters</span></a></div>
+<main id="main">
+  <p class="kick">Free tool</p>
+  <h1>Do it yourself <span class="s">or hire it?</span></h1>
+  <p class="lead">Every new business has a list of things to set up. Some you can do yourself. Some cost less to hire than the hours they take. Move the sliders and tap your choices to see what fits your budget and your time.</p>
+
+  <div class="grid">
+    <div>
+      <section class="blk" aria-labelledby="h1b">
+        <h2 id="h1b"><span class="n" aria-hidden="true">01</span>Your starting point</h2>
+        <p class="help">Rough numbers are fine. Nothing here is saved anywhere but this device.</p>
+        <div class="slider"><label for="budget">Money I can put in to start <output id="budget-o" for="budget"></output></label>
+          <input class="range" type="range" id="budget" min="0" max="10000" step="100"></div>
+        <div class="slider"><label for="hours">Hours a week I can give it <output id="hours-o" for="hours"></output></label>
+          <input class="range" type="range" id="hours" min="1" max="40" step="1"></div>
+        <div class="slider"><label for="rate">What an hour of my time is worth <output id="rate-o" for="rate"></output></label>
+          <input class="range" type="range" id="rate" min="10" max="150" step="5"></div>
+        <p class="help" style="margin-top:6px">Tip: use what you earn per hour at work, or what you could earn in that hour instead.</p>
+      </section>
+
+      <section class="blk" aria-labelledby="h2b">
+        <h2 id="h2b"><span class="n" aria-hidden="true">02</span>Your launch list</h2>
+        <p class="tag">Example only</p>
+        <p class="help">The hours and prices below are examples to show how the math works. Swap in your own numbers or real quotes. Hours include time to learn.</p>
+        <div id="tasks"></div>
+      </section>
+    </div>
+
+    <aside class="res" aria-labelledby="res-h">
+      <div class="hd" id="res-h">Your picture</div>
+      <div class="bd" id="res" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <section class="offer" aria-labelledby="off-h">
+    <h2 id="off-h">Want the website off your list? <span class="s">That's the part I build.</span></h2>
+    <p>Launch Studio builds websites, booking pages and simple tools for new businesses, so your hours go into finding customers. See what yours could look like first with a free homepage mockup.</p>
+    <a class="btn" href="https://www.medmasterscollaborative.com/gift#mockup" target="_blank" rel="noopener">Get my free mockup</a><a class="btn ghost" href="../" target="_top">Plan my idea first</a>
+  </section>
+  <p class="foot">Numbers here are examples to help you plan. They are not quotes or a promise of results. Your real costs depend on your business and where you live.</p>
+</main>
+<p class="sr" id="announce" aria-live="polite"></p>
+<script>
+(function () {
+  var KEY = 'ls-diy-or-hire';
+  var TASKS = [
+    { id: 'web', name: 'Website', sub: 'A home page, about, services and contact', hrs: 25, cost: 1500 },
+    { id: 'brand', name: 'Logo and colors', sub: 'A simple look you can use everywhere', hrs: 8, cost: 300 },
+    { id: 'book', name: 'Booking and payments', sub: 'Let people book and pay online', hrs: 6, cost: 300 },
+    { id: 'email', name: 'Email list and welcome email', sub: 'A sign-up form and a first email', hrs: 5, cost: 250 },
+    { id: 'social', name: 'Social media posts for a month', sub: 'Graphics and captions', hrs: 8, cost: 200 },
+    { id: 'photo', name: 'Photos', sub: 'Headshots or product photos', hrs: 4, cost: 250 }
+  ];
+  var S = { budget: 1000, hours: 6, rate: 25, t: {} };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) S = saved; } catch (e) {}
+  TASKS.forEach(function (t) { if (!S.t[t.id]) S.t[t.id] = { c: 'diy', hrs: t.hrs, cost: t.cost, learn: false }; });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  // sliders
+  [['budget', function (v) { return money(v); }], ['hours', function (v) { return v + ' hrs'; }], ['rate', function (v) { return money(v) + '/hr'; }]].forEach(function (x) {
+    var el = $(x[0]), out = $(x[0] + '-o');
+    el.value = S[x[0]]; out.textContent = x[1](S[x[0]]); el.setAttribute('aria-valuetext', x[1](S[x[0]]));
+    el.addEventListener('input', function () { S[x[0]] = +el.value; out.textContent = x[1](S[x[0]]); el.setAttribute('aria-valuetext', x[1](S[x[0]])); update(); });
+  });
+
+  // tasks
+  var CH = [['diy', 'I\'ll do it'], ['hire', 'Hire it'], ['later', 'Later']];
+  $('tasks').innerHTML = TASKS.map(function (t) {
+    var s = S.t[t.id];
+    return '<div class="task" role="group" aria-labelledby="t-' + t.id + '"><div><h3 id="t-' + t.id + '">' + esc(t.name) + '</h3><p>' + esc(t.sub) + '</p></div>' +
+      '<div class="seg">' + CH.map(function (c) { return '<button type="button" data-t="' + t.id + '" data-c="' + c[0] + '" aria-pressed="' + (s.c === c[0]) + '" aria-describedby="t-' + t.id + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="nums"><label>Hours to do it myself <input type="number" min="0" inputmode="decimal" data-f="hrs" data-t="' + t.id + '" value="' + s.hrs + '"></label>' +
+      '<label>Cost to hire $ <input type="number" min="0" inputmode="decimal" data-f="cost" data-t="' + t.id + '" value="' + s.cost + '"></label>' +
+      '<label class="learn"><input type="checkbox" data-f="learn" data-t="' + t.id + '"' + (s.learn ? ' checked' : '') + '> I want to learn this skill</label></div></div>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-t'); S.t[id].c = b.getAttribute('data-c');
+      Array.prototype.forEach.call(document.querySelectorAll('.seg button[data-t="' + id + '"]'), function (x) { x.setAttribute('aria-pressed', x === b); });
+      update();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.nums input'), function (inp) {
+    inp.addEventListener(inp.type === 'checkbox' ? 'change' : 'input', function () {
+      var id = inp.getAttribute('data-t'), f = inp.getAttribute('data-f');
+      S.t[id][f] = inp.type === 'checkbox' ? inp.checked : Math.max(0, parseFloat(inp.value) || 0);
+      update();
+    });
+  });
+
+  function update() {
+    save();
+    var cash = 0, hrs = 0, smart = [], picks = [];
+    TASKS.forEach(function (t) {
+      var s = S.t[t.id], timeVal = s.hrs * S.rate;
+      if (s.c === 'hire') cash += s.cost;
+      if (s.c === 'diy') hrs += s.hrs;
+      var tip = '';
+      if (s.c !== 'later') {
+        if (s.learn) tip = 'Do it: you want the skill';
+        else if (timeVal > s.cost * 1.25) tip = 'Hiring may cost less than your time';
+        else if (s.cost > timeVal * 1.25) tip = 'Doing it yourself saves money';
+        else tip = 'About even. Pick what you\'d enjoy';
+      }
+      picks.push('<li><span>' + esc(t.name) + '<br><em class="' + (s.c === 'hire' ? 'h' : '') + '">' + { diy: 'You', hire: 'Hire', later: 'Later' }[s.c] + '</em></span><span style="text-align:right;color:#4A4A4F">' + tip + '</span></li>');
+      if (s.c === 'diy' && !s.learn && timeVal > s.cost * 1.25) smart.push(t.name.toLowerCase());
+    });
+    var weeks = S.hours ? Math.ceil(hrs / S.hours) : 0, left = S.budget - cash, pct = S.budget ? Math.min(100, cash / S.budget * 100) : (cash ? 100 : 0);
+    var timeCost = hrs * S.rate;
+    var v;
+    if (left < 0) v = 'Your hire list is <b>' + money(-left) + ' over</b> your budget. Move one item to "I\'ll do it" or "Later," or start with a smaller version.';
+    else if (smart.length) v = 'Your time is worth about <b>' + money(timeCost) + '</b> on this list. Hiring the <b>' + esc(smart[0]) + '</b> may cost less than the hours it would take you, and you still have <b>' + money(left) + '</b> left in your budget.';
+    else if (weeks > 8) v = 'Doing all of this yourself takes about <b>' + weeks + ' weeks</b> at ' + S.hours + ' hours a week. Moving one big item to "Hire it" or "Later" gets you to customers sooner.';
+    else v = 'This plan fits. You stay within budget with <b>' + money(left) + '</b> to spare, and your list takes about <b>' + weeks + ' week' + (weeks === 1 ? '' : 's') + '</b> of your time.';
+    $('res').innerHTML =
+      '<div class="stat"><span>Cash to hire</span><b>' + money(cash) + '</b></div>' +
+      '<div class="meter"><div class="lbl"><span>Budget used</span><span>' + money(cash) + ' of ' + money(S.budget) + '</span></div><div class="track" aria-hidden="true"><i class="' + (left < 0 ? 'over' : '') + '" style="width:' + pct + '%"></i></div></div>' +
+      '<div class="stat"><span>My hours</span><b>' + hrs + '</b></div>' +
+      '<div class="stat"><span>Weeks at ' + S.hours + ' hrs a week</span><b>' + weeks + '</b></div>' +
+      '<div class="stat"><span>What those hours are worth</span><b>' + money(timeCost) + '</b></div>' +
+      '<p class="verdict">' + v + '</p><ul class="picks" aria-label="Your choices">' + picks.join('') + '</ul>' +
+      '<p class="fine">Example math from your own numbers. Not a quote or a promise of results.</p>';
+  }
+  update();
+})();
+</script>
+<!-- Iframe height sender for Kajabi / GitHub Pages embeds -->
+<script>
+(function () {
+  var id = 'medmasters-launch-studio-diy-or-hire';
+  function send() {
+    var h = Math.ceil(document.body.getBoundingClientRect().bottom + window.pageYOffset);
+    try { window.parent.postMessage({ id: id, type: 'iframe-height', height: h }, '*'); } catch (e) {}
+  }
+  if ('ResizeObserver' in window) { new ResizeObserver(send).observe(document.body); }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+  if (window.self !== window.top) {
+    var LS = 'https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative';
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="../../"]'), function (a) { a.setAttribute('href', LS); });
+  }
+})();
+</script>
+</body>
+</html>
