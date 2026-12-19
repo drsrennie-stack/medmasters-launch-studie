@@ -426,9 +426,9 @@ textarea.line{resize:none;min-height:96px}
       help: 'These are the people who might buy first, spread the word or give advice. Groups, not names.',
       body: function () { return tags('who', ['Coworkers', 'Parents at school', 'Faith community', 'Neighbors', 'Gym or sports friends', 'Online groups', 'Family', 'Past clients or customers', 'Local business owners'], 'Another group', 'Tap to choose'); },
       bind: function () { bindTags('who'); } },
-    { id: 'aud', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who do you', 'want to help?'],
+    { id: 'aud', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who do you', 'want to serve?'],
       help: 'Pick the group closest to the people you have in mind. Next you\'ll see what tends to keep them up at night.',
-      body: function () { return cards('nAud', AUD, false, 'Who you want to help'); },
+      body: function () { return cards('nAud', AUD, false, 'Who you want to serve'); },
       bind: function () { bindCards('nAud'); } },
     { id: 'night', step: '04', kick: 'Find a problem people will pay to solve', h: ['What keeps them', 'up at night?'],
       help: 'Picture them lying awake at 2 a.m. What are they worried about? Tap everything that fits, and add what you know from your own life.',
@@ -443,7 +443,7 @@ textarea.line{resize:none;min-height:96px}
         return tags('nFix', list, 'Your own way to help', 'Tap to choose');
       },
       bind: function () { bindTags('nFix'); } },
-    { id: 'problem', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who could you help,', 'and with what?'],
+    { id: 'problem', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who could you serve,', 'and with what?'],
       why: 'People pay to make a problem go away more readily than they pay for something that is just nice to have.',
       body: function () { if (!S.pWho && S.nAud && S.nAud !== 'Someone else') S.pWho = S.nAud.charAt(0).toUpperCase() + S.nAud.slice(1).toLowerCase(); return text('pWho', 'Who has the problem?', 'Example: Busy parents planning kids\' parties') + '<div style="margin-top:26px">' + text('pNow', 'What do they do about it now?', 'Example: Buy a plain grocery store cake and stress') + '</div>' +
         '<p class="sub-l">Would they pay to make it easier?</p>' + cards('pPay', [['Yes', 'They already pay for something like it'], ['Maybe', 'Some would, some wouldn\'t'], ['Not sure yet', 'I need to ask']], false, 'Would they pay'); },
@@ -453,7 +453,7 @@ textarea.line{resize:none;min-height:96px}
       body: function () {
         function blank(k, ph, lab) { return '<label class="sr" for="f-' + k + '">' + lab + '</label><input id="f-' + k + '" type="text" autocomplete="off" placeholder="' + ph + '" value="' + esc(S[k] || '') + '" size="' + Math.max(8, (S[k] || ph).length) + '">'; }
         if (!S.iWho && S.pWho) S.iWho = (S.nAud && S.pWho.toLowerCase() === S.nAud.toLowerCase()) ? S.pWho.toLowerCase() : S.pWho;
-        return '<p class="sentence">I help ' + blank('iWho', 'who', 'Who you help') + ' with ' + blank('iWhat', 'what', 'What you help with') + ' so they can ' + blank('iResult', 'what result', 'The result they get') + '.</p>' +
+        return '<p class="sentence">I serve ' + blank('iWho', 'who', 'Who you serve') + ' with ' + blank('iWhat', 'what', 'What you offer them') + ' so they can ' + blank('iResult', 'what result', 'The result they get') + '.</p>' +
           (S.nAud || arr('nWorry').length ? '<p style="margin-top:22px"><button type="button" class="mini" id="starter">Fill empty blanks from my answers</button></p><p class="note">You can change every word after.</p>' : '');
       },
       bind: function () {
@@ -494,7 +494,7 @@ textarea.line{resize:none;min-height:96px}
   // ---------- vision page ----------
   function ideaSentence() {
     if (!S.iWho && !S.iWhat && !S.iResult) return '';
-    return 'I help ' + (S.iWho || '...') + ' with ' + (S.iWhat || '...') + ' so they can ' + (S.iResult || '...') + '.';
+    return 'I serve ' + (S.iWho || '...') + ' with ' + (S.iWhat || '...') + ' so they can ' + (S.iResult || '...') + '.';
   }
   function kv(k, v) { return '<div><p class="v-k">' + esc(k) + '</p><p class="v-v' + (v ? '' : ' v-e') + '">' + (v ? esc(v) : 'Not answered yet') + '</p></div>'; }
   function tagList(a) { return a.length ? '<ul class="v-tags">' + a.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '<p class="v-v v-e">Not answered yet</p>'; }
@@ -510,7 +510,7 @@ textarea.line{resize:none;min-height:96px}
         '<div class="v-grid two" style="margin-top:10px"><div><p class="v-k">Way A: ' + (na ? na + ' customers at ' + money(a) : '') + '</p>' + vdots(na) + '</div><div><p class="v-k">Way B: ' + (nb ? nb + ' customers at ' + money(b) : '') + '</p>' + vdots(nb) + (nb > 40 ? '<p class="v-note">Showing 40 of ' + nb + '.</p>' : '') + '</div></div>' +
         '<p class="v-note">This is my planning number, not a promise of income. I will adjust it as I learn.</p>') +
       vsec('03', 'What I already bring', '<div class="v-grid"><div><p class="v-k">My skills</p>' + tagList(arr('skills')) + '</div>' + kv('People ask me for', S.asked) + '<div><p class="v-k">Who I know</p>' + tagList(arr('who')) + '</div></div>') +
-      vsec('04', 'The problem I will solve', (arr('nWorry').length || arr('nFix').length ? '<div class="v-grid two" style="margin-bottom:12px"><div><p class="v-k">What keeps them up at night</p>' + tagList(arr('nWorry')) + '</div><div><p class="v-k">How I could help</p>' + tagList(arr('nFix')) + '</div></div>' : '') + '<div class="v-grid">' + kv('Who has it', S.pWho) + kv('What they do now', S.pNow) + kv('Would they pay', S.pPay) + '</div>') +
+      vsec('04', 'The problem I will solve', (arr('nWorry').length || arr('nFix').length ? '<div class="v-grid two" style="margin-bottom:12px"><div><p class="v-k">What keeps them up at night</p>' + tagList(arr('nWorry')) + '</div><div><p class="v-k">How I could serve them</p>' + tagList(arr('nFix')) + '</div></div>' : '') + '<div class="v-grid">' + kv('Who has it', S.pWho) + kv('What they do now', S.pNow) + kv('Would they pay', S.pPay) + '</div>') +
       vsec('05', 'My first small test', '<div class="v-grid">' + kv('The test', S.tType) + kv('A yes means', S.tYes) + kv('Run it by', S.tDate) + '</div>') +
       '</div><footer class="v-foot"><span><b>Step 06: when the test says yes, build it.</b></span><span>medmasterscollaborative.com</span></footer></article>';
   }
@@ -562,7 +562,7 @@ textarea.line{resize:none;min-height:96px}
       case 'bring': return ['Your strengths aren\'t listed yet', ['Ask 3 people you trust: "What would you pay me to help you with?"', 'List every group you belong to, online and in person. These are your first customers and your word of mouth.']];
       case 'problem':
         if (S.pPay !== 'Yes') return ['You haven\'t confirmed people will pay', ['Look up who already sells this near you and what they charge. Competition is a good sign: it means people pay.', 'Ask 5 people who have the problem what they do now and what it costs them in money or time.', 'Ask one person for a small paid order. A yes with money is worth more than ten "I\'d buy that."']];
-        return ['Your idea needs a sharper sentence', ['Fill in all three blanks: who you help, with what, and the result they get.', 'Read it to a friend. If they can repeat it back, it\'s clear.']];
+        return ['Your idea needs a sharper sentence', ['Fill in all three blanks: who you serve, what you offer them, and the result they get.', 'Read it to a friend. If they can repeat it back, it\'s clear.']];
       case 'test': if (S.tType && S.tYes && !(S.tDate || '').trim()) return ['Your test has no date yet', ['Pick a date in the next 30 days and put it on your calendar.', 'Tell one person your date. It makes it real.']];
         return ['Your test isn\'t set yet', ['Choose one small test from step 05.', 'Decide what counts as a yes before you start, so the result is easy to read.', 'Put the test date on your calendar today.']];
     }
@@ -612,7 +612,7 @@ textarea.line{resize:none;min-height:96px}
     ['03', 'I bring', function () { return arr('skills').concat(S.asked ? [S.asked] : []).join(', '); }, 'skills'],
     ['03', 'I know', function () { return arr('who').join(', '); }, 'who'],
     ['04', 'They worry about', function () { return arr('nWorry').join(', '); }, 'nWorry'],
-    ['04', 'I could help with', function () { return arr('nFix').join(', '); }, 'nFix'],
+    ['04', 'How I could serve them', function () { return arr('nFix').join(', '); }, 'nFix'],
     ['04', 'My idea', ideaSentence, 'idea'],
     ['05', 'My test', function () { return [S.tType, S.tYes && 'yes = ' + S.tYes, S.tDate].filter(Boolean).join(', '); }, 'test']
   ];
