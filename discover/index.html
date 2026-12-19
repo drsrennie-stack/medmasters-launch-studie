@@ -368,6 +368,20 @@ footer ul a:hover{color:var(--light)}
 #status{min-height:1.6em;font-weight:600;color:var(--ox);margin:10px 0 0}
 .hidden{display:none!important}
 @media print{header.site,footer,.toc,.skip,.d-hero .ctas,.finish .ctas{display:none!important}.d-layout{display:block}}
+/* Ready to build checklist */
+.ready-count{font:700 12px/1.4 var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 6px}
+.ready{list-style:none;margin:18px 0 0;padding:0}
+.ready li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ready li:last-child{border-bottom:0}
+.ready .mk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #8A8A90;display:grid;place-items:center;margin-top:1px}
+.ready li.ok .mk{background:var(--ox);border-color:var(--ox)}
+.ready li.ok .mk::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.ready .tx{flex:1}
+.ready .tx a{color:var(--navy);font-weight:600;text-underline-offset:3px}
+.ready .st{display:block;font-size:14px;color:var(--grey)}
+.ready li.ok .st{color:var(--ox)}
+.ready label{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;min-height:24px}
+.ready input[type=checkbox]{width:20px;height:20px;accent-color:var(--ox);margin:0}
 </style>
 </head>
 <body>
@@ -764,6 +778,21 @@ footer ul a:hover{color:var(--light)}
         <div class="step finish" id="s8">
           <h2>Send it to me</h2>
           <p class="intro">When you're done, tap Email my answers. Your email app opens with everything filled in, and you just hit Send. If your answers are long, the page also downloads the full set as a file, so you can attach it. Nothing gets cut off.</p>
+          <div class="card q" id="ready-card">
+            <h3>Ready to build?</h3>
+            <p class="note" style="margin:6px 0 14px">Once everything on this list is in, your build can start right away. Anything still missing is what slows a project down, so it helps to finish these before you send.</p>
+            <p class="ready-count" id="ready-count" aria-live="polite"></p>
+            <ul class="ready" id="ready-list">
+              <li data-need="biz,em"><span class="mk" aria-hidden="true"></span><span class="tx"><a href="#biz" target="_top">Business name and your email</a><span class="st"></span></span></li>
+              <li data-need="type,top"><span class="mk" aria-hidden="true"></span><span class="tx"><a href="#type" target="_top">What your business does and your top services</a><span class="st"></span></span></li>
+              <li data-need="svc"><span class="mk" aria-hidden="true"></span><span class="tx"><a href="#svc" target="_top">Services with prices (or "call for pricing")</a><span class="st"></span></span></li>
+              <li data-need="hrs,addr"><span class="mk" aria-hidden="true"></span><span class="tx"><a href="#hrs" target="_top">Business hours and address or service area</a><span class="st"></span></span></li>
+              <li data-need="inbox"><span class="mk" aria-hidden="true"></span><span class="tx"><a href="#inbox" target="_top">Where website messages should go</a><span class="st"></span></span></li>
+              <li data-need="radio:Has a domain"><span class="mk" aria-hidden="true"></span><span class="tx"><a href="#s6" target="_top">Whether you have a web address (domain)</a><span class="st"></span></span></li>
+              <li data-need="check:rd-logo"><span class="mk" aria-hidden="true"></span><span class="tx"><label for="rd-logo"><input type="checkbox" id="rd-logo" name="Ready checklist" value="Logo uploaded"> I uploaded my logo</label><span class="st"></span></span></li>
+              <li data-need="check:rd-photos"><span class="mk" aria-hidden="true"></span><span class="tx"><label for="rd-photos"><input type="checkbox" id="rd-photos" name="Ready checklist" value="Photos uploaded"> I uploaded at least 3 to 5 photos</label><span class="st"></span></span></li>
+            </ul>
+          </div>
           <div class="card q">
             <div class="ctas">
               <button class="btn ox" type="button" id="send">Email my answers</button>
@@ -851,9 +880,32 @@ footer ul a:hover{color:var(--light)}
   form.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') grow(e.target); medSync(); hexSync(); vibeSync(); save(); });
   form.addEventListener('change', () => { medSync(); vibeSync(); save(); });
 
+  /* Ready to build checklist */
+  const rItems = Array.from(document.querySelectorAll('#ready-list li')), rCount = document.getElementById('ready-count');
+  function readyCheck() {
+    const missing = [];
+    rItems.forEach(li => {
+      const ok = li.dataset.need.split(',').every(n => {
+        if (n.startsWith('radio:')) return !!form.querySelector('input[name="' + CSS.escape(n.slice(6)) + '"]:checked');
+        if (n.startsWith('check:')) return document.getElementById(n.slice(6)).checked;
+        const el = document.getElementById(n); return !!(el && el.value.trim());
+      });
+      li.classList.toggle('ok', ok);
+      li.querySelector('.st').textContent = ok ? 'Done' : 'Still needed';
+      if (!ok) missing.push((li.querySelector('a') || li.querySelector('label')).textContent.trim());
+    });
+    const done = rItems.length - missing.length;
+    rCount.textContent = done === rItems.length ? 'All ' + done + ' ready' : done + ' of ' + rItems.length + ' ready';
+    return missing;
+  }
+  readyCheck();
+  form.addEventListener('input', readyCheck);
+  form.addEventListener('change', readyCheck);
+
   /* Build plain-text summary */
   function summary() {
-    const out = ['LAUNCH STUDIO CLIENT DISCOVERY', 'Sent ' + new Date().toLocaleDateString(), ''];
+    const miss = readyCheck();
+    const out = ['LAUNCH STUDIO CLIENT DISCOVERY', 'Sent ' + new Date().toLocaleDateString(), 'Ready to build: ' + (rItems.length - miss.length) + ' of ' + rItems.length + (miss.length ? '. Still needed: ' + miss.join('; ') : '. Everything is in.'), ''];
     form.querySelectorAll('.step').forEach(step => {
       const lines = [], seen = new Set();
       step.querySelectorAll('input,textarea,select').forEach(c => {
@@ -902,7 +954,7 @@ footer ul a:hover{color:var(--light)}
   });
   document.getElementById('clear').addEventListener('click', () => {
     form.reset(); form.querySelectorAll('textarea').forEach(t => t.style.height = ''); try { localStorage.removeItem(KEY); } catch (e) {}
-    medSync(); hexSync(); vibeSync(); saved.textContent = ''; status.textContent = 'Your answers were cleared.';
+    medSync(); hexSync(); vibeSync(); readyCheck(); saved.textContent = ''; status.textContent = 'Your answers were cleared.';
   });
 
   /* Highlight current section in the list */
