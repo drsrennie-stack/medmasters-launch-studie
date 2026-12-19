@@ -212,6 +212,13 @@ textarea.line{resize:none;min-height:96px}
   .peek-toggle{display:inline-flex}
 }
 @media (max-width:600px){.ways{grid-template-columns:1fr}.v-grid,.v-grid.two{grid-template-columns:1fr}.v-head,.v-body,.v-foot{padding-left:22px;padding-right:22px}.nav .btn{padding:0 16px}.prog span{display:none}}
+.intro-photo{position:relative;margin:0 0 30px;border-radius:6px;overflow:hidden;aspect-ratio:16/10;max-width:640px}
+@media (min-width:900px){.intro-photo{aspect-ratio:21/9;margin-bottom:24px}}
+.intro-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:ipZoom 14s ease-out both}
+.intro-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,29,0) 55%,rgba(27,27,29,.55) 100%)}
+.reveal{animation:rvUp .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rvUp{from{opacity:0;transform:translateY(18px)}}
+@keyframes ipZoom{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
   @page{size:letter;margin:.4in}
@@ -632,10 +639,12 @@ textarea.line{resize:none;min-height:96px}
     cur = Math.max(0, Math.min(i, STEPS.length - 1)); S._step = cur; save();
     var st = STEPS[cur], q = $('q');
     var headTag = cur === 0 ? 'h1' : 'h2';
-    q.innerHTML = (st.kick ? '<p class="kick">' + (st.step ? '<b>' + st.step + '</b>' : '') + esc(st.kick) + '</p>' : '') +
-      '<' + headTag + ' id="qh" tabindex="-1">' + esc(st.h[0]) + ' <span class="s">' + esc(st.h[1]) + '</span></' + headTag + '>' +
-      (st.help ? '<p class="help">' + esc(st.help) + '</p>' : '') + (st.why ? '<p class="why">' + esc(st.why) + '</p>' : '') +
-      '<div class="body">' + st.body() + '</div>';
+    var intro = st.id === 'intro', rv = function (n) { return intro ? ' class="reveal" style="animation-delay:' + n + 's"' : ''; };
+    q.innerHTML = (intro ? '<figure class="intro-photo"><img src="img/owner-market.jpg" alt="A smiling vendor in an apron at their own market stall" width="1200" height="750"></figure>' : '') + (st.kick ? '<p class="kick">' + (st.step ? '<b>' + st.step + '</b>' : '') + esc(st.kick) + '</p>' : '') +
+      '<' + headTag + ' id="qh" tabindex="-1"' + rv(.3) + '>' + esc(st.h[0]) + ' <span class="s">' + esc(st.h[1]) + '</span></' + headTag + '>' +
+      (st.help ? '<p class="help"' + (intro ? ' style="animation-delay:.9s"' : '') + (intro ? ' data-r' : '') + '>' + esc(st.help) + '</p>' : '') + (st.why ? '<p class="why">' + esc(st.why) + '</p>' : '') +
+      '<div class="body"' + rv(1.4) + '>' + st.body() + '</div>';
+    if (intro) Array.prototype.forEach.call(q.querySelectorAll('[data-r]'), function (el) { el.classList.add('reveal'); });
     if (st.bind) st.bind();
     var total = STEPS.length - 2, at = Math.max(0, Math.min(cur, total));
     $('prog-text').textContent = cur === 0 ? 'About 10 minutes' : (cur === STEPS.length - 1 ? 'Done' : 'Question ' + cur + ' of ' + total);
