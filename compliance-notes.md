@@ -65,3 +65,66 @@ Update (Dec 12, Better Together messaging): new section #better-together uses ex
 ## 7. Reviewer
 
 Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
+
+## Update, Dec 12 2026: case study page and key-phrase emphasis (preview)
+- New file: preview/case-studies/index.html (Refinery Aesthetics). Same tokens, landmarks, skip link, menu button with aria-expanded, Escape to close, visible focus, reduced-motion respected, iframe height sender (id medmasters-launch-studio-cases).
+- Screenshots have descriptive alt text and width/height set. External link to the client site uses target="_blank" rel="noopener" with screen reader text "(opens in a new tab)".
+- New color pairs: oxblood #8B3A2E bold on white 7.66:1 (AAA). Champagne #D9BC82 bold on charcoal #1B1B1D about 9.6:1 (AAA).
+- Nav: labels no longer wrap; menu button below 1300px.
+- Open: campaign results section is a placeholder until verified ad screenshots are supplied.
+
+- Dec 12: budget picker chips now oxblood #8B3A2E fill with light #F5F1E8 text on hover and selected: 6.79:1 (AA; AAA for large text). Focus ring unchanged (champagne).
+
+## Update Dec 12, 2026: Founding partners section in maroon
+- Gold accents swapped for maroon at her request. Maroon #AD4D3F on charcoal is 3.2:1, so it is used only on the large italic heading accent (AA large text pass) and hairlines/underlines (non-text, 3:1 pass).
+- Eyebrow and column labels now light #F5F1E8 on charcoal (about 16:1, AAA). Key phrase is white bold with a maroon underline.
+- Button: white on oxblood #8B3A2E (about 7.4:1, AAA); hover terra #AD4D3F with white (about 5.6:1, AA).
+
+## Update Dec 12, 2026: Price estimator (Pricing section)
+- Native radio inputs (visually styled labels) and native range sliders, each with a visible label tied by for/id; slider values shown in <output> elements; hints linked via aria-describedby.
+- Result panel is aria-live="polite" so screen readers hear the updated estimate. Fully keyboard operable (Tab, arrow keys on radios and sliders). Focus ring 3px oxblood.
+- Contrast: white on oxblood #8B3A2E selected chips about 7.4:1 (AAA); light text on charcoal panel 16:1; oxblood #8B3A2E slider value text on white 7.66:1.
+- No horizontal overflow at 390px. Prices read from the PRICING settings block.
+
+## Update Dec 12, 2026: Refer a Business and Terms pages, footer legal line
+- New pages refer/ and terms/ reuse the site's tokens, skip link, landmarks, heading order, visible focus, reduced-motion rules and iframe height sender (ids medmasters-launch-studio-refer / -terms). No horizontal overflow at 390px.
+- Terms table of contents is a labeled nav ("On this page"). Light text on charcoal ~16:1; grey #4A4A4F on white ~8.9:1 (AAA).
+- Footer legal block on all pages: copyright, no-guarantee line, unsubscribe instructions, Privacy and Terms links. #CFCFD3 on charcoal ~11:1.
+- Approach band icons now maroon #AD4D3F on charcoal (3.2:1, passes 3:1 for non-text graphics).
+
+## Dec 12, 2026: Why my prices section, hosting FAQ
+- "Why my prices are what they are" (h3) with three h4 cards, white on white page, shadow lift, charcoal #1B1B1D headings, grey #4A4A4F body (8.6:1, AAA). Single column under 820px, no horizontal overflow at 390px.
+- New FAQ item (details/summary, keyboard operable) on low-cost hosting. Services row 01 mentions low-cost hosting.
+
+## Dec 13, 2026: Client discovery page (discover/index.html)
+- Files: discover/index.html. Target WCAG 2.2 AA, AAA where achievable.
+- Structure: skip link, header/main/footer landmarks, one h1, h2 per section, h3 in cards. Every text field has a visible label tied by for/id. Option chips are real checkbox/radio inputs inside labels, grouped in fieldset/legend, with visible focus (3px oxblood outline) on the chip.
+- Contrast: charcoal #1B1B1D on white and #FAFAF9 (16:1+, AAA); grey #4A4A4F on #FAFAF9 (8.3:1, AAA); oxblood #8B3A2E on white (8.1:1, AAA); white on oxblood buttons (8.1:1); field borders #8A8A90 on white (3.5:1, passes 3:1 non-text).
+- Dynamic regions: "Saved on this device", the 3-word limit hint and the send status use aria-live. Disabled feel chips (after 3 picks) are native disabled inputs.
+- Keyboard: all chips, swatches, buttons and links reachable by Tab; arrows move within radio groups. Section list updates aria-current while scrolling.
+- Privacy: answers stay in the visitor's localStorage until they email, download or copy them. Page asks for no passwords and no patient or customer information. Uploads go to a private Google Drive folder per client, shared only with that client; the page shows the upload button only when opened with ?folder=ID.
+- Motion: no new animation; global prefers-reduced-motion rule applies. No horizontal overflow at 375px.
+- Known limitations: mailto body is capped at about 1,800 characters, so long answers also need Download. Screen reader pass (VoiceOver) still to be done by a person.
+- Reviewer: Claude (automated checks), pending Dr. Sharilyn Rennie.
+
+## Dec 13, 2026: Client setup guide (setup/index.html)
+- Client-facing access guide (domain, Meta partner, Google Business Profile), linked from the discovery page. Unlisted: noindex, not in main nav; sent to clients after they sign.
+- Structure: skip link, landmarks, one h1, h2 per step, details/summary accordions (keyboard operable, open automatically for print). Same palette and contrast as the discovery page (all text pairs 7:1+). No horizontal overflow at 375px (long email wraps).
+- Height sender also fires on accordion toggle.
+
+## Update: ads add-on and "Want ads too?" step (Dec 13, 2026)
+
+- Files: index.html (plans section, price estimator, request form).
+- The Establish and Grow buttons open an inline region (`#ads-upsell`, role="region", labelled by its heading) instead of a modal, so it works inside the Kajabi iframe. The buttons carry `aria-controls` and `aria-expanded`. Focus moves to the region heading on open; Escape or the Close button closes it and returns focus to the button that opened it.
+- The three choices are real links (`href="#contact"`, `target="_top"`) styled as a flow chart on a charcoal panel (light text #F5F1E8 on #1B1B1D, 16:1; grey #CFCFD3 on #1B1B1D, 11.9:1), reachable by Tab and operable with Enter. Their choice fills the Plan field of the form.
+- Colors reuse existing pairs: oxblood #8B3A2E on white (8.0:1) and grey #4A4A4F on white (8.9:1). Hover lift is turned off under prefers-reduced-motion.
+- Estimator: with an ad budget and Establish or Grow, it adds the $149 ads add-on line and includes it in the studio fee total; results stay in the existing aria-live region.
+- Checked: no console errors; no horizontal overflow at 375px.
+- Reviewer: Claude (automated checks). Screen reader pass by a person still recommended.
+
+## Meta Pixel (added Dec 13, 2026)
+
+- Pixel script added to the main page, gift page, case studies and Terms. Not on the discovery page, setup guide or certificate.
+- Tracks PageView, plus InitiateCheckout (gift checkout link) and Schedule (Calendly link) clicks. It never reads form fields.
+- The script adds no visible elements; the noscript image is hidden and has an empty alt. No change to keyboard flow or contrast.
+- Disclosure added to Terms, "Your information" (#privacy), with links to Meta's privacy policy and ad preferences.

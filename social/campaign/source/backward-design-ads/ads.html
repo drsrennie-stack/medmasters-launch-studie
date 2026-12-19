@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Backward Design walkthrough ads | Launch Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<!-- Ad source. ?s=1 feed ad A, ?s=2 feed ad B, ?s=3 Stories/Reels ad. -->
+<style>
+:root{--ch:#1B1B1D;--ox:#8B3A2E;--champ:#D9BC82;--white:#FAFAF9;--soft:#CFCFD3;--grey:#4A4A4F;--f:"Plus Jakarta Sans",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:var(--f);-webkit-font-smoothing:antialiased}
+body.one{background:none}
+.ad{position:relative;overflow:hidden;margin:0 auto 40px}
+body.one .ad{margin:0}
+.feed{width:1080px;height:1350px}
+.story{width:1080px;height:1920px}
+.dark{background:var(--ch);color:var(--white)}
+.light{background:#fff;color:var(--ch)}
+.mark{position:absolute;left:80px;top:80px;line-height:1}
+.mark b{display:block;font:500 30px var(--serif);letter-spacing:.32em;text-transform:uppercase}
+.mark span{display:block;font:700 13px var(--f);letter-spacing:.3em;text-transform:uppercase;margin-top:12px;color:var(--champ)}
+.light .mark span{color:var(--ox)}
+.eyebrow{font:700 19px var(--f);letter-spacing:.24em;text-transform:uppercase;margin-bottom:26px}
+.dark .eyebrow{color:var(--champ)}
+.light .eyebrow{color:var(--ox)}
+h1{font:800 76px/1.02 var(--f);letter-spacing:-.035em}
+h1 .s{display:block;font-weight:300;letter-spacing:-.02em}
+.dark h1 .s{color:var(--champ)}
+.light h1 .s{color:var(--ox)}
+.lead{font:400 28px/1.45 var(--f);margin-top:28px}
+.dark .lead{color:var(--soft)}
+.light .lead{color:var(--grey)}
+.cta{display:inline-block;margin-top:40px;background:var(--ox);color:#fff;font:800 24px var(--f);letter-spacing:.16em;text-transform:uppercase;padding:26px 40px;border-radius:4px}
+.fine{position:absolute;left:80px;bottom:70px;font-size:19px}
+.dark .fine{color:var(--soft)}
+.light .fine{color:var(--grey)}
+.phone{position:absolute;border:14px solid #0B0B0C;border-radius:58px;background:#0B0B0C;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.phone img{display:block;width:100%;border-radius:44px}
+.light .phone{box-shadow:0 30px 60px rgba(0,0,0,.22)}
+.list{list-style:none;margin-top:30px}
+.list li{display:grid;grid-template-columns:44px 1fr;gap:10px;font:400 26px/1.35 var(--f);padding:10px 0}
+.list li b{font:300 28px/1.2 var(--f);color:var(--ox)}
+.dark .list li b{color:var(--champ)}
+</style></head><body>
+
+<!-- A: dark, check-up screen -->
+<section class="ad feed dark">
+  <div class="mark"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div style="position:absolute;left:80px;top:250px;width:560px">
+    <p class="eyebrow">Free 10-minute walkthrough</p>
+    <h1>Have a business idea? <span class="s">See it on one page.</span></h1>
+    <p class="lead">Tap through a few questions. See your plan, your numbers, what's strong and what to test first.</p>
+    <p class="cta">Try it free</p>
+  </div>
+  <div class="phone" style="left:670px;top:200px;width:380px"><img src="screen-checkup.png" alt=""></div>
+  <p class="fine">Sample answers shown.</p>
+</section>
+
+<!-- B: light, two phones -->
+<section class="ad feed light">
+  <div class="mark"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div style="position:absolute;left:80px;top:230px;width:540px">
+    <p class="eyebrow">Backward design your business</p>
+    <h1>Don't know what to start? <span class="s">Start with the end.</span></h1>
+    <ul class="list">
+      <li><b>01</b>Pick what you want it to give you</li>
+      <li><b>02</b>See the numbers it would take</li>
+      <li><b>03</b>Find what's strong and what to test</li>
+    </ul>
+    <p class="cta">Try it free</p>
+  </div>
+  <div class="phone" style="left:650px;top:360px;width:300px;transform:rotate(-4deg)"><img src="screen-q1.png" alt=""></div>
+  <div class="phone" style="left:790px;top:250px;width:300px;transform:rotate(4deg)"><img src="screen-number.png" alt=""></div>
+  <p class="fine">Sample answers shown. Free, about 10 minutes.</p>
+</section>
+
+<!-- C: story 1080x1920 (keep top 250px and bottom 340px clear of key content) -->
+<section class="ad story dark">
+  <div class="mark" style="top:270px"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div style="position:absolute;left:80px;right:80px;top:390px">
+    <h1 style="font-size:80px">Have a business idea? <span class="s">See if it's ready.</span></h1>
+  </div>
+  <div class="phone" style="left:320px;top:640px;width:440px"><img src="screen-checkup.png" alt=""></div>
+  <p class="fine" style="top:600px;bottom:auto;left:80px;font-size:24px">Free 10-minute walkthrough. Sample answers shown.</p>
+</section>
+
+<script>
+var s=new URLSearchParams(location.search).get('s');
+if(s){document.body.classList.add('one');[].forEach.call(document.querySelectorAll('.ad'),function(el,i){if(String(i+1)!==s)el.style.display='none';});}
+</script>
+</body></html>

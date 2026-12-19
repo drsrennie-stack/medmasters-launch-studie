@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,sans-serif;background:#F6EEE9;color:#2B1E2A;font-weight:300}
+nav{display:flex;justify-content:space-between;align-items:center;padding:30px 64px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:400}
+nav .m{font-family:"Cormorant Garamond",serif;font-size:30px;letter-spacing:.32em}
+nav .m em{font-style:italic;letter-spacing:0;color:#B4566E}
+nav .l{display:flex;gap:40px;align-items:center}
+.cta{background:#2B1E2A;color:#F6EEE9;padding:15px 26px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:40px 64px 100px;align-items:center;position:relative}
+.eye{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#B4566E;font-weight:500}
+h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:150px;line-height:.86;letter-spacing:-.03em;margin:28px 0 34px}
+h1 em{font-style:italic;color:#B4566E}
+.lead{font-size:19px;line-height:1.75;max-width:440px;color:#5B4858}
+.row{display:flex;gap:18px;align-items:center;margin-top:44px}
+.btn{background:#B4566E;color:#fff;padding:19px 34px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.ghost{font-size:13px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid #2B1E2A;padding-bottom:4px;font-weight:500}
+.arch{position:relative;height:760px}
+.arch .p{position:absolute;right:0;top:0;width:520px;height:720px;border-radius:260px 260px 6px 6px;background:url(groom-hero.jpg) 58% center/cover}
+.arch .p2{position:absolute;left:10px;bottom:0;width:230px;height:290px;border-radius:115px 115px 4px 4px;background:url(groom-shihtzu.jpg) 50% 70%/cover;border:8px solid #F6EEE9}
+.ring{position:absolute;right:470px;top:60px;width:150px;height:150px;border-radius:50%;border:1px solid #B4566E;display:grid;place-items:center;text-align:center;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.1;color:#2B1E2A;background:#F6EEE9}
+.ring b{display:block;font-size:44px;font-weight:400;color:#B4566E}
+.rule{height:1px;background:#D9C4C4;margin:0 64px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);padding:90px 64px 110px}
+.svc div{padding:0 40px;border-left:1px solid #D9C4C4}.svc div:first-child{border:0;padding-left:0}
+.svc .n{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:60px;color:#B4566E;line-height:1}
+.svc h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:40px;margin:16px 0 10px}
+.svc p{line-height:1.7;color:#5B4858}.svc .pr{margin-top:18px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.quote{background:#2B1E2A;color:#F6EEE9;padding:110px 64px;display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:center}
+.quote q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:58px;line-height:1.15;font-weight:300}
+.quote img{width:100%;height:480px;object-fit:cover;object-position:center 35%}
+@media(max-width:700px){
+ nav{padding:22px 20px}nav .l a:not(.cta){display:none}nav .m{font-size:20px;letter-spacing:.24em}.cta{padding:11px 14px;font-size:11px}
+ .hero{grid-template-columns:1fr;padding:10px 20px 60px;gap:10px}.arch{height:480px;order:-1}.arch .p{width:88%;height:460px;border-radius:200px 200px 4px 4px}.arch .p2{width:140px;height:180px}.ring{right:auto;left:0;top:20px;width:110px;height:110px;font-size:16px}.ring b{font-size:32px}
+ h1{font-size:76px}.row{flex-direction:column;align-items:flex-start}
+ .svc{grid-template-columns:1fr;padding:50px 20px;gap:40px}.svc div{border:0;padding:0}
+ .quote{grid-template-columns:1fr;padding:60px 20px}.quote q{font-size:36px}
+}
+</style></head><body>
+<nav><div class="l"><a>Services</a><a>The spa</a></div><div class="m">BLUSH <em>&amp;</em> BARK</div><div class="l"><a>Reviews</a><a class="cta">Book a groom</a></div></nav>
+<section class="hero"><div>
+<p class="eye">Vacaville · Calm, one-at-a-time grooming</p>
+<h1>The spa day <em>they deserve.</em></h1>
+<p class="lead">Unhurried baths, hand-finished cuts and gentle nail care, with one pup in the studio at a time. No cages, no chaos.</p>
+<div class="row"><a class="btn">Book online</a><a class="ghost">View the menu</a></div>
+</div>
+<div class="arch"><div class="p"></div><div class="p2"></div><div class="ring"><span><b>1:1</b>one pup<br>at a time</span></div></div>
+</section>
+<div class="rule"></div>
+<section class="svc">
+<div><p class="n">i.</p><h3>The Fresh Bath</h3><p>Warm wash, blow-out, brush, ears and nails.</p><p class="pr">From $45</p></div>
+<div><p class="n">ii.</p><h3>The Full Groom</h3><p>The Fresh Bath plus a breed or custom cut.</p><p class="pr">From $75</p></div>
+<div><p class="n">iii.</p><h3>First Visit</h3><p>A short, gentle introduction for puppies.</p><p class="pr">From $35</p></div>
+</section>
+<section class="quote"><q>She came home calm, soft and smelling like heaven.</q><img src="groom-run.jpg" alt=""></section>
+</body></html>

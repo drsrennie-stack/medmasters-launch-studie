@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../ls-favicon-32.png">
+<link rel="apple-touch-icon" href="../../ls-favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | Launch Studio by MedMasters</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ch:#1B1B1D;--ox:#8B3A2E;--ox-dk:#6F2D23;--champ:#D9BC82;--light:#F5F1E8;--soft:#CFCFD3;--grey:#4A4A4F;--line:#E5E5E7;--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ch);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ch);color:#fff;padding:10px 16px;text-decoration:none;z-index:9}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+.mark{display:inline-block;padding:20px 0;text-decoration:none;color:var(--ch);line-height:1}
+.mark b{display:block;font:600 20px var(--serif);letter-spacing:.3em;text-transform:uppercase}
+.mark span{display:block;font:700 10px var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--ox);margin-top:6px}
+.hero{background:var(--ch);color:var(--light);padding:clamp(56px,9vw,104px) 0}
+h1{margin:0;font:800 clamp(34px,5vw,56px)/1.08 var(--f);letter-spacing:-.02em}
+h1 .s{font-weight:300;color:var(--champ)}
+.hero p{margin:22px 0 0;max-width:56ch;color:var(--soft);font-size:clamp(17px,1.6vw,19px)}
+section.next{padding:clamp(48px,7vw,80px) 0}
+h2{margin:0 0 24px;font:800 clamp(26px,3vw,34px)/1.15 var(--f);letter-spacing:-.01em}
+ol{list-style:none;margin:0;padding:0}
+ol li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+ol li:last-child{border-bottom:0}
+.n{font:300 32px/1 var(--f);color:var(--ox)}
+ol h3{margin:0 0 4px;font:700 18px var(--f)}
+ol p{margin:0;color:var(--grey)}
+.help{margin:28px 0 0;color:var(--grey);overflow-wrap:anywhere}
+.help a{color:var(--ox);font-weight:600;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:0 24px;background:var(--ox);color:#fff;border-radius:4px;text-decoration:none;font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase}
+.btn:hover{background:var(--ox-dk)}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<!-- Meta Pixel (Launch Studio website dataset): counts one Purchase per gift order. Never sends names, emails or order details. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+(function(){
+  // When this page is embedded on the Kajabi thank-you page, the parent page fires the events.
+  if (window.self !== window.top) return;
+  fbq('init','1724766839100244');
+  fbq('track','PageView');
+  var key = 'ls-gift-purchase-counted';
+  var counted = false;
+  try { counted = sessionStorage.getItem(key) === '1'; } catch (e) {}
+  if (!counted) {
+    fbq('track','Purchase',{value:499,currency:'USD',content_name:'Gift certificate'});
+    try { sessionStorage.setItem(key,'1'); } catch (e) {}
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" target="_top">Skip to main content</a>
+<header>
+  <div class="wrap"><a class="mark" href="../../" target="_top" aria-label="Launch Studio by MedMasters home"><b>Launch Studio</b><span>by MedMasters</span></a></div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="t-title">
+    <div class="wrap">
+      <h1 id="t-title">Thank you. <span class="s">Your gift is on its way.</span></h1>
+      <p>Your Business Starter Kit order is complete. You'll receive a receipt by email in a few minutes.</p>
+    </div>
+  </section>
+  <section class="next" aria-labelledby="n-title">
+    <div class="wrap">
+      <h2 id="n-title">What happens next.</h2>
+      <ol>
+        <li><p class="n">01</p><div><h3>Your certificate arrives</h3><p>Within one business day, I email you a printable gift certificate with its own certificate number.</p></div></li>
+        <li><p class="n">02</p><div><h3>You give it</h3><p>Print it, tuck it in a card, or forward the email. There is no expiration date.</p></div></li>
+        <li><p class="n">03</p><div><h3>We build it together</h3><p>When they're ready, they contact me to redeem it. Builds start the week of January 4, 2027.</p></div></li>
+      </ol>
+      <p class="help">Questions about your order? Email <a href="mailto:launchstudio@medmasterscollaborative.com">launchstudio@medmasterscollaborative.com</a>.</p>
+      <a class="btn" href="../../" target="_top">Back to Launch Studio</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">© 2026 MedMasters Collaborative, LLC. Launch Studio is a service of MedMasters Collaborative, LLC.</div>
+</footer>
+<!-- Iframe height sender for Kajabi / GitHub Pages embeds -->
+<script>
+(function () {
+  var id = 'medmasters-launch-studio-gift-thanks';
+  function send() {
+    var h = Math.ceil(document.body.getBoundingClientRect().bottom + window.pageYOffset); // content height only, so the frame can shrink
+    try { window.parent.postMessage({ id: id, type: 'iframe-height', height: h }, '*'); } catch (e) {}
+  }
+  if ('ResizeObserver' in window) { new ResizeObserver(send).observe(document.body); }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+  if (window.self !== window.top) {
+    var LS = 'https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative';
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="../../"]'), function (a) { a.setAttribute('href', LS); });
+  }
+})();
+</script>
+</body>
+</html>

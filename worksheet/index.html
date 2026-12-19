@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../ls-favicon-32.png">
+<link rel="apple-touch-icon" href="../ls-favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backward Design Your Business | Launch Studio by MedMasters</title>
+<meta name="description" content="A short guided walkthrough that helps you plan a business from the end, then shows your plan on one page you can save.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ch:#1B1B1D;--ch2:#26262A;--ox:#8B3A2E;--ox-dk:#6F2D23;--champ:#D9BC82;--white:#FAFAF9;--soft:#CFCFD3;--grey:#4A4A4F;--line:#E5E5E7;--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ch);color:var(--white);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;min-height:100vh}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;color:var(--ch);padding:10px 16px;text-decoration:none;z-index:9}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--champ);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;cursor:pointer}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(20px,4vw,48px)}
+.mark{text-decoration:none;color:var(--white);line-height:1}
+.mark b{display:block;font:600 18px var(--serif);letter-spacing:.3em;text-transform:uppercase}
+.mark span{display:block;font:700 9px var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--champ);margin-top:5px}
+.prog{flex:1;max-width:420px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--soft)}
+.prog .bar{flex:1;height:4px;background:#3A3A3F;border-radius:2px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--champ);transition:width .35s ease}
+/* layout */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,4vw,56px);max-width:1200px;margin:0 auto;padding:clamp(16px,4vw,48px) clamp(20px,4vw,48px) 120px}
+.q{min-height:60vh}
+.q .kick{margin:0 0 14px;font:700 12px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--champ)}
+.q .kick b{font-weight:300;font-size:15px;letter-spacing:0;margin-right:8px}
+.q h1,.q h2{margin:0;font:800 clamp(30px,4.4vw,50px)/1.08 var(--f);letter-spacing:-.02em;outline:none}
+.q h1 .s,.q h2 .s{display:block;font-weight:300;color:var(--champ)}
+.q .help{margin:16px 0 0;max-width:58ch;color:var(--soft);font-size:18px}
+.q .why{margin:18px 0 0;max-width:58ch;color:var(--soft);font-size:15px;padding-left:14px;border-left:3px solid var(--ox)}
+.body{margin-top:32px}
+/* choice cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;border:0;padding:0;margin:0}
+.cards legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card{position:relative;display:flex;gap:14px;align-items:flex-start;padding:18px;border:1.5px solid #4A4A50;border-radius:8px;background:var(--ch2);cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.card:hover{border-color:var(--champ);transform:translateY(-2px)}
+.card input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--champ);border-radius:50%;display:grid;place-content:center;background:transparent;cursor:pointer}
+.card input::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg);opacity:0}
+.card input:checked{background:var(--ox);border-color:var(--ox)}
+.card input:checked::after{opacity:1}
+.card:has(input:checked){border-color:var(--ox);background:#3A2220}
+.card input:focus-visible{outline:3px solid var(--champ);outline-offset:3px}
+.card b{display:block;font-size:17px}
+.card small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid #4A4A50;border-radius:6px;background:var(--ch2);color:var(--white);font-size:15px}
+.chip:hover{border-color:var(--champ)}
+.chip[aria-pressed="true"]{background:var(--ox);border-color:var(--ox)}
+.chip .x{font-weight:300;font-size:18px;line-height:1}
+.sub-l{display:block;margin:26px 0 10px;font-weight:700;font-size:15px;color:var(--white)}
+/* text inputs */
+.line{width:100%;max-width:680px;background:transparent;border:0;border-bottom:2px solid #5A5A60;color:var(--white);font:400 clamp(20px,2.4vw,26px)/1.4 var(--f);padding:8px 2px}
+.line::placeholder{color:#8E8E94}
+.line:focus{outline:none;border-color:var(--champ)}
+.line:focus-visible{outline:2px solid var(--champ);outline-offset:6px}
+textarea.line{resize:none;min-height:96px}
+.addrow{display:flex;gap:10px;max-width:680px;margin-top:4px}
+.addrow .line{font-size:20px}
+.mini{min-height:44px;padding:0 18px;border:1.5px solid var(--champ);border-radius:6px;background:transparent;color:var(--white);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.dream{margin:12px 0 0;color:var(--champ);font-size:15px;font-weight:600}
+.mini:hover{background:rgba(217,188,130,.12)}
+.label{display:block;margin:0 0 6px;font-weight:700;font-size:15px}
+/* number visual */
+.money{font:800 clamp(48px,7vw,84px)/1 var(--f);letter-spacing:-.03em}
+.money small{font:300 22px var(--f);color:var(--soft);letter-spacing:0}
+.tag{display:inline-block;margin:0 0 14px;padding:6px 12px;background:var(--ox);color:#fff;font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;border-radius:3px}
+.range{width:100%;max-width:560px;accent-color:var(--ox);height:32px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.way{padding:22px;border:1.5px solid #4A4A50;border-radius:8px;background:var(--ch2)}
+.way h3{margin:0 0 4px;font-size:16px}
+.way .big{font:800 40px/1.1 var(--f);color:var(--champ)}
+.way .big small{font:400 15px var(--f);color:var(--soft)}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:16px 0 8px;max-width:330px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--ox)}
+.dots i.o{background:#3A3A3F}
+.way .note{font-size:13px;color:var(--soft);margin:0}
+.price-row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.price-row input[type=number]{width:110px;background:transparent;border:0;border-bottom:2px solid #5A5A60;color:var(--white);font:700 20px var(--f);padding:4px 2px}
+.price-row input:focus{outline:none;border-color:var(--champ)}
+.price-row input:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+/* sentence builder */
+.sentence{font:300 clamp(24px,3vw,36px)/1.6 var(--f);max-width:820px}
+.sentence input{font:700 inherit;font-size:inherit;color:var(--champ);background:transparent;border:0;border-bottom:2px dashed var(--champ);padding:0 4px;width:auto;min-width:6ch;max-width:100%}
+.sentence input::placeholder{color:#8E8E94;font-weight:300}
+.sentence input:focus{outline:none;border-bottom-style:solid}
+.sentence input:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(27,27,29,.96);border-top:1px solid #333338;padding:14px clamp(20px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:1.5px solid var(--ox);background:var(--ox);color:#fff;border-radius:4px;text-decoration:none;font:700 13px var(--f);letter-spacing:.18em;text-transform:uppercase}
+.btn:hover{background:var(--ox-dk);border-color:var(--ox-dk)}
+.btn.ghost{background:transparent;border-color:#5A5A60;color:var(--white)}
+.btn.ghost:hover{border-color:var(--champ)}
+.btn[hidden]{display:none}
+.skipq{background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:14px;min-height:44px;padding:0 8px}
+/* live vision panel */
+.peek{position:sticky;top:24px;align-self:start;background:#fff;color:var(--ch);border-radius:8px;box-shadow:0 8px 16px rgba(0,0,0,.25);overflow:hidden;font-size:13px;line-height:1.45}
+.peek .ph{background:var(--ox);color:#fff;padding:14px 18px;font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase}
+.peek .pb{padding:6px 18px 14px}
+.pi{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:28px 1fr;gap:8px}
+.pi:last-child{border-bottom:0}
+.pi .n{font:300 18px/1 var(--f);color:var(--ox)}
+.pi .k{font-weight:700;font-size:12px}
+.pi .v{color:var(--grey)}
+.pi .v.e{color:#8A8A90}
+.pi.fresh{animation:glow 1.2s ease}
+@keyframes glow{0%{background:rgba(217,188,130,.45)}100%{background:transparent}}
+.peek-toggle{display:none}
+/* reveal */
+.reveal-tools{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 30px}
+.vision{background:#fff;max-width:816px;color:var(--ch);font-size:13.5px;line-height:1.5;box-shadow:0 16px 40px rgba(0,0,0,.35);border-radius:4px;overflow:hidden;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.v-head{background:var(--ch);color:var(--white);padding:40px 48px 36px;border-bottom:4px solid var(--ox)}
+.v-mark{margin:0;font:600 14px var(--serif);letter-spacing:.32em;text-transform:uppercase}
+.v-mark span{display:block;font:700 8px var(--f);letter-spacing:.3em;color:var(--champ);margin-top:4px}
+.v-eye{margin:28px 0 8px;font:700 10px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.v-h{margin:0;font:800 38px/1.05 var(--f);letter-spacing:-.02em}
+.v-h span{display:block;font-weight:300;color:var(--champ)}
+.v-quote{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--ox);font:300 21px/1.4 var(--f)}
+.v-body{padding:24px 48px 30px}
+.v-sec{padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.v-sec:last-child{border-bottom:0}
+.v-lab{margin:0 0 8px;font:700 10px var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--ox)}
+.v-lab b{font:300 22px/1 var(--f);letter-spacing:-.02em;margin-right:10px;vertical-align:-3px}
+.v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.v-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v-grid + .v-grid,.v-tags + .v-grid{margin-top:12px}
+.v-k{margin:0;font:700 12px var(--f)}
+.v-v{margin:2px 0 0;color:var(--grey);white-space:pre-wrap;overflow-wrap:anywhere}
+.v-e{color:#8A8A90}
+.v-big{margin:0;font:800 40px/1 var(--f);letter-spacing:-.03em}
+.v-big small{font:300 18px var(--f);color:var(--grey);letter-spacing:0}
+.v-note{margin:8px 0 0;font-size:11px;color:var(--grey)}
+.v-tags{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none}
+.v-tags li{display:flex;align-items:center;gap:7px;font-weight:600}
+.v-tags li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ox);flex:none}
+.v-dots{display:grid;grid-template-columns:repeat(20,8px);gap:3px;margin:8px 0 4px}
+.v-dots i{width:8px;height:8px;border-radius:50%;background:var(--ox)}
+.v-foot{display:flex;justify-content:space-between;gap:20px;padding:16px 48px;background:var(--ch);color:var(--soft);font-size:11px}
+.v-foot b{color:var(--champ)}
+.next6{margin-top:40px;max-width:816px;padding:28px;border:1.5px solid var(--champ);border-radius:8px}
+.next6 h2{margin:0 0 6px;font:800 26px/1.2 var(--f)}
+.next6 h2 .s{font-weight:300;color:var(--champ)}
+.next6 p{margin:0 0 18px;color:var(--soft)}
+.fine{margin-top:28px;font-size:13px;color:var(--soft);max-width:816px}
+.fine a{color:var(--champ)}
+
+/* assessment */
+.check{margin-top:28px;page-break-before:always;break-before:page}
+.ring-row{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center}
+.ring{position:relative;width:140px;height:140px}
+.ring svg{width:140px;height:140px;transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 36px/1 var(--f)}
+.ring .rv small{display:block;font:600 10px var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-top:4px}
+.tier{margin:0;font:800 22px/1.2 var(--f)}
+.tier span{font-weight:300;color:var(--ox)}
+.bars{list-style:none;margin:16px 0 0;padding:0}
+.bars li{display:grid;grid-template-columns:150px 1fr 40px;gap:12px;align-items:center;padding:5px 0;font-size:12.5px}
+.bars .track{height:12px;background:#EDEDEF;border-radius:6px;overflow:hidden}
+.bars .fill{display:block;height:100%;border-radius:6px;background:var(--ox)}
+.bars .fill.hi{background:var(--ch)}
+.bars b{text-align:right}
+.flip{background:var(--ch);color:var(--white);border-radius:6px;padding:22px 24px;margin:4px 0}
+.flip .fk{margin:0 0 6px;font:700 10px var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--champ)}
+.flip p{margin:0;font:300 19px/1.45 var(--f)}
+.flip p b{font-weight:800;color:var(--champ)}
+.flip .weeks{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.flip .wk{flex:1;min-width:110px;background:#2C2C31;border-radius:4px;padding:10px 12px;font-size:12px;color:var(--soft)}
+.flip .wk b{display:block;font:800 22px/1.1 var(--f);color:#fff}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sg h4{margin:0 0 8px;font:700 10px var(--f);letter-spacing:.22em;text-transform:uppercase}
+.sg ul{margin:0;padding:0;list-style:none}
+.sg li{padding:8px 0;border-bottom:1px solid var(--line)}
+.sg li:last-child{border-bottom:0}
+.sg li b{display:block;font-size:13px}
+.sg li span{color:var(--grey)}
+.gap{padding:12px 0;border-bottom:1px solid var(--line)}
+.gap:last-child{border-bottom:0}
+.gap h5{margin:0 0 4px;font:700 13.5px var(--f)}
+.gap h5 span{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:3px;background:var(--ox);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;vertical-align:1px}
+.gap ol{margin:4px 0 0;padding-left:20px;color:var(--grey)}
+.gap li{margin:3px 0}
+.cmp li{grid-template-columns:200px 1fr 40px}
+.cmp .cur .fill{background:var(--ox)}
+.cmp .old .fill{background:#8A8A90}
+.offer{margin-top:40px;max-width:816px;padding:32px;border-radius:8px;background:var(--ox);color:#fff}
+.q .offer h2{margin:0 0 8px;font:800 28px/1.15 var(--f)}
+.q .offer h2 .s{display:block;font-weight:300;color:#fff}
+.q .v-h{margin:0;font:800 38px/1.05 var(--f);letter-spacing:-.02em}
+.q .v-h span{display:block;font-weight:300;color:var(--champ)}
+.offer p{margin:0 0 18px;max-width:60ch}
+.offer .btn{background:#fff;color:var(--ox);border-color:#fff}
+.offer .btn:hover{background:#F2E9E7}
+.offer .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.offer :focus-visible{outline-color:#fff}
+.offer .row{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:600px){.ring-row,.sg{grid-template-columns:1fr}.bars li,.cmp li{grid-template-columns:1fr 1fr 34px}}
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr}
+  .peek{position:fixed;left:12px;right:12px;bottom:84px;top:auto;max-height:55vh;overflow:auto;z-index:6;display:none}
+  .peek.open{display:block}
+  .peek-toggle{display:inline-flex}
+}
+@media (max-width:600px){.ways{grid-template-columns:1fr}.v-grid,.v-grid.two{grid-template-columns:1fr}.v-head,.v-body,.v-foot{padding-left:22px;padding-right:22px}.nav .btn{padding:0 16px}.prog span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{size:letter;margin:.4in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;zoom:.82}
+  .top,.nav,.peek,.reveal-tools,.next6,.offer,.fine,.q > .kick,.q > h1,.q > h2,.q > .help,.skip{display:none!important}
+  .stage{display:block;padding:0}
+  .q{min-height:0}
+  .body{margin:0}
+  .vision{box-shadow:none;max-width:none;animation:none;border-radius:0}
+  .check{margin-top:0;zoom:.78}
+  .check .v-sec{padding:10px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#q" target="_top">Skip to the question</a>
+<div class="top">
+  <a class="mark" href="../" target="_top" aria-label="Launch Studio by MedMasters home"><b>Launch Studio</b><span>by MedMasters</span></a>
+  <div class="prog" aria-hidden="true"><span id="prog-text"></span><div class="bar"><i id="prog-bar"></i></div></div>
+</div>
+<main class="stage">
+  <section class="q" id="q" aria-live="polite" aria-atomic="false"></section>
+  <aside class="peek" id="peek" aria-labelledby="peek-h">
+    <div class="ph" id="peek-h">Your vision so far</div>
+    <div class="pb" id="peek-body"></div>
+  </aside>
+</main>
+<nav class="nav" aria-label="Walkthrough">
+  <button type="button" class="btn ghost" id="back">Back</button>
+  <span style="display:flex;gap:10px;align-items:center">
+    <button type="button" class="btn ghost peek-toggle" id="peek-btn" aria-expanded="false" aria-controls="peek">My vision</button>
+    <button type="button" class="skipq" id="skip">Skip for now</button>
+    <button type="button" class="btn" id="next">Next</button>
+  </span>
+</nav>
+<p class="sr" id="announce" aria-live="polite"></p>
+
+<script>
+(function () {
+  var KEY = 'ls-backward-design-walkthrough';
+  var S = {};
+  try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function num(v) { var n = parseFloat(String(v || '').replace(/[$,\s]/g, '')); return isFinite(n) && n > 0 ? n : 0; }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function arr(k) { return Array.isArray(S[k]) ? S[k] : []; }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- reusable pieces ----------
+  function cards(name, opts, multi, legend) {
+    var sel = multi ? arr(name) : [S[name]];
+    return '<fieldset class="cards"><legend>' + esc(legend) + '</legend>' + opts.map(function (o, i) {
+      var val = typeof o === 'string' ? o : o[0], sm = typeof o === 'string' ? '' : o[1];
+      return '<label class="card"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + esc(val) + '"' + (sel.indexOf(val) > -1 ? ' checked' : '') + '><span><b>' + esc(val) + '</b>' + (sm ? '<small>' + esc(sm) + '</small>' : '') + '</span></label>';
+    }).join('') + '</fieldset>';
+  }
+  function bindCards(name, multi) {
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="' + name + '"]'), function (inp) {
+      inp.addEventListener('change', function () {
+        if (multi) S[name] = Array.prototype.filter.call(document.querySelectorAll('input[name="' + name + '"]'), function (x) { return x.checked; }).map(function (x) { return x.value; });
+        else S[name] = inp.value;
+        changed(name);
+      });
+    });
+  }
+  function tags(name, suggestions, placeholder, label) {
+    var cur = arr(name);
+    var extra = cur.filter(function (t) { return suggestions.indexOf(t) < 0; });
+    return '<p class="sub-l" id="' + name + '-l">' + esc(label) + '</p><ul class="chips" aria-labelledby="' + name + '-l">' +
+      suggestions.concat(extra).map(function (t) { return '<li><button type="button" class="chip" data-tag="' + esc(t) + '" aria-pressed="' + (cur.indexOf(t) > -1) + '">' + esc(t) + '</button></li>'; }).join('') +
+      '</ul><label class="sub-l" for="' + name + '-add">Add your own</label><div class="addrow"><input class="line" id="' + name + '-add" type="text" autocomplete="off" placeholder="' + esc(placeholder) + '"><button type="button" class="mini" id="' + name + '-addb">Add</button></div><p class="dream">No idea is too big or too silly. Dream big and see what it looks like.</p>';
+  }
+  function bindTags(name) {
+    function wire(b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-tag'), cur = arr(name).slice(), i = cur.indexOf(t);
+        if (i > -1) cur.splice(i, 1); else cur.push(t);
+        S[name] = cur; b.setAttribute('aria-pressed', i < 0); changed(name);
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-tag]'), wire);
+    function add() {
+      var inp = $(name + '-add'), t = inp.value.trim(); if (!t) return;
+      var cur = arr(name).slice(); if (cur.indexOf(t) < 0) cur.push(t); S[name] = cur; inp.value = '';
+      var li = document.createElement('li'); li.innerHTML = '<button type="button" class="chip" data-tag="' + esc(t) + '" aria-pressed="true">' + esc(t) + '</button>';
+      document.querySelector('.chips').appendChild(li); wire(li.firstChild); changed(name);
+      $('announce').textContent = t + ' added.';
+    }
+    $(name + '-addb').addEventListener('click', add);
+    $(name + '-add').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  }
+  function text(name, label, placeholder, area) {
+    var v = esc(S[name] || '');
+    return '<label class="label" for="f-' + name + '">' + esc(label) + '</label>' + (area
+      ? '<textarea class="line" id="f-' + name + '" rows="3" placeholder="' + esc(placeholder) + '">' + v + '</textarea>'
+      : '<input class="line" id="f-' + name + '" type="text" autocomplete="off" placeholder="' + esc(placeholder) + '" value="' + v + '">');
+  }
+  function bindText(name) {
+    var el = $('f-' + name); if (!el) return;
+    el.addEventListener('input', function () { S[name] = el.value; changed(name); });
+    if (el.tagName === 'INPUT') el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(1); } });
+  }
+  function dots(n) {
+    if (!n) return '';
+    var per = n > 60 ? Math.ceil(n / 60) : 1, shown = Math.ceil(n / per), h = '';
+    for (var i = 0; i < 60; i++) h += '<i' + (i < shown ? '' : ' class="o"') + '></i>';
+    return '<div class="dots" aria-hidden="true">' + h + '</div><p class="note">' + (per > 1 ? 'Each dot is about ' + per + ' customers.' : 'Each dot is one customer.') + '</p>';
+  }
+
+
+  // ---------- "up at night" lists (prompts to think with, not research data) ----------
+  var AUD = [
+    ['Students', 'College, high school or adult learners'],
+    ['Busy parents', 'Juggling kids, work and home'],
+    ['Small business owners', 'Running something on their own'],
+    ['Family caregivers', 'Caring for a parent or loved one'],
+    ['Health care workers', 'Nurses, aides, techs and more'],
+    ['Pet owners', 'People whose pets are family'],
+    ['Someone else', 'I will add my own worries']
+  ];
+  var WORRY = {
+    'Students': [['Too much on my plate', 't'], ['Not enough time to study', 't'], ['Working and going to school', 't'], ['Not enough money', 'm'], ['Paying for books and fees', 'm'], ['Stress and anxiety about grades', 's'], ['Falling behind', 's'], ['Not sure how to study for this', 'k'], ['Feeling alone or lost', 'a'], ['Running on no sleep', 'h']],
+    'Busy parents': [['No time for myself', 't'], ['What\'s for dinner, every night', 't'], ['Keeping up with the kids\' schedules', 't'], ['Childcare costs', 'm'], ['A stretched budget', 'm'], ['Guilt that I\'m not doing enough', 's'], ['Not knowing who to trust for help', 'k'], ['Always exhausted', 'h']],
+    'Small business owners': [['Not enough customers', 'm'], ['Cash flow', 'm'], ['Doing everything myself', 't'], ['Tech and marketing feel confusing', 'k'], ['Burning out', 'h'], ['No one to bounce ideas off', 'a']],
+    'Family caregivers': [['Keeping track of appointments and medicines', 't'], ['The cost of care', 'm'], ['Worry and guilt', 's'], ['Not knowing what help exists', 'k'], ['My own health slipping', 'h'], ['Feeling alone in it', 'a']],
+    'Health care workers': [['Long shifts, no time left', 't'], ['Burnout', 'h'], ['Student loans', 'm'], ['Keeping up with new skills and CE', 'k'], ['Bringing the stress home', 's'], ['No one outside work gets it', 'a']],
+    'Pet owners': [['Who watches my pet when I\'m away', 't'], ['Vet bills', 'm'], ['Behavior problems', 'k'], ['My pet is getting older', 's'], ['Keeping them active and healthy', 'h']],
+    'Someone else': [['Not enough time', 't'], ['Not enough money', 'm'], ['Stress and worry', 's'], ['Not knowing how', 'k'], ['Feeling alone', 'a'], ['Low energy or health', 'h']]
+  };
+  var FIX = {
+    t: ['Do it for them', 'A shortcut or template', 'Bring it to them'],
+    m: ['A low-cost starter version', 'Small packages instead of one big price', 'A group option that shares the cost'],
+    s: ['A simple step-by-step plan', 'Regular check-ins', 'A calm, done-for-you option'],
+    k: ['Teach it in a short class', 'A checklist or guide', 'One-on-one help'],
+    a: ['A small group or community', 'A buddy or partner system'],
+    h: ['Something that saves their energy', 'A routine that is easy to keep']
+  };
+  var RESULT = { t: 'get hours back', m: 'spend less and stress less about money', s: 'feel calm and in control', k: 'know exactly what to do next', a: 'feel supported', h: 'have more energy' };
+  function worryCats() {
+    var list = WORRY[S.nAud] || [], cats = [];
+    arr('nWorry').forEach(function (w) { list.forEach(function (x) { if (x[0] === w && cats.indexOf(x[1]) < 0) cats.push(x[1]); }); });
+    return cats;
+  }
+
+  // ---------- the steps ----------
+  var STEPS = [
+    { id: 'intro', kick: '', h: ['Want to start a business', 'but don\'t know what?'],
+      help: 'Let\'s plan it backward. You\'ll start with what you want your life to look like, then work back to an idea worth trying. It takes about 10 minutes. Your answers stay on this device.',
+      body: function () { return '<p class="help" style="margin-top:0">At the end, you\'ll see your whole plan on one page, ready to save as a PDF.</p>'; }, next: 'Let\'s start', noSkip: true },
+    { id: 'wants', step: '01', kick: 'Start with the end', h: ['What do you want', 'this business to give you?'],
+      help: 'Pick as many as you like.',
+      why: 'An idea that doesn\'t fit your life is hard to keep going. This answer filters every idea that comes next.',
+      body: function () { return cards('wants', [['Extra income', 'Money on top of what I make now'], ['Time freedom', 'More control over my hours'], ['Work I love', 'Days spent on something I enjoy'], ['A way out', 'A path to leave a job someday']], true, 'What you want'); },
+      bind: function () { bindCards('wants', true); } },
+    { id: 'main', step: '01', kick: 'Start with the end', h: ['Which one', 'matters most?'],
+      help: 'Then say what it would look like in real life.',
+      body: function () {
+        var w = arr('wants'); if (!w.length) w = ['Extra income', 'Time freedom', 'Work I love', 'A way out'];
+        return cards('main', w, false, 'The one that matters most') + '<div style="margin-top:28px">' + text('mainDetail', 'What would that look like for you?', 'Example: Dropping one extra shift a month') + '</div>' +
+          '<p class="sub-l">By when?</p>' + cards('when', ['In 3 months', 'In 6 months', 'In a year', 'Someday'], false, 'By when');
+      },
+      bind: function () { bindCards('main'); bindText('mainDetail'); bindCards('when'); } },
+    { id: 'goal', step: '02', kick: 'Put a number on it', h: ['How much a month', 'would make a difference?'],
+      why: '"More money" is a wish. A number tells you how many customers you need.',
+      body: function () {
+        var g = num(S.goal) || 1000;
+        return '<p class="tag">Example only</p><p class="money" id="goal-out">' + money(g) + ' <small>a month</small></p>' +
+          '<label class="sr" for="goal">Monthly goal in dollars</label><input class="range" type="range" id="goal" min="100" max="10000" step="100" value="' + g + '" aria-valuetext="' + money(g) + ' a month">' +
+          '<ul class="chips" style="margin-top:16px" aria-label="Quick picks">' + [500, 1000, 2000, 5000].map(function (v) { return '<li><button type="button" class="chip" data-goal="' + v + '">' + money(v) + '</button></li>'; }).join('') + '</ul>' +
+          '<p class="help" style="font-size:14px">This is your planning number, not a promise of income. You can change it any time.</p>';
+      },
+      bind: function () {
+        if (!S.goal) { S.goal = 1000; changed('goal'); }
+        function set(v) { S.goal = v; $('goal').value = v; $('goal-out').innerHTML = money(v) + ' <small>a month</small>'; $('goal').setAttribute('aria-valuetext', money(v) + ' a month'); changed('goal'); }
+        $('goal').addEventListener('input', function () { set(+this.value); });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-goal]'), function (b) { b.addEventListener('click', function () { set(+b.getAttribute('data-goal')); }); });
+      } },
+    { id: 'ways', step: '02', kick: 'Put a number on it', h: ['Two ways', 'to get there.'],
+      help: 'Change the prices and watch how many customers you would need each month.',
+      body: function () {
+        var g = num(S.goal) || 1000, a = num(S.priceA) || 100, b = num(S.priceB) || 20;
+        function way(id, title, sub, p) {
+          var n = Math.ceil(g / p);
+          return '<div class="way"><h3>' + title + '</h3><p class="note">' + sub + '</p><div class="price-row"><label for="' + id + '">Price $</label><input type="number" min="1" inputmode="decimal" id="' + id + '" value="' + p + '"></div>' +
+            '<p class="big" id="' + id + '-n" aria-live="polite">' + n + ' <small>customers a month</small></p><div id="' + id + '-d">' + dots(n) + '</div></div>';
+        }
+        return '<p class="tag">Example only</p><p class="help" style="margin:0 0 4px">Your goal: <b style="color:#fff">' + money(g) + ' a month</b></p><div class="ways">' +
+          way('priceA', 'Fewer customers', 'A higher price, like a service', a) + way('priceB', 'More customers', 'A lower price, like a product', b) + '</div>' +
+          '<p class="help" style="font-size:14px">This shows how the math works. It is not a promise of income.</p>';
+      },
+      bind: function () {
+        if (!S.priceA) S.priceA = 100; if (!S.priceB) S.priceB = 20; changed('ways');
+        ['priceA', 'priceB'].forEach(function (id) {
+          $(id).addEventListener('input', function () {
+            var p = num(this.value); if (!p) return; S[id] = p; var n = Math.ceil((num(S.goal) || 1000) / p);
+            $(id + '-n').innerHTML = n + ' <small>customers a month</small>'; $(id + '-d').innerHTML = dots(n); changed('ways');
+          });
+        });
+      } },
+    { id: 'skills', step: '03', kick: 'List what you already have', h: ['What are you', 'already good at?'],
+      help: 'Tap anything that fits, or add your own. Work, school and home all count.',
+      body: function () { return tags('skills', ['Baking or cooking', 'Organizing', 'Teaching or tutoring', 'Fixing things', 'Design', 'Writing', 'Fitness', 'Caring for pets', 'Tech help', 'Planning events', 'Sewing or crafts', 'Cleaning', 'Hair or makeup', 'Gardening', 'Caring for people'], 'Something else you\'re good at', 'Tap to choose'); },
+      bind: function () { bindTags('skills'); } },
+    { id: 'asked', step: '03', kick: 'List what you already have', h: ['What do people', 'already ask you for?'],
+      help: 'The favors people keep coming back for are clues. They show what others think you are good at.',
+      body: function () { return text('asked', 'People ask me to help with', 'Example: Birthday cakes, fixing their laptop, planning trips', true); },
+      bind: function () { bindText('asked'); } },
+    { id: 'who', step: '03', kick: 'List what you already have', h: ['Who do', 'you know?'],
+      help: 'These are the people who might buy first, spread the word or give advice. Groups, not names.',
+      body: function () { return tags('who', ['Coworkers', 'Parents at school', 'Faith community', 'Neighbors', 'Gym or sports friends', 'Online groups', 'Family', 'Past clients or customers', 'Local business owners'], 'Another group', 'Tap to choose'); },
+      bind: function () { bindTags('who'); } },
+    { id: 'aud', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who do you', 'want to help?'],
+      help: 'Pick the group closest to the people you have in mind. Next you\'ll see what tends to keep them up at night.',
+      body: function () { return cards('nAud', AUD, false, 'Who you want to help'); },
+      bind: function () { bindCards('nAud'); } },
+    { id: 'night', step: '04', kick: 'Find a problem people will pay to solve', h: ['What keeps them', 'up at night?'],
+      help: 'Picture them lying awake at 2 a.m. What are they worried about? Tap everything that fits, and add what you know from your own life.',
+      why: 'The worries people lose sleep over are often the problems they are most willing to pay to solve.',
+      body: function () { var list = (WORRY[S.nAud] || WORRY['Someone else']).map(function (x) { return x[0]; }); return tags('nWorry', list, 'Another worry', 'Tap to choose'); },
+      bind: function () { bindTags('nWorry'); } },
+    { id: 'fix', step: '04', kick: 'Find a problem people will pay to solve', h: ['What would help them', 'sleep better?'],
+      help: 'These are kinds of help that fit the worries you picked. Mix and match. They are starting points, not rules.',
+      body: function () {
+        var cats = worryCats(); if (!cats.length) cats = ['t', 'm', 's', 'k'];
+        var list = []; cats.forEach(function (c) { FIX[c].forEach(function (f) { if (list.indexOf(f) < 0) list.push(f); }); });
+        return tags('nFix', list, 'Your own way to help', 'Tap to choose');
+      },
+      bind: function () { bindTags('nFix'); } },
+    { id: 'problem', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who could you help,', 'and with what?'],
+      why: 'People pay to make a problem go away more readily than they pay for something that is just nice to have.',
+      body: function () { if (!S.pWho && S.nAud && S.nAud !== 'Someone else') S.pWho = S.nAud.charAt(0).toUpperCase() + S.nAud.slice(1).toLowerCase(); return text('pWho', 'Who has the problem?', 'Example: Busy parents planning kids\' parties') + '<div style="margin-top:26px">' + text('pNow', 'What do they do about it now?', 'Example: Buy a plain grocery store cake and stress') + '</div>' +
+        '<p class="sub-l">Would they pay to make it easier?</p>' + cards('pPay', [['Yes', 'They already pay for something like it'], ['Maybe', 'Some would, some wouldn\'t'], ['Not sure yet', 'I need to ask']], false, 'Would they pay'); },
+      bind: function () { bindText('pWho'); bindText('pNow'); bindCards('pPay'); } },
+    { id: 'idea', step: '04', kick: 'Find a problem people will pay to solve', h: ['Now put it', 'in one sentence.'],
+      help: 'Fill in the blanks. This becomes the headline of your vision. No idea is too big or too silly. Dream big and see what it looks like.',
+      body: function () {
+        function blank(k, ph, lab) { return '<label class="sr" for="f-' + k + '">' + lab + '</label><input id="f-' + k + '" type="text" autocomplete="off" placeholder="' + ph + '" value="' + esc(S[k] || '') + '" size="' + Math.max(8, (S[k] || ph).length) + '">'; }
+        if (!S.iWho && S.pWho) S.iWho = (S.nAud && S.pWho.toLowerCase() === S.nAud.toLowerCase()) ? S.pWho.toLowerCase() : S.pWho;
+        return '<p class="sentence">I help ' + blank('iWho', 'who', 'Who you help') + ' with ' + blank('iWhat', 'what', 'What you help with') + ' so they can ' + blank('iResult', 'what result', 'The result they get') + '.</p>' +
+          (S.nAud || arr('nWorry').length ? '<p style="margin-top:22px"><button type="button" class="mini" id="starter">Fill empty blanks from my answers</button></p><p class="note">You can change every word after.</p>' : '');
+      },
+      bind: function () {
+        if ($('starter')) $('starter').addEventListener('click', function () {
+          var w = arr('nWorry')[0] || '', c = worryCats()[0], fx = arr('nFix')[0] || '';
+          var sug = { iWho: S.nAud && S.nAud !== 'Someone else' ? S.nAud.toLowerCase() : (S.pWho || ''), iWhat: w ? '"' + w.charAt(0).toLowerCase() + w.slice(1) + '"' : '', iResult: c ? RESULT[c] : '' };
+          ['iWho', 'iWhat', 'iResult'].forEach(function (k) { if (!(S[k] || '').trim() && sug[k]) { S[k] = sug[k]; var el = $('f-' + k); el.value = sug[k]; el.size = Math.max(8, sug[k].length); } });
+          changed('idea'); $('announce').textContent = 'Empty blanks filled. Edit any of them.';
+        });
+        ['iWho', 'iWhat', 'iResult'].forEach(function (k) { var el = $('f-' + k); el.addEventListener('input', function () { S[k] = el.value; el.size = Math.max(8, el.value.length || el.placeholder.length); changed('idea'); }); });
+        changed('idea');
+      } },
+    { id: 'test', step: '05', kick: 'Test it small before you build big', h: ['How will you', 'test it first?'],
+      why: 'A test that costs a weekend is easy to change. A finished website, app or store is not.',
+      body: function () {
+        return cards('tType', [['Offer it to 5 people', 'Friends of friends count'], ['Sell one simple version', 'One service or one product'], ['Take pre-orders', 'Collect orders before you make it'], ['Run it for one weekend', 'A pop-up, a booth or a trial day']], false, 'Test type') +
+          '<p class="sub-l">What counts as a yes?</p>' + cards('tYes', ['1 paid order', '3 paid orders', '5 people say they would buy'], false, 'What counts as a yes') +
+          '<div style="margin-top:26px">' + text('tDate', 'I will run my test by', 'Example: February 28') + '</div>';
+      },
+      bind: function () { bindCards('tType'); bindCards('tYes'); bindText('tDate'); } },
+    { id: 'reveal', kick: 'Your plan', h: ['Here is your business,', 'planned from the end.'], noSkip: true, next: 'Start over',
+      body: function () { return '<div class="reveal-tools"><button type="button" class="btn" id="pdf">Save as PDF</button><button type="button" class="btn ghost" id="another">Try another idea</button><button type="button" class="btn ghost" id="edit">Change my answers</button></div>' + vision() + assessment() +
+        '<section class="offer" aria-labelledby="n6"><h2 id="n6">Step 06: then build it. <span class="s">Get it up and running while you test.</span></h2><p>You don\'t have to wait until every gap is closed. While you run your test, Launch Studio can build the site, the booking page or the tool, around the plan you just made. Start with a free homepage mockup: one image of what your homepage could look like.</p><div class="row"><a class="btn" href="https://www.medmasterscollaborative.com/gift#mockup" target="_blank" rel="noopener">Get my free mockup</a><a class="btn ghost" href="../" target="_top">See Launch Studio</a></div></section>' +
+        '<p class="fine">Want it on paper? <a href="backward-design-your-business-worksheet.pdf" target="_top">Download the printable version</a>. Money examples here show how to do the math. They are not a promise of income or results.</p>'; },
+      bind: function () {
+        $('pdf').addEventListener('click', function () { var t = document.title; document.title = 'My Business Vision'; window.print(); setTimeout(function () { document.title = t; }, 500); });
+        $('edit').addEventListener('click', function () { show(1); });
+        $('another').addEventListener('click', function () {
+          var ideas = arr('ideas').slice(); ideas.push({ idea: ideaSentence() || 'Idea ' + (ideas.length + 1), total: scores().total });
+          S.ideas = ideas.slice(-5);
+          ['nAud', 'nWorry', 'nFix', 'pWho', 'pNow', 'pPay', 'iWho', 'iWhat', 'iResult', 'tType', 'tYes', 'tDate'].forEach(function (k) { delete S[k]; });
+          save(); $('announce').textContent = 'Idea saved. Your goal, number and strengths are kept.';
+          show(STEPS.map(function (s) { return s.id; }).indexOf('aud'));
+        });
+      } }
+  ];
+
+  // ---------- vision page ----------
+  function ideaSentence() {
+    if (!S.iWho && !S.iWhat && !S.iResult) return '';
+    return 'I help ' + (S.iWho || '...') + ' with ' + (S.iWhat || '...') + ' so they can ' + (S.iResult || '...') + '.';
+  }
+  function kv(k, v) { return '<div><p class="v-k">' + esc(k) + '</p><p class="v-v' + (v ? '' : ' v-e') + '">' + (v ? esc(v) : 'Not answered yet') + '</p></div>'; }
+  function tagList(a) { return a.length ? '<ul class="v-tags">' + a.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '<p class="v-v v-e">Not answered yet</p>'; }
+  function vdots(n) { var s = Math.min(n, 40), h = ''; for (var i = 0; i < s; i++) h += '<i></i>'; return '<div class="v-dots" aria-hidden="true">' + h + '</div>'; }
+  function vsec(n, t, b) { return '<section class="v-sec"><h3 class="v-lab">' + (n ? '<b aria-hidden="true">' + n + '</b>' : '') + esc(t) + '</h3>' + b + '</section>'; }
+  function vision() {
+    var g = num(S.goal), a = num(S.priceA), b = num(S.priceB), idea = ideaSentence();
+    var na = g && a ? Math.ceil(g / a) : 0, nb = g && b ? Math.ceil(g / b) : 0;
+    return '<article class="vision" aria-labelledby="v-title"><header class="v-head"><p class="v-mark">Launch Studio<span>by MedMasters</span></p><p class="v-eye">Backward Design Your Business</p>' +
+      '<h2 class="v-h" id="v-title">My business vision <span>Planned from the end.</span></h2>' + (idea ? '<p class="v-quote">' + esc(idea) + '</p>' : '') + '</header><div class="v-body">' +
+      vsec('01', 'What I want it to give me', tagList(arr('wants')) + '<div class="v-grid">' + kv('Matters most', S.main) + kv('What that looks like', S.mainDetail) + kv('By when', S.when) + '</div>') +
+      vsec('02', 'My number', '<p class="v-big">' + (g ? money(g) : '$ ____') + ' <small>a month</small></p>' +
+        '<div class="v-grid two" style="margin-top:10px"><div><p class="v-k">Way A: ' + (na ? na + ' customers at ' + money(a) : '') + '</p>' + vdots(na) + '</div><div><p class="v-k">Way B: ' + (nb ? nb + ' customers at ' + money(b) : '') + '</p>' + vdots(nb) + (nb > 40 ? '<p class="v-note">Showing 40 of ' + nb + '.</p>' : '') + '</div></div>' +
+        '<p class="v-note">This is my planning number, not a promise of income. I will adjust it as I learn.</p>') +
+      vsec('03', 'What I already bring', '<div class="v-grid"><div><p class="v-k">My skills</p>' + tagList(arr('skills')) + '</div>' + kv('People ask me for', S.asked) + '<div><p class="v-k">Who I know</p>' + tagList(arr('who')) + '</div></div>') +
+      vsec('04', 'The problem I will solve', (arr('nWorry').length || arr('nFix').length ? '<div class="v-grid two" style="margin-bottom:12px"><div><p class="v-k">What keeps them up at night</p>' + tagList(arr('nWorry')) + '</div><div><p class="v-k">How I could help</p>' + tagList(arr('nFix')) + '</div></div>' : '') + '<div class="v-grid">' + kv('Who has it', S.pWho) + kv('What they do now', S.pNow) + kv('Would they pay', S.pPay) + '</div>') +
+      vsec('05', 'My first small test', '<div class="v-grid">' + kv('The test', S.tType) + kv('A yes means', S.tYes) + kv('Run it by', S.tDate) + '</div>') +
+      '</div><footer class="v-foot"><span><b>Step 06: when the test says yes, build it.</b></span><span>medmasterscollaborative.com</span></footer></article>';
+  }
+
+
+  // ---------- assessment (scored only from their own answers) ----------
+  function bestWay() {
+    var g = num(S.goal), a = num(S.priceA), b = num(S.priceB);
+    if (!g || (!a && !b)) return null;
+    var na = a ? Math.ceil(g / a) : Infinity, nb = b ? Math.ceil(g / b) : Infinity;
+    return na <= nb ? { n: na, p: a, label: 'A' } : { n: nb, p: b, label: 'B' };
+  }
+  function scores() {
+    var bw = bestWay(), wk = bw ? Math.ceil(bw.n / 4.3) : 0;
+    var goal = (arr('wants').length ? 25 : 0) + (S.main ? 25 : 0) + ((S.mainDetail || '').trim() ? 25 : 0) + (S.when ? (S.when === 'Someday' ? 10 : 25) : 0);
+    var math = bw ? 40 + (wk <= 5 ? 60 : wk <= 15 ? 40 : wk <= 40 ? 25 : 10) : 0;
+    var bring = Math.min(arr('skills').length, 3) * 15 + ((S.asked || '').trim() ? 30 : 0) + Math.round(Math.min(arr('who').length, 3) * 25 / 3);
+    var pay = { 'Yes': 35, 'Maybe': 20, 'Not sure yet': 10 }[S.pPay] || 0;
+    var idea = (S.iWho && S.iWhat && S.iResult) ? 25 : ((S.iWho || S.iWhat) ? 10 : 0);
+    var problem = (arr('nWorry').length ? 10 : 0) + ((S.pWho || '').trim() ? 15 : 0) + ((S.pNow || '').trim() ? 15 : 0) + pay + idea;
+    var test = (S.tType ? 35 : 0) + (S.tYes ? 35 : 0) + ((S.tDate || '').trim() ? 30 : 0);
+    var d = [
+      { k: 'goal', name: 'A clear target', v: goal },
+      { k: 'math', name: 'Numbers that work', v: math },
+      { k: 'bring', name: 'What you bring', v: bring },
+      { k: 'problem', name: 'A real problem', v: problem },
+      { k: 'test', name: 'Ready to test', v: test }
+    ];
+    var total = Math.round(d.reduce(function (s, x) { return s + Math.min(x.v, 100); }, 0) / d.length);
+    return { d: d, total: total, bw: bw, wk: wk };
+  }
+  var STRONG = {
+    goal: ['You know what you want', 'Your target is specific, so you can say no to ideas that don\'t fit it.'],
+    math: ['Your numbers are within reach', 'The number of customers you need each week is small enough to find through people you know.'],
+    bring: ['You are not starting from zero', 'You have skills, people who already ask for your help and groups who know you.'],
+    problem: ['You picked a real problem', 'You know who has it, what they do now, and whether they pay for it.'],
+    test: ['You have a test ready', 'You know what you\'ll try, what counts as a yes and when you\'ll do it.']
+  };
+  function gapRecs(k, sc) {
+    var bw = sc.bw;
+    switch (k) {
+      case 'goal': if (S.when === 'Someday') return ['Your target has no deadline', ['Swap "someday" for a real month, even a rough one.', 'Work backward from that month: what has to be true 30 days before it?']];
+        return ['Your target is still fuzzy', ['Pick the one thing that matters most. Write what it looks like on a normal weekday.', 'Choose a date, even a rough one. "By June" plans better than "someday."']];
+      case 'math':
+        if (!bw) return ['Your number is missing', ['Go back to step 02 and set a monthly number.', 'Try two prices to see how many customers each one needs.']];
+        if (sc.wk <= 15 && sc.wk > 5) return ['Your number needs a steady flow of customers', ['Write down where your first 10 customers could come from, group by group.', 'Look for repeat buyers. One customer who comes back every month counts 12 times a year.', 'Try a bundle or a slightly higher price and see if fewer customers would do it.']];
+        if (sc.wk <= 5) return ['Your number depends on repeat customers', ['Plan a reason to come back: a monthly order, a membership or a package.', 'Ask your first customers for one referral each.']];
+        return ['Your number needs a lot of customers', ['Test a higher price, or bundle it (for example, 4 sessions sold together).', 'Look for repeat buyers. One customer who comes back every month counts 12 times a year.', 'Start smaller: pick a first goal that is half your number, then grow.']];
+      case 'bring': return ['Your strengths aren\'t listed yet', ['Ask 3 people you trust: "What would you pay me to help you with?"', 'List every group you belong to, online and in person. These are your first customers and your word of mouth.']];
+      case 'problem':
+        if (S.pPay !== 'Yes') return ['You haven\'t confirmed people will pay', ['Look up who already sells this near you and what they charge. Competition is a good sign: it means people pay.', 'Ask 5 people who have the problem what they do now and what it costs them in money or time.', 'Ask one person for a small paid order. A yes with money is worth more than ten "I\'d buy that."']];
+        return ['Your idea needs a sharper sentence', ['Fill in all three blanks: who you help, with what, and the result they get.', 'Read it to a friend. If they can repeat it back, it\'s clear.']];
+      case 'test': if (S.tType && S.tYes && !(S.tDate || '').trim()) return ['Your test has no date yet', ['Pick a date in the next 30 days and put it on your calendar.', 'Tell one person your date. It makes it real.']];
+        return ['Your test isn\'t set yet', ['Choose one small test from step 05.', 'Decide what counts as a yes before you start, so the result is easy to read.', 'Put the test date on your calendar today.']];
+    }
+  }
+  function assessment() {
+    var sc = scores(), d = sc.d.slice().sort(function (a, b) { return b.v - a.v; });
+    var tier = sc.total >= 80 ? ['Ready to test.', 'You have what you need to try it for real.'] : sc.total >= 50 ? ['Almost ready to test.', 'A couple of gaps to close first.'] : ['A promising start.', 'Fill a few blanks and it comes into focus.'];
+    var C = 2 * Math.PI * 58, off = C * (1 - sc.total / 100);
+    var ring = '<div class="ring" role="img" aria-label="Plan readiness ' + sc.total + ' out of 100"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="58" fill="none" stroke="#EDEDEF" stroke-width="14"/><circle cx="70" cy="70" r="58" fill="none" stroke="#8B3A2E" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg><div class="rv">' + sc.total + '<small>of 100</small></div></div>';
+    var bars = '<ul class="bars" aria-label="Readiness by area">' + sc.d.map(function (x) { var v = Math.min(x.v, 100); return '<li><span>' + esc(x.name) + '</span><span class="track" aria-hidden="true"><span class="fill' + (v >= 70 ? ' hi' : '') + '" style="width:' + v + '%"></span></span><b>' + v + '</b></li>'; }).join('') + '</ul>';
+    var strong = d.filter(function (x) { return x.v >= 70; }).slice(0, 3);
+    if (!strong.length) strong = d.slice(0, 1);
+    var gaps = d.filter(function (x) { return x.v < 100; }).reverse().slice(0, 2);
+    if (S.pPay !== 'Yes' && !gaps.some(function (x) { return x.k === 'problem'; })) gaps.unshift({ k: 'problem', v: 0 });
+    gaps = gaps.slice(0, 3);
+    // flip the switch
+    var flip = '';
+    if (sc.bw) {
+      var groups = arr('who').length, per = groups ? Math.ceil(sc.bw.n / groups) : 0;
+      flip = '<div class="flip"><p class="fk">Flip the switch</p><p>You don\'t need a crowd. At <b>' + money(sc.bw.p) + '</b>, your number is <b>' + sc.bw.n + ' customers a month</b>. That\'s about <b>' + sc.wk + ' a week</b>.' +
+        (groups ? ' You already know <b>' + groups + ' group' + (groups > 1 ? 's' : '') + '</b> of people. If each one sent you ' + per + ' customer' + (per > 1 ? 's' : '') + ' a month, that would cover it.' : '') +
+        ((S.asked || '').trim() ? ' And people already ask you for help with ' + esc((function (s) { return s.charAt(0).toLowerCase() + s.slice(1); })(S.asked.trim().replace(/\.$/, ''))) + '. That\'s demand you didn\'t have to create.' : '') + '</p>' +
+        '<div class="weeks" aria-hidden="true">' + [1, 2, 3, 4].map(function (w) { return '<div class="wk">Week ' + w + '<b>' + Math.min(sc.wk * w, sc.bw.n) + ' of ' + sc.bw.n + '</b></div>'; }).join('') + '</div>' +
+        '<p style="font-size:11px;margin-top:12px;color:#CFCFD3">Example math from your own answers. Not a prediction of sales.</p></div>';
+    }
+    // compare ideas
+    var ideas = arr('ideas'), cmp = '';
+    if (ideas.length) {
+      var all = ideas.map(function (x) { return { t: x.idea, v: x.total, cur: false }; }).concat([{ t: ideaSentence() || 'This idea', v: sc.total, cur: true }]);
+      cmp = vsec('', 'Your ideas side by side', '<ul class="bars cmp">' + all.map(function (x) { return '<li class="' + (x.cur ? 'cur' : 'old') + '"><span>' + esc(x.t.length > 60 ? x.t.slice(0, 57) + '...' : x.t) + (x.cur ? ' (this one)' : '') + '</span><span class="track" aria-hidden="true"><span class="fill" style="width:' + x.v + '%"></span></span><b>' + x.v + '</b></li>'; }).join('') + '</ul>');
+    }
+    return '<article class="vision check" aria-labelledby="c-title"><header class="v-head"><p class="v-mark">Launch Studio<span>by MedMasters</span></p><p class="v-eye">Backward Design Your Business</p>' +
+      '<h2 class="v-h" id="c-title">My idea check-up <span>What\'s strong, and what to test next.</span></h2></header><div class="v-body">' +
+      vsec('', 'Plan readiness', '<div class="ring-row">' + ring + '<div><p class="tier">' + tier[0] + ' <span>' + tier[1] + '</span></p>' + bars + '</div></div><p class="v-note">This score comes only from your answers. It shows how ready your plan is to test, not whether the business will succeed.</p>') +
+      (flip ? vsec('', 'The part that makes it possible', flip) : '') +
+      vsec('', 'Strong points and gaps', '<div class="sg"><div><h4 style="color:var(--ch)">Strong points</h4><ul>' + strong.map(function (x) { var s = STRONG[x.k]; return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ul></div>' +
+        '<div><h4 style="color:var(--ox)">Gaps to test</h4>' + (gaps.length ? gaps.map(function (x) { var g = gapRecs(x.k, sc); return '<div class="gap"><h5><span>Gap</span>' + esc(g[0]) + '</h5><ol>' + g[1].map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol></div>'; }).join('') : '<p class="v-v">No big gaps. Run your test and see what real people say.</p>') + '</div></div>') +
+      cmp + '</div><footer class="v-foot"><span><b>Every gap is something a small test can answer.</b></span><span>medmasterscollaborative.com</span></footer></article>';
+  }
+
+  // ---------- live panel ----------
+  var PEEK = [
+    ['01', 'I want', function () { return arr('wants').join(', '); }, 'wants'],
+    ['01', 'Most of all', function () { return [S.main, S.when].filter(Boolean).join(', '); }, 'main'],
+    ['02', 'My number', function () { return num(S.goal) ? money(num(S.goal)) + ' a month' : ''; }, 'goal'],
+    ['02', 'Two ways', function () { var g = num(S.goal); if (!g || !S.priceA) return ''; return Math.ceil(g / num(S.priceA)) + ' at ' + money(num(S.priceA)) + ' or ' + Math.ceil(g / num(S.priceB)) + ' at ' + money(num(S.priceB)); }, 'ways'],
+    ['03', 'I bring', function () { return arr('skills').concat(S.asked ? [S.asked] : []).join(', '); }, 'skills'],
+    ['03', 'I know', function () { return arr('who').join(', '); }, 'who'],
+    ['04', 'They worry about', function () { return arr('nWorry').join(', '); }, 'nWorry'],
+    ['04', 'I could help with', function () { return arr('nFix').join(', '); }, 'nFix'],
+    ['04', 'My idea', ideaSentence, 'idea'],
+    ['05', 'My test', function () { return [S.tType, S.tYes && 'yes = ' + S.tYes, S.tDate].filter(Boolean).join(', '); }, 'test']
+  ];
+  var lastKey = '';
+  function drawPeek() {
+    $('peek-body').innerHTML = PEEK.map(function (p) {
+      var v = p[2](); var fresh = lastKey && (p[3] === lastKey || (lastKey === 'asked' && p[3] === 'skills') || (['pWho','pNow','pPay'].indexOf(lastKey) > -1 && false));
+      return '<div class="pi' + (fresh ? ' fresh' : '') + '"><span class="n" aria-hidden="true">' + p[0] + '</span><div><div class="k">' + esc(p[1]) + '</div><div class="v' + (v ? '' : ' e') + '">' + (v ? esc(v) : '...') + '</div></div></div>';
+    }).join('');
+  }
+  var peekTimer;
+  function changed(k) { lastKey = k; save(); clearTimeout(peekTimer); peekTimer = setTimeout(drawPeek, 150); }
+
+  // ---------- navigation ----------
+  var cur = Math.min(+(S._step || 0), STEPS.length - 1);
+  function show(i) {
+    cur = Math.max(0, Math.min(i, STEPS.length - 1)); S._step = cur; save();
+    var st = STEPS[cur], q = $('q');
+    var headTag = cur === 0 ? 'h1' : 'h2';
+    q.innerHTML = (st.kick ? '<p class="kick">' + (st.step ? '<b>' + st.step + '</b>' : '') + esc(st.kick) + '</p>' : '') +
+      '<' + headTag + ' id="qh" tabindex="-1">' + esc(st.h[0]) + ' <span class="s">' + esc(st.h[1]) + '</span></' + headTag + '>' +
+      (st.help ? '<p class="help">' + esc(st.help) + '</p>' : '') + (st.why ? '<p class="why">' + esc(st.why) + '</p>' : '') +
+      '<div class="body">' + st.body() + '</div>';
+    if (st.bind) st.bind();
+    var total = STEPS.length - 2, at = Math.max(0, Math.min(cur, total));
+    $('prog-text').textContent = cur === 0 ? 'About 10 minutes' : (cur === STEPS.length - 1 ? 'Done' : 'Question ' + cur + ' of ' + total);
+    $('prog-bar').style.width = (cur / (STEPS.length - 1) * 100) + '%';
+    $('back').hidden = cur === 0;
+    $('skip').hidden = !!st.noSkip;
+    $('next').textContent = st.next || (cur === STEPS.length - 2 ? 'See my vision' : 'Next');
+    $('peek').style.display = cur === STEPS.length - 1 ? 'none' : '';
+    document.querySelector('.stage').style.gridTemplateColumns = cur === STEPS.length - 1 ? '1fr' : '';
+    lastKey = ''; drawPeek();
+    var h = $('qh'); if (h) h.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    $('announce').textContent = cur === 0 ? '' : $('prog-text').textContent;
+  }
+  function go(d) {
+    if (cur === STEPS.length - 1 && d > 0) {
+      if (!window.confirm('Start over? This clears your answers on this device.')) return;
+      S = {}; save(); show(0); return;
+    }
+    show(cur + d);
+  }
+  $('next').addEventListener('click', function () { go(1); });
+  $('skip').addEventListener('click', function () { go(1); });
+  $('back').addEventListener('click', function () { go(-1); });
+  $('peek-btn').addEventListener('click', function () {
+    var open = $('peek').classList.toggle('open'); this.setAttribute('aria-expanded', open);
+  });
+  show(cur);
+})();
+</script>
+<!-- Iframe height sender for Kajabi / GitHub Pages embeds -->
+<script>
+(function () {
+  var id = 'medmasters-launch-studio-walkthrough';
+  function send() {
+    var h = Math.ceil(document.body.getBoundingClientRect().bottom + window.pageYOffset);
+    try { window.parent.postMessage({ id: id, type: 'iframe-height', height: h }, '*'); } catch (e) {}
+  }
+  if ('ResizeObserver' in window) { new ResizeObserver(send).observe(document.body); }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+  if (window.self !== window.top) {
+    var LS = 'https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative';
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="../"]'), function (a) { a.setAttribute('href', LS); });
+  }
+})();
+</script>
+</body>
+</html>

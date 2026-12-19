@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../ls-favicon-32.png">
+<link rel="apple-touch-icon" href="../ls-favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backward Design Launch Plan | Launch Studio by MedMasters</title>
+<meta name="description" content="A short guided walkthrough that plans your launch backward from the sale, then shows your launch plan on one page you can save.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ch:#1B1B1D;--ch2:#26262A;--ox:#8B3A2E;--ox-dk:#6F2D23;--champ:#D9BC82;--white:#FAFAF9;--soft:#CFCFD3;--grey:#4A4A4F;--line:#E5E5E7;--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ch);color:var(--white);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;min-height:100vh}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;color:var(--ch);padding:10px 16px;text-decoration:none;z-index:9}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--champ);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;cursor:pointer}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(20px,4vw,48px)}
+.mark{text-decoration:none;color:var(--white);line-height:1}
+.mark b{display:block;font:600 18px var(--serif);letter-spacing:.3em;text-transform:uppercase}
+.mark span{display:block;font:700 9px var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--champ);margin-top:5px}
+.prog{flex:1;max-width:420px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--soft)}
+.prog .bar{flex:1;height:4px;background:#3A3A3F;border-radius:2px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--champ);transition:width .35s ease}
+/* layout */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,4vw,56px);max-width:1200px;margin:0 auto;padding:clamp(16px,4vw,48px) clamp(20px,4vw,48px) 120px}
+.q{min-height:60vh}
+.q .kick{margin:0 0 14px;font:700 12px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--champ)}
+.q .kick b{font-weight:300;font-size:15px;letter-spacing:0;margin-right:8px}
+.q h1,.q h2{margin:0;font:800 clamp(30px,4.4vw,50px)/1.08 var(--f);letter-spacing:-.02em;outline:none}
+.q h1 .s,.q h2 .s{display:block;font-weight:300;color:var(--champ)}
+.q .help{margin:16px 0 0;max-width:58ch;color:var(--soft);font-size:18px}
+.q .why{margin:18px 0 0;max-width:58ch;color:var(--soft);font-size:15px;padding-left:14px;border-left:3px solid var(--ox)}
+.body{margin-top:32px}
+/* choice cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;border:0;padding:0;margin:0}
+.cards legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card{position:relative;display:flex;gap:14px;align-items:flex-start;padding:18px;border:1.5px solid #4A4A50;border-radius:8px;background:var(--ch2);cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.card:hover{border-color:var(--champ);transform:translateY(-2px)}
+.card input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--champ);border-radius:50%;display:grid;place-content:center;background:transparent;cursor:pointer}
+.card input::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg);opacity:0}
+.card input:checked{background:var(--ox);border-color:var(--ox)}
+.card input:checked::after{opacity:1}
+.card:has(input:checked){border-color:var(--ox);background:#3A2220}
+.card input:focus-visible{outline:3px solid var(--champ);outline-offset:3px}
+.card b{display:block;font-size:17px}
+.card small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid #4A4A50;border-radius:6px;background:var(--ch2);color:var(--white);font-size:15px}
+.chip:hover{border-color:var(--champ)}
+.chip[aria-pressed="true"]{background:var(--ox);border-color:var(--ox)}
+.chip .x{font-weight:300;font-size:18px;line-height:1}
+.sub-l{display:block;margin:26px 0 10px;font-weight:700;font-size:15px;color:var(--white)}
+/* text inputs */
+.line{width:100%;max-width:680px;background:transparent;border:0;border-bottom:2px solid #5A5A60;color:var(--white);font:400 clamp(20px,2.4vw,26px)/1.4 var(--f);padding:8px 2px}
+.line::placeholder{color:#8E8E94}
+.line:focus{outline:none;border-color:var(--champ)}
+.line:focus-visible{outline:2px solid var(--champ);outline-offset:6px}
+textarea.line{resize:none;min-height:96px}
+.addrow{display:flex;gap:10px;max-width:680px;margin-top:4px}
+.addrow .line{font-size:20px}
+.mini{min-height:44px;padding:0 18px;border:1.5px solid var(--champ);border-radius:6px;background:transparent;color:var(--white);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.dream{margin:12px 0 0;color:var(--champ);font-size:15px;font-weight:600}
+.mini:hover{background:rgba(217,188,130,.12)}
+.label{display:block;margin:0 0 6px;font-weight:700;font-size:15px}
+/* number visual */
+.money{font:800 clamp(48px,7vw,84px)/1 var(--f);letter-spacing:-.03em}
+.money small{font:300 22px var(--f);color:var(--soft);letter-spacing:0}
+.tag{display:inline-block;margin:0 0 14px;padding:6px 12px;background:var(--ox);color:#fff;font:700 12px var(--f);letter-spacing:.2em;text-transform:uppercase;border-radius:3px}
+.range{width:100%;max-width:560px;accent-color:var(--ox);height:32px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.way{padding:22px;border:1.5px solid #4A4A50;border-radius:8px;background:var(--ch2)}
+.way h3{margin:0 0 4px;font-size:16px}
+.way .big{font:800 40px/1.1 var(--f);color:var(--champ)}
+.way .big small{font:400 15px var(--f);color:var(--soft)}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:16px 0 8px;max-width:330px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--ox)}
+.dots i.o{background:#3A3A3F}
+.way .note{font-size:13px;color:var(--soft);margin:0}
+.price-row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.price-row input[type=number]{width:110px;background:transparent;border:0;border-bottom:2px solid #5A5A60;color:var(--white);font:700 20px var(--f);padding:4px 2px}
+.price-row input:focus{outline:none;border-color:var(--champ)}
+.price-row input:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+/* sentence builder */
+.sentence{font:300 clamp(24px,3vw,36px)/1.6 var(--f);max-width:820px}
+.sentence input{font:700 inherit;font-size:inherit;color:var(--champ);background:transparent;border:0;border-bottom:2px dashed var(--champ);padding:0 4px;width:auto;min-width:6ch;max-width:100%}
+.sentence input::placeholder{color:#8E8E94;font-weight:300}
+.sentence input:focus{outline:none;border-bottom-style:solid}
+.sentence input:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(27,27,29,.96);border-top:1px solid #333338;padding:14px clamp(20px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:1.5px solid var(--ox);background:var(--ox);color:#fff;border-radius:4px;text-decoration:none;font:700 13px var(--f);letter-spacing:.18em;text-transform:uppercase}
+.btn:hover{background:var(--ox-dk);border-color:var(--ox-dk)}
+.btn.ghost{background:transparent;border-color:#5A5A60;color:var(--white)}
+.btn.ghost:hover{border-color:var(--champ)}
+.btn[hidden]{display:none}
+.skipq{background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:14px;min-height:44px;padding:0 8px}
+/* live vision panel */
+.peek{position:sticky;top:24px;align-self:start;background:#fff;color:var(--ch);border-radius:8px;box-shadow:0 8px 16px rgba(0,0,0,.25);overflow:hidden;font-size:13px;line-height:1.45}
+.peek .ph{background:var(--ox);color:#fff;padding:14px 18px;font:700 11px var(--f);letter-spacing:.2em;text-transform:uppercase}
+.peek .pb{padding:6px 18px 14px}
+.pi{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:28px 1fr;gap:8px}
+.pi:last-child{border-bottom:0}
+.pi .n{font:300 18px/1 var(--f);color:var(--ox)}
+.pi .k{font-weight:700;font-size:12px}
+.pi .v{color:var(--grey)}
+.pi .v.e{color:#8A8A90}
+.pi.fresh{animation:glow 1.2s ease}
+@keyframes glow{0%{background:rgba(217,188,130,.45)}100%{background:transparent}}
+.peek-toggle{display:none}
+/* reveal */
+.reveal-tools{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 30px}
+.vision{background:#fff;max-width:816px;color:var(--ch);font-size:13.5px;line-height:1.5;box-shadow:0 16px 40px rgba(0,0,0,.35);border-radius:4px;overflow:hidden;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.v-head{background:var(--ch);color:var(--white);padding:40px 48px 36px;border-bottom:4px solid var(--ox)}
+.v-mark{margin:0;font:600 14px var(--serif);letter-spacing:.32em;text-transform:uppercase}
+.v-mark span{display:block;font:700 8px var(--f);letter-spacing:.3em;color:var(--champ);margin-top:4px}
+.v-eye{margin:28px 0 8px;font:700 10px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.v-h{margin:0;font:800 38px/1.05 var(--f);letter-spacing:-.02em}
+.v-h span{display:block;font-weight:300;color:var(--champ)}
+.v-quote{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--ox);font:300 21px/1.4 var(--f)}
+.v-body{padding:24px 48px 30px}
+.v-sec{padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.v-sec:last-child{border-bottom:0}
+.v-lab{margin:0 0 8px;font:700 10px var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--ox)}
+.v-lab b{font:300 22px/1 var(--f);letter-spacing:-.02em;margin-right:10px;vertical-align:-3px}
+.v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.v-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v-grid + .v-grid,.v-tags + .v-grid{margin-top:12px}
+.v-k{margin:0;font:700 12px var(--f)}
+.v-v{margin:2px 0 0;color:var(--grey);white-space:pre-wrap;overflow-wrap:anywhere}
+.v-e{color:#8A8A90}
+.v-big{margin:0;font:800 40px/1 var(--f);letter-spacing:-.03em}
+.v-big small{font:300 18px var(--f);color:var(--grey);letter-spacing:0}
+.v-note{margin:8px 0 0;font-size:11px;color:var(--grey)}
+.v-tags{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none}
+.v-tags li{display:flex;align-items:center;gap:7px;font-weight:600}
+.v-tags li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ox);flex:none}
+.v-dots{display:grid;grid-template-columns:repeat(20,8px);gap:3px;margin:8px 0 4px}
+.v-dots i{width:8px;height:8px;border-radius:50%;background:var(--ox)}
+.v-foot{display:flex;justify-content:space-between;gap:20px;padding:16px 48px;background:var(--ch);color:var(--soft);font-size:11px}
+.v-foot b{color:var(--champ)}
+.next6{margin-top:40px;max-width:816px;padding:28px;border:1.5px solid var(--champ);border-radius:8px}
+.next6 h2{margin:0 0 6px;font:800 26px/1.2 var(--f)}
+.next6 h2 .s{font-weight:300;color:var(--champ)}
+.next6 p{margin:0 0 18px;color:var(--soft)}
+.fine{margin-top:28px;font-size:13px;color:var(--soft);max-width:816px}
+.fine a{color:var(--champ)}
+
+/* assessment */
+.check{margin-top:28px;page-break-before:always;break-before:page}
+.ring-row{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center}
+.ring{position:relative;width:140px;height:140px}
+.ring svg{width:140px;height:140px;transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 36px/1 var(--f)}
+.ring .rv small{display:block;font:600 10px var(--f);letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-top:4px}
+.tier{margin:0;font:800 22px/1.2 var(--f)}
+.tier span{font-weight:300;color:var(--ox)}
+.bars{list-style:none;margin:16px 0 0;padding:0}
+.bars li{display:grid;grid-template-columns:150px 1fr 40px;gap:12px;align-items:center;padding:5px 0;font-size:12.5px}
+.bars .track{height:12px;background:#EDEDEF;border-radius:6px;overflow:hidden}
+.bars .fill{display:block;height:100%;border-radius:6px;background:var(--ox)}
+.bars .fill.hi{background:var(--ch)}
+.bars b{text-align:right}
+.ladder{list-style:none;margin:0;padding:0;counter-reset:r}
+.ladder li{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:baseline;padding:9px 14px;border-left:3px solid #D5D5D9;margin-left:8px}
+.ladder li.yes{border-left-color:var(--ox);background:#F6EEEC}
+.ladder .lk{font:700 11px var(--f);letter-spacing:.16em;text-transform:uppercase;color:#4A4A4F}
+.ladder li.yes .lk{color:var(--ox)}
+.ladder .lv{font-weight:600}
+@media (max-width:600px){.ladder li{grid-template-columns:1fr}}
+.flip{background:var(--ch);color:var(--white);border-radius:6px;padding:22px 24px;margin:4px 0}
+.flip .fk{margin:0 0 6px;font:700 10px var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--champ)}
+.flip p{margin:0;font:300 19px/1.45 var(--f)}
+.flip p b{font-weight:800;color:var(--champ)}
+.flip .weeks{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.flip .wk{flex:1;min-width:110px;background:#2C2C31;border-radius:4px;padding:10px 12px;font-size:12px;color:var(--soft)}
+.flip .wk b{display:block;font:800 22px/1.1 var(--f);color:#fff}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sg h4{margin:0 0 8px;font:700 10px var(--f);letter-spacing:.22em;text-transform:uppercase}
+.sg ul{margin:0;padding:0;list-style:none}
+.sg li{padding:8px 0;border-bottom:1px solid var(--line)}
+.sg li:last-child{border-bottom:0}
+.sg li b{display:block;font-size:13px}
+.sg li span{color:var(--grey)}
+.gap{padding:12px 0;border-bottom:1px solid var(--line)}
+.gap:last-child{border-bottom:0}
+.gap h5{margin:0 0 4px;font:700 13.5px var(--f)}
+.gap h5 span{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:3px;background:var(--ox);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;vertical-align:1px}
+.gap ol{margin:4px 0 0;padding-left:20px;color:var(--grey)}
+.gap li{margin:3px 0}
+.cmp li{grid-template-columns:200px 1fr 40px}
+.cmp .cur .fill{background:var(--ox)}
+.cmp .old .fill{background:#8A8A90}
+.offer{margin-top:40px;max-width:816px;padding:32px;border-radius:8px;background:var(--ox);color:#fff}
+.q .offer h2{margin:0 0 8px;font:800 28px/1.15 var(--f)}
+.q .offer h2 .s{display:block;font-weight:300;color:#fff}
+.q .v-h{margin:0;font:800 38px/1.05 var(--f);letter-spacing:-.02em}
+.q .v-h span{display:block;font-weight:300;color:var(--champ)}
+.offer p{margin:0 0 18px;max-width:60ch}
+.offer .btn{background:#fff;color:var(--ox);border-color:#fff}
+.offer .btn:hover{background:#F2E9E7}
+.offer .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.offer :focus-visible{outline-color:#fff}
+.offer .row{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:600px){.ring-row,.sg{grid-template-columns:1fr}.bars li,.cmp li{grid-template-columns:1fr 1fr 34px}}
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr}
+  .peek{position:fixed;left:12px;right:12px;bottom:84px;top:auto;max-height:55vh;overflow:auto;z-index:6;display:none}
+  .peek.open{display:block}
+  .peek-toggle{display:inline-flex}
+}
+@media (max-width:600px){.ways{grid-template-columns:1fr}.v-grid,.v-grid.two{grid-template-columns:1fr}.v-head,.v-body,.v-foot{padding-left:22px;padding-right:22px}.nav .btn{padding:0 16px}.prog span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{size:letter;margin:.4in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;zoom:.82}
+  .top,.nav,.peek,.reveal-tools,.next6,.offer,.fine,.q > .kick,.q > h1,.q > h2,.q > .help,.skip{display:none!important}
+  .stage{display:block;padding:0}
+  .q{min-height:0}
+  .body{margin:0}
+  .vision{box-shadow:none;max-width:none;animation:none;border-radius:0}
+  .check{margin-top:0;zoom:.78}
+  .check .v-sec{padding:10px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#q" target="_top">Skip to the question</a>
+<div class="top">
+  <a class="mark" href="../" target="_top" aria-label="Launch Studio by MedMasters home"><b>Launch Studio</b><span>by MedMasters</span></a>
+  <div class="prog" aria-hidden="true"><span id="prog-text"></span><div class="bar"><i id="prog-bar"></i></div></div>
+</div>
+<main class="stage">
+  <section class="q" id="q" aria-live="polite" aria-atomic="false"></section>
+  <aside class="peek" id="peek" aria-labelledby="peek-h">
+    <div class="ph" id="peek-h">Your vision so far</div>
+    <div class="pb" id="peek-body"></div>
+  </aside>
+</main>
+<nav class="nav" aria-label="Walkthrough">
+  <button type="button" class="btn ghost" id="back">Back</button>
+  <span style="display:flex;gap:10px;align-items:center">
+    <button type="button" class="btn ghost peek-toggle" id="peek-btn" aria-expanded="false" aria-controls="peek">My vision</button>
+    <button type="button" class="skipq" id="skip">Skip for now</button>
+    <button type="button" class="btn" id="next">Next</button>
+  </span>
+</nav>
+<p class="sr" id="announce" aria-live="polite"></p>
+
+<script>
+(function () {
+  var KEY = 'ls-backward-design-launch-walkthrough';
+  var S = {};
+  try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function num(v) { var n = parseFloat(String(v || '').replace(/[$,\s]/g, '')); return isFinite(n) && n > 0 ? n : 0; }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function arr(k) { return Array.isArray(S[k]) ? S[k] : []; }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- reusable pieces ----------
+  function cards(name, opts, multi, legend) {
+    var sel = multi ? arr(name) : [S[name]];
+    return '<fieldset class="cards"><legend>' + esc(legend) + '</legend>' + opts.map(function (o, i) {
+      var val = typeof o === 'string' ? o : o[0], sm = typeof o === 'string' ? '' : o[1];
+      return '<label class="card"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + esc(val) + '"' + (sel.indexOf(val) > -1 ? ' checked' : '') + '><span><b>' + esc(val) + '</b>' + (sm ? '<small>' + esc(sm) + '</small>' : '') + '</span></label>';
+    }).join('') + '</fieldset>';
+  }
+  function bindCards(name, multi) {
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="' + name + '"]'), function (inp) {
+      inp.addEventListener('change', function () {
+        if (multi) S[name] = Array.prototype.filter.call(document.querySelectorAll('input[name="' + name + '"]'), function (x) { return x.checked; }).map(function (x) { return x.value; });
+        else S[name] = inp.value;
+        changed(name);
+      });
+    });
+  }
+  function tags(name, suggestions, placeholder, label) {
+    var cur = arr(name);
+    var extra = cur.filter(function (t) { return suggestions.indexOf(t) < 0; });
+    return '<p class="sub-l" id="' + name + '-l">' + esc(label) + '</p><ul class="chips" aria-labelledby="' + name + '-l">' +
+      suggestions.concat(extra).map(function (t) { return '<li><button type="button" class="chip" data-tag="' + esc(t) + '" aria-pressed="' + (cur.indexOf(t) > -1) + '">' + esc(t) + '</button></li>'; }).join('') +
+      '</ul><label class="sub-l" for="' + name + '-add">Add your own</label><div class="addrow"><input class="line" id="' + name + '-add" type="text" autocomplete="off" placeholder="' + esc(placeholder) + '"><button type="button" class="mini" id="' + name + '-addb">Add</button></div><p class="dream">No idea is too big or too silly. Dream big and see what it looks like.</p>';
+  }
+  function bindTags(name) {
+    function wire(b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-tag'), cur = arr(name).slice(), i = cur.indexOf(t);
+        if (i > -1) cur.splice(i, 1); else cur.push(t);
+        S[name] = cur; b.setAttribute('aria-pressed', i < 0); changed(name);
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-tag]'), wire);
+    function add() {
+      var inp = $(name + '-add'), t = inp.value.trim(); if (!t) return;
+      var cur = arr(name).slice(); if (cur.indexOf(t) < 0) cur.push(t); S[name] = cur; inp.value = '';
+      var li = document.createElement('li'); li.innerHTML = '<button type="button" class="chip" data-tag="' + esc(t) + '" aria-pressed="true">' + esc(t) + '</button>';
+      document.querySelector('.chips').appendChild(li); wire(li.firstChild); changed(name);
+      $('announce').textContent = t + ' added.';
+    }
+    $(name + '-addb').addEventListener('click', add);
+    $(name + '-add').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  }
+  function text(name, label, placeholder, area) {
+    var v = esc(S[name] || '');
+    return '<label class="label" for="f-' + name + '">' + esc(label) + '</label>' + (area
+      ? '<textarea class="line" id="f-' + name + '" rows="3" placeholder="' + esc(placeholder) + '">' + v + '</textarea>'
+      : '<input class="line" id="f-' + name + '" type="text" autocomplete="off" placeholder="' + esc(placeholder) + '" value="' + v + '">');
+  }
+  function bindText(name) {
+    var el = $('f-' + name); if (!el) return;
+    el.addEventListener('input', function () { S[name] = el.value; changed(name); });
+    if (el.tagName === 'INPUT') el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(1); } });
+  }
+  function dots(n) {
+    if (!n) return '';
+    var per = n > 60 ? Math.ceil(n / 60) : 1, shown = Math.ceil(n / per), h = '';
+    for (var i = 0; i < 60; i++) h += '<i' + (i < shown ? '' : ' class="o"') + '></i>';
+    return '<div class="dots" aria-hidden="true">' + h + '</div><p class="note">' + (per > 1 ? 'Each dot is about ' + per + ' customers.' : 'Each dot is one customer.') + '</p>';
+  }
+
+
+  // ---------- the steps ----------
+  var WEEKS = 13; // about 90 days
+  function target() { return num(S.target) || 10; }
+  function rate() { return num(S.rate) || 1; }
+  function reach() { return Math.ceil(target() * 10 / rate()); }
+  function perWeek() { return Math.ceil(reach() / WEEKS); }
+  var STEPS = [
+    { id: 'intro', kick: '', h: ['You tested your idea.', 'Now plan the launch.'],
+      help: 'You\'ll plan it the same way: start with what success looks like, then work backward to the first place a customer meets you. It takes about 10 minutes. Your answers stay on this device.',
+      body: function () { return '<p class="help" style="margin-top:0">At the end you\'ll see your whole launch on one page, with what\'s strong, what to fix and what to do this week.</p>'; }, next: 'Let\'s start', noSkip: true },
+    { id: 'finish', step: '01', kick: 'Set the finish line', h: ['Picture 90 days', 'after you launch.'],
+      help: 'What would make you say it worked?',
+      why: 'When you know what success looks like, you can tell which launch tasks matter and which can wait.',
+      body: function () { return text('fLooks', 'Launch success looks like', 'Example: My first 10 clients booked and paid', true) + '<p class="sub-l">When do you want to launch?</p>' + cards('fWhen', ['In 30 days', 'In 60 days', 'In 90 days', 'Later this year'], false, 'Launch timing'); },
+      bind: function () { bindText('fLooks'); bindCards('fWhen'); } },
+    { id: 'target', step: '01', kick: 'Set the finish line', h: ['How many', 'in the first 90 days?'],
+      help: 'Pick what you are counting, then set a number.',
+      body: function () {
+        var t = target();
+        return cards('unit', [['Sales', 'Products or orders'], ['Clients', 'People you work with'], ['Bookings', 'Appointments or sessions']], false, 'What you are counting') +
+          '<p class="tag" style="margin-top:26px">Example only</p><p class="money" id="t-out">' + t + ' <small>' + esc((S.unit || 'sales').toLowerCase()) + '</small></p>' +
+          '<label class="sr" for="tgt">Target number</label><input class="range" type="range" id="tgt" min="1" max="200" step="1" value="' + t + '">' +
+          '<ul class="chips" style="margin-top:16px" aria-label="Quick picks">' + [5, 10, 25, 50].map(function (v) { return '<li><button type="button" class="chip" data-t="' + v + '">' + v + '</button></li>'; }).join('') + '</ul>';
+      },
+      bind: function () {
+        if (!S.target) { S.target = 10; changed('target'); }
+        bindCards('unit');
+        function set(v) { S.target = v; $('tgt').value = v; $('t-out').innerHTML = v + ' <small>' + esc((S.unit || 'sales').toLowerCase()) + '</small>'; $('tgt').setAttribute('aria-valuetext', v + ' ' + (S.unit || 'sales').toLowerCase()); changed('target'); }
+        $('tgt').addEventListener('input', function () { set(+this.value); });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (b) { b.addEventListener('click', function () { set(+b.getAttribute('data-t')); }); });
+        Array.prototype.forEach.call(document.querySelectorAll('input[name="unit"]'), function (r) { r.addEventListener('change', function () { set(target()); }); });
+      } },
+    { id: 'rate', step: '02', kick: 'Work the numbers backward', h: ['Out of every 10 people', 'who hear about it...'],
+      help: '...how many might buy? If you have no idea, start with 1. Change it once you see real numbers.',
+      why: 'A rough number tells you how many people you need to reach, so you can plan your time and outreach.',
+      body: function () {
+        var r = rate();
+        return '<p class="tag">Planning guess only</p><p class="money" id="r-out">' + r + ' <small>out of 10</small></p>' +
+          '<label class="sr" for="rt">How many out of 10 might buy</label><input class="range" type="range" id="rt" min="1" max="5" step="1" value="' + r + '">' +
+          '<div class="way" style="margin-top:22px"><p class="note" style="margin:0">To get ' + target() + ' ' + esc((S.unit || 'sales').toLowerCase()) + ', about this many people need to hear your offer:</p><p class="big" id="r-n">' + reach() + ' <small>people in 90 days</small></p><p class="note" id="r-w">That\'s about ' + perWeek() + ' people a week.</p><div id="r-d">' + dots(reach()) + '</div></div>' +
+          '<p class="help" style="font-size:14px">This is a planning guess, not a prediction of sales.</p>';
+      },
+      bind: function () {
+        if (!S.rate) { S.rate = 1; changed('rate'); }
+        $('rt').addEventListener('input', function () {
+          S.rate = +this.value; $('r-out').innerHTML = S.rate + ' <small>out of 10</small>'; this.setAttribute('aria-valuetext', S.rate + ' out of 10');
+          $('r-n').innerHTML = reach() + ' <small>people in 90 days</small>'; $('r-w').textContent = 'That\'s about ' + perWeek() + ' people a week.'; $('r-d').innerHTML = dots(reach()); changed('rate');
+        });
+      } },
+    { id: 'offer', step: '03', kick: 'Shape the offer', h: ['Who is it for,', 'and what problem goes away?'],
+      why: 'People buy the change they want, not the list of things you will do. Write it from their side.',
+      body: function () { return text('oWho', 'Who it is for', 'Example: Nursing students in their first year') + '<div style="margin-top:26px">' + text('oProblem', 'The problem it solves', 'Example: They feel lost before their first exam') + '</div><div style="margin-top:26px">' + text('oAfter', 'What their life looks like after', 'Example: They walk into exams knowing what to study') + '</div>'; },
+      bind: function () { bindText('oWho'); bindText('oProblem'); bindText('oAfter'); } },
+    { id: 'offer2', step: '03', kick: 'Shape the offer', h: ['What do they get,', 'and why now?'],
+      body: function () { return text('oIncluded', 'What is included', 'Example: 4 weekly sessions and a study plan') + '<div style="margin-top:26px">' + text('oPrice', 'Price', 'Example: $120') + '</div>' +
+        '<p class="sub-l">Why would someone say yes now instead of later?</p>' + cards('oNow', [['A launch price', 'Lower for the first group'], ['Limited spots', 'Only so many I can take'], ['An early bonus', 'Something extra for the first buyers'], ['A deadline that matters to them', 'Like an exam, a season or a holiday']], false, 'Reason to say yes now'); },
+      bind: function () { bindText('oIncluded'); bindText('oPrice'); bindCards('oNow'); } },
+    { id: 'path1', step: '04', kick: 'Map the path to yes', h: ['Start with the sale.', 'How do they say yes?'],
+      why: 'Starting from the sale keeps every step pointed at it. Nothing gets built that the path doesn\'t use.',
+      body: function () { return '<p class="sub-l" style="margin-top:0">The yes: how they pay or book</p>' + cards('rYes', ['Online checkout', 'A booking link', 'An invoice', 'In person'], false, 'How they pay or book') +
+        '<p class="sub-l">Right before that, the decision: what do they see or do?</p>' + cards('rDecide', ['A sales page', 'A short call', 'A free sample', 'A demo or tour'], false, 'Before buying'); },
+      bind: function () { bindCards('rYes'); bindCards('rDecide'); } },
+    { id: 'path2', step: '04', kick: 'Map the path to yes', h: ['Keep going', 'backward.'],
+      help: 'Each answer is what has to happen right before the one after it.',
+      body: function () { return '<p class="sub-l" style="margin-top:0">Right before the decision, the trust builder: how do they get to know you?</p>' + cards('rTrust', ['Emails', 'Reviews', 'Before and after photos', 'A short video'], false, 'Trust builder') +
+        '<p class="sub-l">Right before that, the first step: a free or low-cost start</p>' + cards('rFirst', ['A free checklist or guide', 'A mini session', 'A sample', 'A free quiz or walkthrough'], false, 'First step'); },
+      bind: function () { bindCards('rTrust'); bindCards('rFirst'); } },
+    { id: 'find', step: '04', kick: 'Map the path to yes', h: ['Where do', 'they find you?'],
+      help: 'Pick the places your people already spend time. Fewer is better: two places done well beat six done halfway.',
+      body: function () { return tags('rFind', ['Facebook groups', 'Instagram', 'Word of mouth', 'Local events', 'Google search', 'LinkedIn', 'TikTok', 'Their school or workplace', 'An email list I already have'], 'Another place', 'Tap to choose'); },
+      bind: function () { bindTags('rFind'); } },
+    { id: 'prove', step: '05', kick: 'Prove it before you build it', h: ['Run a small version', 'of the path first.'],
+      why: 'A small version shows you where people drop off before you pay to build the whole thing.',
+      body: function () { return cards('pTest', [['Walk 10 people through it', 'By message, call or in person'], ['Share it with one group', 'A group you already belong to'], ['A small paid ad test', 'A tiny budget for a week or two'], ['A one-weekend launch', 'Open it up for two days']], false, 'My test') +
+        '<p class="sub-l">It passes if</p>' + cards('pPass', ['1 sale or booking', '3 sales or bookings', '10 people take the free first step'], false, 'It passes if') +
+        '<div style="margin-top:26px">' + text('pDates', 'I will run it', 'Example: March 1 to March 14') + '</div>'; },
+      bind: function () { bindCards('pTest'); bindCards('pPass'); bindText('pDates'); } },
+    { id: 'build', step: '06', kick: 'Make the build list', h: ['What does your path', 'actually need?'],
+      help: 'Tap only what your path uses. Everything else can wait.',
+      body: function () { return cards('bNeeds', ['A homepage', 'A booking or order page', 'A way to take payment', 'An email list and a welcome email', 'A free first step', 'Social media profiles', 'An app or custom tool'], true, 'What the launch needs'); },
+      bind: function () { bindCards('bNeeds', true); } },
+    { id: 'week', step: '06', kick: 'Make the build list', h: ['What will you do', 'this week?'],
+      help: 'Three small things. Small enough that you will actually do them.',
+      body: function () { return text('w1', '1.', 'Example: Message 5 people from my group') + '<div style="margin-top:20px">' + text('w2', '2.', 'Example: Write my offer in 3 sentences') + '</div><div style="margin-top:20px">' + text('w3', '3.', 'Example: Pick my launch date') + '</div>'; },
+      bind: function () { bindText('w1'); bindText('w2'); bindText('w3'); } },
+    { id: 'reveal', kick: 'Your launch plan', h: ['Here is your launch,', 'planned from the sale.'], noSkip: true, next: 'Start over',
+      body: function () { return '<div class="reveal-tools"><button type="button" class="btn" id="pdf">Save as PDF</button><button type="button" class="btn ghost" id="edit">Change my answers</button></div>' + vision() + assessment() +
+        '<section class="offer" aria-labelledby="n6"><h2 id="n6">Ready to build? <span class="s">Bring this plan to Launch Studio.</span></h2><p>' + buildPitch() + '</p><div class="row"><a class="btn" href="https://www.medmasterscollaborative.com/gift#mockup" target="_blank" rel="noopener">Get my free mockup</a><a class="btn ghost" href="https://calendly.com/medmasterslaunchstudio/30min" target="_blank" rel="noopener">Book a free call</a><a class="btn ghost" href="../" target="_top">See Launch Studio</a></div></section>' +
+        '<p class="fine">Want it on paper? <a href="backward-design-launch-plan.pdf" target="_top">Download the printable version</a>. Numbers here are planning guesses. They are not a promise of sales, income or results.</p>'; },
+      bind: function () {
+        $('pdf').addEventListener('click', function () { var t = document.title; document.title = 'My Launch Plan'; window.print(); setTimeout(function () { document.title = t; }, 500); });
+        $('edit').addEventListener('click', function () { show(1); });
+      } }
+  ];
+  var LS_BUILDS = ['A homepage', 'A booking or order page', 'A way to take payment', 'An email list and a welcome email', 'A free first step', 'An app or custom tool'];
+  function buildPitch() {
+    var mine = arr('bNeeds').filter(function (x) { return LS_BUILDS.indexOf(x) > -1; });
+    if (mine.length) return 'Launch Studio can build ' + (mine.length > 1 ? mine.slice(0, -1).map(lc).join(', ') + ' and ' + lc(mine[mine.length - 1]) : lc(mine[0])) + ' from your list, around the path you just mapped, while you focus on reaching people. Start with a free homepage mockup, or talk it through on a free call.';
+    return 'Launch Studio builds the site, the booking page or the tool, around the path you just mapped. Start with a free homepage mockup, or talk it through on a free call.';
+  }
+  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+
+  // ---------- vision page ----------
+  function kv(k, v) { return '<div><p class="v-k">' + esc(k) + '</p><p class="v-v' + (v ? '' : ' v-e') + '">' + (v ? esc(v) : 'Not answered yet') + '</p></div>'; }
+  function tagList(a) { return a.length ? '<ul class="v-tags">' + a.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '<p class="v-v v-e">Not answered yet</p>'; }
+  function vsec(n, t, b) { return '<section class="v-sec"><h3 class="v-lab">' + (n ? '<b aria-hidden="true">' + n + '</b>' : '') + esc(t) + '</h3>' + b + '</section>'; }
+  function funnel() {
+    var rows = [['Hear about it', reach()], ['Buy or book', target()]];
+    var max = rows[0][1];
+    return '<ul class="bars funnel" aria-label="Planning funnel">' + rows.map(function (r) { return '<li><span>' + r[0] + '</span><span class="track" aria-hidden="true"><span class="fill hi" style="width:' + Math.max(4, r[1] / max * 100) + '%"></span></span><b>' + r[1] + '</b></li>'; }).join('') + '</ul>';
+  }
+  function ladder() {
+    var rungs = [['Where they find you', arr('rFind').join(', ')], ['First step', S.rFirst], ['Trust builder', S.rTrust], ['The decision', S.rDecide], ['The yes', S.rYes]];
+    return '<ol class="ladder">' + rungs.map(function (r, i) { return '<li' + (i === 4 ? ' class="yes"' : '') + '><span class="lk">' + r[0] + '</span><span class="lv' + (r[1] ? '' : ' v-e') + '">' + (r[1] ? esc(r[1]) : 'Not answered yet') + '</span></li>'; }).join('') + '</ol>';
+  }
+  function vision() {
+    var u = (S.unit || 'sales').toLowerCase();
+    return '<article class="vision" aria-labelledby="v-title"><header class="v-head"><p class="v-mark">Launch Studio<span>by MedMasters</span></p><p class="v-eye">Backward Design Launch Plan</p>' +
+      '<h2 class="v-h" id="v-title">My launch plan <span>Planned from the sale.</span></h2>' + (S.fLooks ? '<p class="v-quote">' + esc(S.fLooks) + '</p>' : '') + '</header><div class="v-body">' +
+      vsec('01', 'The finish line', '<div class="v-grid">' + kv('Launch', S.fWhen) + '<div><p class="v-k">Target in 90 days</p><p class="v-big">' + target() + ' <small>' + esc(u) + '</small></p></div>' + kv('Planning guess', rate() + ' out of 10 buy') + '</div>') +
+      vsec('02', 'The numbers, backward', funnel() + '<p class="v-note">About ' + perWeek() + ' people a week need to hear about it. Planning guesses only, not a prediction of sales.</p>') +
+      vsec('03', 'The offer', '<div class="v-grid">' + kv('For', S.oWho) + kv('Problem it solves', S.oProblem) + kv('Life after', S.oAfter) + '</div><div class="v-grid">' + kv('Included', S.oIncluded) + kv('Price', S.oPrice) + kv('Why now', S.oNow) + '</div>') +
+      vsec('04', 'The path to yes', ladder()) +
+      vsec('05', 'The small test', '<div class="v-grid">' + kv('Test', S.pTest) + kv('Passes if', S.pPass) + kv('Dates', S.pDates) + '</div>') +
+      vsec('06', 'Build list and this week', '<div class="v-grid two"><div><p class="v-k">Build only this</p>' + tagList(arr('bNeeds')) + '</div><div><p class="v-k">This week I will</p>' + tagList([S.w1, S.w2, S.w3].filter(function (x) { return (x || '').trim(); })) + '</div></div>') +
+      '</div><footer class="v-foot"><span><b>Prove it small, then build what the path uses.</b></span><span>medmasterscollaborative.com</span></footer></article>';
+  }
+
+  // ---------- assessment (scored only from their own answers) ----------
+  function filled(k) { return (S[k] || '').trim() ? 1 : 0; }
+  function scores() {
+    var pw = perWeek();
+    var finish = filled('fLooks') * 40 + (S.fWhen ? 30 : 0) + (S.target ? 30 : 0);
+    var numbers = (S.rate ? 50 : 0) + (S.rate ? (pw <= 25 ? 50 : pw <= 75 ? 35 : 15) : 0);
+    var offer = (filled('oWho') + filled('oProblem') + filled('oAfter') + filled('oPrice')) * 20 + (S.oNow ? 20 : 0);
+    var path = ((S.rYes ? 1 : 0) + (S.rDecide ? 1 : 0) + (S.rTrust ? 1 : 0) + (S.rFirst ? 1 : 0) + (arr('rFind').length ? 1 : 0)) * 20;
+    var proof = (S.pTest ? 35 : 0) + (S.pPass ? 35 : 0) + filled('pDates') * 30;
+    var weekN = filled('w1') + filled('w2') + filled('w3');
+    var build = (arr('bNeeds').length ? 40 : 0) + weekN * 20;
+    var d = [
+      { k: 'finish', name: 'A clear finish line', v: finish },
+      { k: 'numbers', name: 'Numbers you can reach', v: numbers },
+      { k: 'offer', name: 'An offer from their side', v: offer },
+      { k: 'path', name: 'A complete path to yes', v: path },
+      { k: 'proof', name: 'A test before the build', v: proof },
+      { k: 'build', name: 'A focused build list', v: build }
+    ];
+    var total = Math.round(d.reduce(function (s, x) { return s + Math.min(x.v, 100); }, 0) / d.length);
+    return { d: d, total: total, pw: pw };
+  }
+  var STRONG = {
+    finish: ['You know what success looks like', 'You have a date and a number, so you can tell what matters and what can wait.'],
+    numbers: ['Your numbers are within reach', 'The number of people you need to reach each week is something you can plan around.'],
+    offer: ['Your offer speaks to them', 'You wrote it from your customer\'s side: the problem, the change and the price.'],
+    path: ['Your path to yes is mapped', 'Every step points at the sale, so nothing gets built that the path doesn\'t use.'],
+    proof: ['You will prove it first', 'You have a small test, a pass line and dates, before any big spending.'],
+    build: ['Your build list is focused', 'You know what to build and what to do this week.']
+  };
+  function gapRecs(k, sc) {
+    switch (k) {
+      case 'finish': return ['Your finish line is blurry', ['Write one sentence: "In 90 days, it worked if..."', 'Pick a launch month, even a rough one, and put it on your calendar.']];
+      case 'numbers':
+        if (sc.pw > 25) return ['You need to reach a lot of people each week', ['Pick the two places your people spend the most time and focus there.', 'Ask every early buyer for one referral. Word of mouth lowers the number you have to reach.', 'Consider a higher-value offer so fewer buyers reach your target.']];
+        return ['Your numbers aren\'t set yet', ['Set a target for the first 90 days in step 01.', 'Start with a guess of 1 in 10 and correct it after your test.']];
+      case 'offer': return ['Your offer needs their words', ['Ask 3 people who have the problem to describe it. Use their words in your offer.', 'Finish the line "After this, you will..." That\'s your headline.', 'Give a real reason to say yes now: a launch price, limited spots or a deadline that matters to them.']];
+      case 'path': return ['Your path to yes has a gap', ['Fill in every step from the sale back to where they find you.', 'Make sure each step leads to the next one. A free first step should point to the decision.', 'Keep it to two places they find you, done well.']];
+      case 'proof': if (S.pTest && S.pPass && !(S.pDates || '').trim()) return ['Your test has no dates yet', ['Pick start and end dates in the next 30 days.', 'Tell one person your dates. It makes it real.']];
+        return ['Your test isn\'t set yet', ['Pick one small test from step 05.', 'Decide what counts as a pass before you start.', 'Put the test dates on your calendar today.']];
+      case 'build': return ['Your build list or this week is empty', ['Tap only what your path uses in step 06.', 'Write three small tasks for this week. Small enough to finish.']];
+    }
+  }
+  function assessment() {
+    var sc = scores(), d = sc.d.slice().sort(function (a, b) { return b.v - a.v; });
+    var tier = sc.total >= 80 ? ['Ready to launch small.', 'Run your test and watch what happens.'] : sc.total >= 50 ? ['Almost ready.', 'A couple of gaps to close first.'] : ['A good start.', 'Fill a few blanks and it comes into focus.'];
+    var C = 2 * Math.PI * 58, off = C * (1 - sc.total / 100);
+    var ring = '<div class="ring" role="img" aria-label="Launch readiness ' + sc.total + ' out of 100"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="58" fill="none" stroke="#EDEDEF" stroke-width="14"/><circle cx="70" cy="70" r="58" fill="none" stroke="#8B3A2E" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg><div class="rv">' + sc.total + '<small>of 100</small></div></div>';
+    var bars = '<ul class="bars" aria-label="Readiness by area">' + sc.d.map(function (x) { var v = Math.min(x.v, 100); return '<li><span>' + esc(x.name) + '</span><span class="track" aria-hidden="true"><span class="fill' + (v >= 70 ? ' hi' : '') + '" style="width:' + v + '%"></span></span><b>' + v + '</b></li>'; }).join('') + '</ul>';
+    var strong = d.filter(function (x) { return x.v >= 70; }).slice(0, 3); if (!strong.length) strong = d.slice(0, 1);
+    var gaps = d.filter(function (x) { return x.v < 100; }).reverse().slice(0, 3);
+    var groups = arr('rFind').length, per = groups ? Math.ceil(sc.pw / groups) : 0;
+    var flip = '<div class="flip"><p class="fk">Flip the switch</p><p>Your launch isn\'t one big moment. It\'s about <b>' + sc.pw + ' conversations a week</b> for 13 weeks.' +
+      (groups ? ' Spread across <b>' + groups + ' place' + (groups > 1 ? 's' : '') + '</b> your people already spend time, that\'s about <b>' + per + ' a week</b> in each.' : '') + ' That\'s a plan you can put on a calendar.</p>' +
+      '<div class="weeks" aria-hidden="true">' + [1, 4, 8, 13].map(function (w) { return '<div class="wk">Week ' + w + '<b>' + Math.min(sc.pw * w, reach()) + ' reached</b></div>'; }).join('') + '</div>' +
+      '<p style="font-size:11px;margin-top:12px;color:#CFCFD3">Example math from your own answers. Not a prediction of sales.</p></div>';
+    return '<article class="vision check" aria-labelledby="c-title"><header class="v-head"><p class="v-mark">Launch Studio<span>by MedMasters</span></p><p class="v-eye">Backward Design Launch Plan</p>' +
+      '<h2 class="v-h" id="c-title">My launch check-up <span>What\'s strong, and what to fix first.</span></h2></header><div class="v-body">' +
+      vsec('', 'Launch readiness', '<div class="ring-row">' + ring + '<div><p class="tier">' + tier[0] + ' <span>' + tier[1] + '</span></p>' + bars + '</div></div><p class="v-note">This score comes only from your answers. It shows how ready your plan is, not whether the launch will succeed.</p>') +
+      vsec('', 'The part that makes it possible', flip) +
+      vsec('', 'Strong points and gaps', '<div class="sg"><div><h4 style="color:var(--ch)">Strong points</h4><ul>' + strong.map(function (x) { var s = STRONG[x.k]; return '<li><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ul></div>' +
+        '<div><h4 style="color:var(--ox)">Fix first</h4>' + (gaps.length ? gaps.map(function (x) { var g = gapRecs(x.k, sc); return '<div class="gap"><h5><span>Gap</span>' + esc(g[0]) + '</h5><ol>' + g[1].map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol></div>'; }).join('') : '<p class="v-v">No big gaps. Run your test and see what real people do.</p>') + '</div></div>') +
+      '</div><footer class="v-foot"><span><b>Every gap is something a small test can answer.</b></span><span>medmasterscollaborative.com</span></footer></article>';
+  }
+
+  // ---------- live panel ----------
+  var PEEK = [
+    ['01', 'Success looks like', function () { return [S.fLooks, S.fWhen].filter(Boolean).join(', '); }, 'fLooks'],
+    ['01', 'Target', function () { return S.target ? target() + ' ' + (S.unit || 'sales').toLowerCase() + ' in 90 days' : ''; }, 'target'],
+    ['02', 'People to reach', function () { return S.rate ? reach() + ' (about ' + perWeek() + ' a week)' : ''; }, 'rate'],
+    ['03', 'The offer', function () { return [S.oWho && 'for ' + S.oWho, S.oPrice].filter(Boolean).join(', '); }, 'oWho'],
+    ['04', 'Path to yes', function () { return [arr('rFind').join(' / '), S.rFirst, S.rTrust, S.rDecide, S.rYes].filter(Boolean).join(' > '); }, 'rYes'],
+    ['05', 'My test', function () { return [S.pTest, S.pPass && 'pass = ' + S.pPass].filter(Boolean).join(', '); }, 'pTest'],
+    ['06', 'Build only', function () { return arr('bNeeds').join(', '); }, 'bNeeds']
+  ];
+  var lastKey = '';
+  function drawPeek() {
+    $('peek-body').innerHTML = PEEK.map(function (p) {
+      var v = p[2](); var fresh = lastKey && (p[3] === lastKey || (lastKey === 'asked' && p[3] === 'skills') || (['pWho','pNow','pPay'].indexOf(lastKey) > -1 && false));
+      return '<div class="pi' + (fresh ? ' fresh' : '') + '"><span class="n" aria-hidden="true">' + p[0] + '</span><div><div class="k">' + esc(p[1]) + '</div><div class="v' + (v ? '' : ' e') + '">' + (v ? esc(v) : '...') + '</div></div></div>';
+    }).join('');
+  }
+  var peekTimer;
+  function changed(k) { lastKey = k; save(); clearTimeout(peekTimer); peekTimer = setTimeout(drawPeek, 150); }
+
+  // ---------- navigation ----------
+  var cur = Math.min(+(S._step || 0), STEPS.length - 1);
+  function show(i) {
+    cur = Math.max(0, Math.min(i, STEPS.length - 1)); S._step = cur; save();
+    var st = STEPS[cur], q = $('q');
+    var headTag = cur === 0 ? 'h1' : 'h2';
+    q.innerHTML = (st.kick ? '<p class="kick">' + (st.step ? '<b>' + st.step + '</b>' : '') + esc(st.kick) + '</p>' : '') +
+      '<' + headTag + ' id="qh" tabindex="-1">' + esc(st.h[0]) + ' <span class="s">' + esc(st.h[1]) + '</span></' + headTag + '>' +
+      (st.help ? '<p class="help">' + esc(st.help) + '</p>' : '') + (st.why ? '<p class="why">' + esc(st.why) + '</p>' : '') +
+      '<div class="body">' + st.body() + '</div>';
+    if (st.bind) st.bind();
+    var total = STEPS.length - 2, at = Math.max(0, Math.min(cur, total));
+    $('prog-text').textContent = cur === 0 ? 'About 10 minutes' : (cur === STEPS.length - 1 ? 'Done' : 'Question ' + cur + ' of ' + total);
+    $('prog-bar').style.width = (cur / (STEPS.length - 1) * 100) + '%';
+    $('back').hidden = cur === 0;
+    $('skip').hidden = !!st.noSkip;
+    $('next').textContent = st.next || (cur === STEPS.length - 2 ? 'See my vision' : 'Next');
+    $('peek').style.display = cur === STEPS.length - 1 ? 'none' : '';
+    document.querySelector('.stage').style.gridTemplateColumns = cur === STEPS.length - 1 ? '1fr' : '';
+    lastKey = ''; drawPeek();
+    var h = $('qh'); if (h) h.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    $('announce').textContent = cur === 0 ? '' : $('prog-text').textContent;
+  }
+  function go(d) {
+    if (cur === STEPS.length - 1 && d > 0) {
+      if (!window.confirm('Start over? This clears your answers on this device.')) return;
+      S = {}; save(); show(0); return;
+    }
+    show(cur + d);
+  }
+  $('next').addEventListener('click', function () { go(1); });
+  $('skip').addEventListener('click', function () { go(1); });
+  $('back').addEventListener('click', function () { go(-1); });
+  $('peek-btn').addEventListener('click', function () {
+    var open = $('peek').classList.toggle('open'); this.setAttribute('aria-expanded', open);
+  });
+  show(cur);
+})();
+</script>
+<!-- Iframe height sender for Kajabi / GitHub Pages embeds -->
+<script>
+(function () {
+  var id = 'medmasters-launch-studio-launch-walkthrough';
+  function send() {
+    var h = Math.ceil(document.body.getBoundingClientRect().bottom + window.pageYOffset);
+    try { window.parent.postMessage({ id: id, type: 'iframe-height', height: h }, '*'); } catch (e) {}
+  }
+  if ('ResizeObserver' in window) { new ResizeObserver(send).observe(document.body); }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+  if (window.self !== window.top) {
+    var LS = 'https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative';
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="../"]'), function (a) { a.setAttribute('href', LS); });
+  }
+})();
+</script>
+</body>
+</html>
