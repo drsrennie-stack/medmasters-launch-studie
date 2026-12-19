@@ -1,0 +1,17 @@
+<!-- Launch Studio Client Portal: "Send me your files" lesson. Paste into a Kajabi Custom Code block. -->
+<iframe id="launch-studio-portal-upload"
+  src="https://drsrennie-stack.github.io/medmasters-launch-studie/portal/upload/"
+  title="Send your files to Launch Studio"
+  style="width:100%;border:0;display:block;min-height:1100px"
+  allow="clipboard-write"
+  loading="eager"></iframe>
+<script>
+(function () {
+  var frame = document.getElementById('launch-studio-portal-upload');
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://drsrennie-stack.github.io') return;
+    var d = e.data;
+    if (d && d.id === 'launch-studio-portal-upload' && d.type === 'iframe-height' && d.height) frame.style.height = d.height + 'px';
+  });
+})();
+</script>

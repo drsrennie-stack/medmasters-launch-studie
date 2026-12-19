@@ -1,0 +1,6 @@
+<style id="v2fix">
+em{font-family:"Plus Jakarta Sans",sans-serif!important;font-style:normal!important;font-weight:300!important;font-size:1em!important;letter-spacing:-.02em!important}
+.chips{gap:0 !important}
+.chips span{border:none!important;padding:0!important;border-radius:0!important;font-weight:600!important}
+.chips span:not(:last-child)::after{content:"·";margin:0 16px;color:#AD4D3F}
+</style>

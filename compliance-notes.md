@@ -128,3 +128,14 @@ Drafted by Claude for review by Dr. Sharilyn Rennie. Pending her review.
 - Tracks PageView, plus InitiateCheckout (gift checkout link) and Schedule (Calendly link) clicks. It never reads form fields.
 - The script adds no visible elements; the noscript image is hidden and has an empty alt. No change to keyboard flow or contrast.
 - Disclosure added to Terms, "Your information" (#privacy), with links to Meta's privacy policy and ad preferences.
+
+## Client portal upload page (Dec 15, 2026)
+
+- Files: portal/upload/index.html (unlisted, noindex), portal/apps-script/Code.gs, portal/kajabi/*.html embeds, discover/index.html (upload note now points to the portal).
+- WCAG 2.2 AA met; AAA contrast on all text. Pairs: white and #F5F1E8 on #1B1B1D 17.2:1; gold #C9A14A on #1B1B1D 7.1:1; champagne #D9BC82 on #1B1B1D 9.4:1; #CFCFD3 on #1B1B1D 11.1:1; #1B1B1D on white 17.2:1; #4A4A4F on white 8.8:1 (8.4:1 on #FAFAF9); oxblood #8B3A2E on white 7.7:1; error red #9E2A1C on white 7.5:1; white on oxblood button 7.7:1. Input borders #8A8A90 on white 3.4:1 (non-text 3:1).
+- Keyboard: skip link > logo > code field > Continue, or > "Not you?" > file picker (real input inside a label, focus ring on the drop zone) > each Remove button (named "Remove filename") > note > Send > Clear. Drag and drop is optional; the picker does everything.
+- Screen reader support: landmarks (header, main, footer), one h1, h2 per card, status line is role=status with aria-live, progress bar has role=progressbar with aria-valuenow, code errors set aria-invalid and are announced through the field's described-by hint. Rejected files show the reason in text, not color alone.
+- axe-core (wcag2a/aa, 2.1 aa, 2.2 aa): 0 violations at 375px and 1200px, no horizontal overflow. Tested end to end against a local stand-in for the Apps Script (wrong code, right code, remembered code, mixed valid and invalid files, note).
+- Privacy: the code is removed from the address bar after load. No client email, password, payment or health data is collected; the page says so.
+- Known limits: inside the Kajabi iframe some browsers (Safari) block storage, so clients may need to re-enter their code there; the direct link from the welcome email always works. Live Apps Script test still pending her deploy.
+- Reviewer: Claude (automated checks). Screen reader pass by a person still recommended.

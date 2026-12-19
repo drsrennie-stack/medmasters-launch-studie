@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#1B1B1D;color:#F5F1E8;font-family:"Plus Jakarta Sans";text-align:center;position:relative;overflow:hidden}
+.mk{position:absolute;top:150px;left:0;right:0}
+.mk b{display:block;font:600 44px/1 "Cormorant Garamond";letter-spacing:.3em;text-transform:uppercase;padding-left:.3em}
+.mk span{display:block;font:700 18px/1 "Plus Jakarta Sans";letter-spacing:.32em;text-transform:uppercase;color:#C9A14A;margin-top:16px;padding-left:.32em}
+.card{position:absolute;left:80px;right:80px;top:50%;transform:translateY(-50%);opacity:0}
+.eb{font:700 26px/1 "Plus Jakarta Sans";letter-spacing:.32em;text-transform:uppercase;color:#C9A14A;margin-bottom:40px}
+h1{font:800 110px/1.04 "Plus Jakarta Sans";letter-spacing:-.03em;color:#fff}
+h1 .s{display:block;font-weight:300;color:#D9BC82;margin-top:12px}
+.n{font:800 64px/1 "Plus Jakarta Sans";color:#AD4D3F;margin-bottom:26px}
+.foot{position:absolute;bottom:170px;left:0;right:0;font:500 34px/1.4 "Plus Jakarta Sans";color:#CFCFD3}
+.fine{position:absolute;bottom:90px;left:0;right:0;font:500 22px/1.4 "Plus Jakarta Sans";color:#9A9AA0;opacity:0}
+.tick{position:absolute;bottom:250px;left:0;white-space:nowrap;font:700 26px/1 "Plus Jakarta Sans";letter-spacing:.26em;text-transform:uppercase;color:#CFCFD3}
+.tick i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#B5523F;margin:0 34px;vertical-align:middle}
+.card>*,.card h1 .s{will-change:opacity,transform}
+</style></head><body>
+<div id="ox" style="position:absolute;inset:0;background:#8B3A2E;opacity:0"></div><div class="mk"><b>Launch Studio</b><span>by MedMasters</span></div>
+<div class="card" id="c0"><p class="eb" style="font-size:34px;margin-bottom:46px">Introducing</p><h1 style="font-size:150px">Project<span class="s" style="color:#B5523F;font-weight:800">Spark.</span></h1><p class="tag" style="font:500 38px/1.3 'Plus Jakarta Sans';color:#CFCFD3;margin-top:40px">You bring the spark. I build it.</p></div>
+<div class="card" id="c1"><p class="n">01</p><h1>I pick a topic.<span class="s">A website, a game, an app.</span></h1></div>
+<div class="card" id="c2"><p class="n">02</p><h1>You suggest ideas<span class="s">by Saturday at noon.</span></h1></div>
+<div class="card" id="c3"><p class="n">03</p><h1>I build one.<span class="s">You see it next week.</span></h1></div>
+<div class="card" id="c4"><p class="eb">If I pick your idea</p><h1>You get<span class="s">a free gift.</span></h1></div>
+<div class="card" id="c5"><h1 style="font-size:120px">Are you ready<span class="s">for this week's build?</span></h1></div>
+<div class="card" id="c6"><p class="eb" style="color:#F5F1E8;font-size:30px">Week <span id="wk">1</span></p><h1 style="font-size:140px">This week:<span class="s" style="color:#F5F1E8;font-weight:800" id="topic">a game.</span></h1><p class="tag" style="font:500 38px/1.3 'Plus Jakarta Sans';color:#F5F1E8;margin-top:40px" id="ask">Name a class or topic in the comments.</p><p class="tag" style="font:700 30px/1.35 'Plus Jakarta Sans';color:#F5F1E8;margin-top:30px;letter-spacing:.02em">Be specific: class, grade, game style.<br>Specific ideas get picked.</p></div>
+<div class="card" id="c7"><p class="eb">New build every Monday</p><h1 style="color:#B5523F">Follow us<span class="s" style="color:#FFFFFF">to see what we build each week.</span></h1></div>
+<div class="tick" id="tick">Websites<i></i>Games<i></i>Apps<i></i>Landing pages<i></i>Custom tools<i></i>Websites<i></i>Games<i></i>Apps<i></i>Landing pages<i></i>Custom tools<i></i>Websites<i></i>Games<i></i>Apps<i></i>Landing pages<i></i>Custom tools<i></i>Websites<i></i>Games<i></i>Apps<i></i>Landing pages<i></i>Custom tools<i></i>Websites<i></i>Games<i></i>Apps<i></i>Landing pages<i></i>Custom tools<i></i>Websites<i></i>Games<i></i>Apps<i></i>Landing pages<i></i>Custom tools<i></i></div><p class="fine" id="fine">Concept builds. No purchase needed. Not sponsored by Meta.</p>
+<script>const q=new URLSearchParams(location.search);if(q.get("week"))document.getElementById("wk").textContent=q.get("week");if(q.get("topic"))document.getElementById("topic").textContent=q.get("topic");if(q.get("ask"))document.getElementById("ask").textContent=q.get("ask");
+const D=[3.4,3.0,3.0,3.0,3.0,2.8,4.6,4.4];const T=D.reduce((a,b)=>a+b);let st=[];let acc=0;for(const d of D){st.push(acc);acc+=d}
+const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+window.setT=t=>{D.forEach((d,i)=>{const c=document.getElementById('c'+i);const l=t-st[i];
+ const on=l>=0&&l<d; c.style.opacity=on?1:0; c.style.transform='translateY(-50%)';
+ const out=(i<D.length-1)?Math.max(0,Math.min(1,(d-l)/0.45)):1;
+ const parts=[...c.querySelectorAll(':scope>.eb,:scope>.n,:scope>h1,:scope>.tag')];
+ let k=0;parts.forEach(p=>{
+   if(p.tagName==='H1'){const sp=p.querySelector('.s');
+     const a=ease((l-0.15-0.35*k)/0.6);p.style.opacity=a*out;p.style.transform='translateY('+(1-a)*40+'px)';
+     if(sp){sp.style.opacity=0;const b=ease((l-0.15-0.35*k-0.7)/0.7);sp.style.opacity=b;sp.style.transform='translateY('+(1-b)*30+'px)';}
+     k+=2;}
+   else{const a=ease((l-0.15-0.35*k)/0.6);p.style.opacity=a*out;p.style.transform='translateY('+(1-a)*30+'px)';k++;}
+ });});
+ const tk=document.getElementById('tick');tk.style.transform='translateX('+(-t*90)+'px)';
+ document.getElementById('fine').style.opacity=t>st[4]?1:0;const l4=t-st[6];let ox=0;if(l4>=0&&l4<D[6]){ox=Math.min(1,l4/0.4,(D[6]-l4)/0.4)}document.getElementById('ox').style.opacity=Math.max(0,ox);document.querySelector('.mk span').style.color=ox>0.5?'#F5F1E8':'#C9A14A';document.getElementById('fine').style.color=ox>0.5?'#E8D6D2':'#9A9AA0';
+ tk.querySelectorAll('i').forEach(e=>e.style.background=ox>0.5?'#F5F1E8':'#B5523F');};
+window.TOTAL=T;
+</script></body></html>
