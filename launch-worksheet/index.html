@@ -118,36 +118,56 @@ textarea.line{resize:none;min-height:96px}
 .peek-toggle{display:none}
 /* reveal */
 .reveal-tools{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 30px}
-.vision{background:#fff;max-width:816px;color:var(--ch);font-size:13.5px;line-height:1.5;box-shadow:0 16px 40px rgba(0,0,0,.35);border-radius:4px;overflow:hidden;animation:rise .7s ease both}
+.vision{max-width:900px;color:var(--ch);font-size:15px;line-height:1.55;animation:rise .7s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.v-head{background:var(--ch);color:var(--white);padding:40px 48px 36px;border-bottom:4px solid var(--ox)}
+.v-head{background:var(--ox);color:#fff;padding:34px 40px 36px;border-radius:16px}
 .v-mark{margin:0;font:600 14px var(--serif);letter-spacing:.32em;text-transform:uppercase}
 .v-mark span{display:block;font:700 8px var(--f);letter-spacing:.3em;color:var(--champ);margin-top:4px}
-.v-eye{margin:28px 0 8px;font:700 10px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.v-eye{margin:26px 0 6px;font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:#fff;opacity:.9}
 .v-h{margin:0;font:800 38px/1.05 var(--f);letter-spacing:-.02em}
 .v-h span{display:block;font-weight:300;color:var(--champ)}
-.v-quote{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--ox);font:300 21px/1.4 var(--f)}
-.v-body{padding:24px 48px 30px}
-.v-sec{padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.v-sec:last-child{border-bottom:0}
-.v-lab{margin:0 0 8px;font:700 10px var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--ox)}
-.v-lab b{font:300 22px/1 var(--f);letter-spacing:-.02em;margin-right:10px;vertical-align:-3px}
-.v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.v-head .v-h span{color:#fff}
+.v-idea{margin:14px 0 0;font:300 clamp(22px,3vw,30px)/1.3 var(--f)}
+.v-idea b{font-weight:800}
+.v-body{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.v-sec{background:#fff;border-radius:16px;padding:24px 26px;break-inside:avoid;grid-column:1 / -1}
+.v-sec.half{grid-column:auto}
+.v-sec.c-ox{background:var(--ox);color:#fff}
+.v-sec.c-champ{background:var(--champ);color:var(--ch)}
+.v-sec.c-dark{background:#2C2C31;color:var(--white);border:1px solid #3E3E44}
+.v-lab{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:800 19px/1.2 var(--f);letter-spacing:-.01em;color:inherit}
+.v-lab b{display:grid;place-content:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--ox);color:#fff;font:700 14px var(--f)}
+.c-ox .v-lab b{background:#fff;color:var(--ox)}
+.c-champ .v-lab b{background:var(--ch);color:var(--champ)}
+.c-dark .v-lab b{background:var(--champ);color:var(--ch)}
+.v-say{margin:0 0 10px;font-size:17px;line-height:1.6}
+.v-say:last-child{margin-bottom:0}
+.v-say b{font-weight:800}
+.v-k{margin:14px 0 6px;font:700 11px var(--f);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.v-k:first-child{margin-top:0}
+.v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .v-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.v-grid + .v-grid,.v-tags + .v-grid{margin-top:12px}
-.v-k{margin:0;font:700 12px var(--f)}
-.v-v{margin:2px 0 0;color:var(--grey);white-space:pre-wrap;overflow-wrap:anywhere}
-.v-e{color:#8A8A90}
-.v-big{margin:0;font:800 40px/1 var(--f);letter-spacing:-.03em}
-.v-big small{font:300 18px var(--f);color:var(--grey);letter-spacing:0}
-.v-note{margin:8px 0 0;font-size:11px;color:var(--grey)}
-.v-tags{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none}
-.v-tags li{display:flex;align-items:center;gap:7px;font-weight:600}
-.v-tags li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ox);flex:none}
-.v-dots{display:grid;grid-template-columns:repeat(20,8px);gap:3px;margin:8px 0 4px}
-.v-dots i{width:8px;height:8px;border-radius:50%;background:var(--ox)}
-.v-foot{display:flex;justify-content:space-between;gap:20px;padding:16px 48px;background:var(--ch);color:var(--soft);font-size:11px}
+.v-v{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
+.v-big{margin:0;font:800 46px/1 var(--f);letter-spacing:-.03em;color:var(--champ)}
+.v-big small{font:300 18px var(--f);color:var(--soft);letter-spacing:0}
+.v-note{margin:12px 0 0;font-size:12px;opacity:.85}
+.v-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.v-tags li{padding:6px 12px;border-radius:4px;background:#F1E7E5;color:var(--ox-dk);font-weight:700;font-size:14px}
+.c-ox .v-tags li{background:#fff;color:var(--ox)}
+.c-champ .v-tags li{background:var(--ch);color:#fff}
+.c-dark .v-tags li{background:var(--champ);color:var(--ch)}
+.fillin{display:inline-block;padding:1px 10px;border:1.5px dashed currentColor;border-radius:4px;color:inherit;font-weight:700;font-size:.9em;text-decoration:none;opacity:.85}
+.fillin:hover{opacity:1;background:rgba(255,255,255,.15)}
+.people{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 4px;color:var(--champ)}
+.people svg{width:14px;height:17px;fill:currentColor}
+.people.lt{color:var(--ox)}
+.people svg.o{opacity:.22}
+.way-row{margin-top:14px}
+.way-row p{margin:0;font-size:14px}
+.v-foot{display:flex;justify-content:space-between;gap:20px;margin-top:16px;padding:16px 26px;background:#2C2C31;border-radius:12px;color:var(--soft);font-size:12px}
 .v-foot b{color:var(--champ)}
+@media (max-width:700px){.v-body{grid-template-columns:1fr}.v-sec.half{grid-column:1 / -1}.v-grid{grid-template-columns:1fr}.v-head{padding:26px 22px}.v-sec{padding:20px}}
+.q .v-eye{margin:26px 0 6px;font:700 11px var(--f);letter-spacing:.24em;text-transform:uppercase;color:#fff}
 .next6{margin-top:40px;max-width:816px;padding:28px;border:1.5px solid var(--champ);border-radius:8px}
 .next6 h2{margin:0 0 6px;font:800 26px/1.2 var(--f)}
 .next6 h2 .s{font-weight:300;color:var(--champ)}
@@ -157,6 +177,8 @@ textarea.line{resize:none;min-height:96px}
 
 /* assessment */
 .check{margin-top:28px;page-break-before:always;break-before:page}
+.check .v-head{background:#2C2C31;border:1px solid #3E3E44}
+.check .v-head .v-h span{color:var(--champ)}
 .ring-row{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center}
 .ring{position:relative;width:140px;height:140px}
 .ring svg{width:140px;height:140px;transform:rotate(-90deg)}
@@ -170,12 +192,14 @@ textarea.line{resize:none;min-height:96px}
 .bars .fill{display:block;height:100%;border-radius:6px;background:var(--ox)}
 .bars .fill.hi{background:var(--ch)}
 .bars b{text-align:right}
-.ladder{list-style:none;margin:0;padding:0;counter-reset:r}
-.ladder li{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:baseline;padding:9px 14px;border-left:3px solid #D5D5D9;margin-left:8px}
-.ladder li.yes{border-left-color:var(--ox);background:#F6EEEC}
-.ladder .lk{font:700 11px var(--f);letter-spacing:.16em;text-transform:uppercase;color:#4A4A4F}
-.ladder li.yes .lk{color:var(--ox)}
-.ladder .lv{font-weight:600}
+.ladder{list-style:none;margin:0;padding:0}
+.ladder li{display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:baseline;padding:10px 16px;border-left:3px solid rgba(255,255,255,.45);margin-left:8px}
+.ladder li + li{margin-top:4px}
+.ladder li.yes{border-left-color:var(--champ);background:rgba(0,0,0,.18);border-radius:0 6px 6px 0}
+.ladder .lk{font:700 11px var(--f);letter-spacing:.14em;text-transform:uppercase}
+.ladder li.yes .lk{color:var(--champ)}
+.wk-list{margin:0;padding-left:20px;font-weight:600}
+.wk-list li{margin:4px 0}
 @media (max-width:600px){.ladder li{grid-template-columns:1fr}}
 .flip{background:var(--ch);color:var(--white);border-radius:6px;padding:22px 24px;margin:4px 0}
 .flip .fk{margin:0 0 6px;font:700 10px var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--champ)}
@@ -218,7 +242,7 @@ textarea.line{resize:none;min-height:96px}
   .peek.open{display:block}
   .peek-toggle{display:inline-flex}
 }
-@media (max-width:600px){.ways{grid-template-columns:1fr}.v-grid,.v-grid.two{grid-template-columns:1fr}.v-head,.v-body,.v-foot{padding-left:22px;padding-right:22px}.nav .btn{padding:0 16px}.prog span{display:none}}
+@media (max-width:600px){.ways{grid-template-columns:1fr}.v-grid,.v-grid.two{grid-template-columns:1fr}.v-head,.v-foot{padding-left:22px;padding-right:22px}.nav .btn{padding:0 16px}.prog span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
   @page{size:letter;margin:.4in}
@@ -230,7 +254,11 @@ textarea.line{resize:none;min-height:96px}
   .body{margin:0}
   .vision{box-shadow:none;max-width:none;animation:none;border-radius:0}
   .check{margin-top:0;zoom:.78}
-  .check .v-sec{padding:10px 0}
+  .check .v-sec{padding:14px 18px}
+  .vision{animation:none}
+  .fillin{font-size:0;display:inline-block;width:110px;height:1em;border:0;border-bottom:1.5px solid currentColor;border-radius:0;vertical-align:-2px}
+  .v-sec{padding:16px 20px}
+  .v-body{gap:10px}
 }
 </style>
 </head>
@@ -327,10 +355,9 @@ textarea.line{resize:none;min-height:96px}
   function dots(n) {
     if (!n) return '';
     var per = n > 60 ? Math.ceil(n / 60) : 1, shown = Math.ceil(n / per), h = '';
-    for (var i = 0; i < 60; i++) h += '<i' + (i < shown ? '' : ' class="o"') + '></i>';
-    return '<div class="dots" aria-hidden="true">' + h + '</div><p class="note">' + (per > 1 ? 'Each dot is about ' + per + ' customers.' : 'Each dot is one customer.') + '</p>';
+    for (var i = 0; i < shown; i++) h += '<svg viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="M10 0a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM0 24c0-7 4.5-12 10-12s10 5 10 12z"/></svg>';
+    return '<div class="people" aria-hidden="true" style="margin-top:16px">' + h + '</div><p class="note">' + (per > 1 ? 'Each figure is about ' + per + ' people.' : 'Each figure is one person.') + '</p>';
   }
-
 
   // ---------- the steps ----------
   var WEEKS = 13; // about 90 days
@@ -424,6 +451,7 @@ textarea.line{resize:none;min-height:96px}
       bind: function () {
         $('pdf').addEventListener('click', function () { var t = document.title; document.title = 'My Launch Plan'; window.print(); setTimeout(function () { document.title = t; }, 500); });
         $('edit').addEventListener('click', function () { show(1); });
+        bindFillins();
       } }
   ];
   var LS_BUILDS = ['A homepage', 'A booking or order page', 'A way to take payment', 'An email list and a welcome email', 'A free first step', 'An app or custom tool'];
@@ -435,30 +463,48 @@ textarea.line{resize:none;min-height:96px}
   function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
 
   // ---------- vision page ----------
-  function kv(k, v) { return '<div><p class="v-k">' + esc(k) + '</p><p class="v-v' + (v ? '' : ' v-e') + '">' + (v ? esc(v) : 'Not answered yet') + '</p></div>'; }
-  function tagList(a) { return a.length ? '<ul class="v-tags">' + a.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '<p class="v-v v-e">Not answered yet</p>'; }
-  function vsec(n, t, b) { return '<section class="v-sec"><h3 class="v-lab">' + (n ? '<b aria-hidden="true">' + n + '</b>' : '') + esc(t) + '</h3>' + b + '</section>'; }
-  function funnel() {
-    var rows = [['Hear about it', reach()], ['Buy or book', target()]];
-    var max = rows[0][1];
-    return '<ul class="bars funnel" aria-label="Planning funnel">' + rows.map(function (r) { return '<li><span>' + r[0] + '</span><span class="track" aria-hidden="true"><span class="fill hi" style="width:' + Math.max(4, r[1] / max * 100) + '%"></span></span><b>' + r[1] + '</b></li>'; }).join('') + '</ul>';
+  function kv(k, v) { return '<div><p class="v-k">' + esc(k) + '</p><p class="v-v">' + (v ? esc(v) : '') + '</p></div>'; }
+  var PERSON = '<path d="M10 0a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM0 24c0-7 4.5-12 10-12s10 5 10 12z"/>';
+  function people(n, cap, light, noun) {
+    if (!n) return '';
+    cap = cap || 60;
+    var per = n > cap ? Math.ceil(n / cap) : 1, shown = Math.ceil(n / per), h = '';
+    for (var i = 0; i < shown; i++) h += '<svg viewBox="0 0 20 24" aria-hidden="true" focusable="false">' + PERSON + '</svg>';
+    return '<div class="people' + (light ? ' lt' : '') + '" aria-hidden="true">' + h + '</div>' + (per > 1 ? '<p class="v-note">Each figure is about ' + per + ' ' + (noun || 'customers') + '.</p>' : '');
+  }
+  function fillin(label, step) { return '<a href="#" class="fillin" data-go="' + step + '">+ ' + esc(label) + '</a>'; }
+  function val(v, label, step) { return (v || '').toString().trim() ? '<b>' + esc(v) + '</b>' : fillin(label, step); }
+  function lcf(s) { s = (s || '').toString(); return s ? s.charAt(0).toLowerCase() + s.slice(1) : ''; }
+  function tagList(a, label, step) { return a.length ? '<ul class="v-tags">' + a.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : (label ? fillin(label, step) : ''); }
+  function vsec(n, t, b, cls) { return '<section class="v-sec' + (cls ? ' ' + cls : '') + '"><h3 class="v-lab">' + (n ? '<b aria-hidden="true">' + n + '</b>' : '') + esc(t) + '</h3>' + b + '</section>'; }
+  function bindFillins() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); var i = STEPS.map(function (s) { return s.id; }).indexOf(a.getAttribute('data-go')); if (i > -1) show(i); });
+    });
   }
   function ladder() {
-    var rungs = [['Where they find you', arr('rFind').join(', ')], ['First step', S.rFirst], ['Trust builder', S.rTrust], ['The decision', S.rDecide], ['The yes', S.rYes]];
-    return '<ol class="ladder">' + rungs.map(function (r, i) { return '<li' + (i === 4 ? ' class="yes"' : '') + '><span class="lk">' + r[0] + '</span><span class="lv' + (r[1] ? '' : ' v-e') + '">' + (r[1] ? esc(r[1]) : 'Not answered yet') + '</span></li>'; }).join('') + '</ol>';
+    var rungs = [['Where they find me', arr('rFind').join(', '), 'Pick places', 'find'], ['Their first step', S.rFirst, 'Pick a first step', 'path2'], ['How they get to trust me', S.rTrust, 'Pick one', 'path2'], ['How they decide', S.rDecide, 'Pick one', 'path1'], ['How they say yes', S.rYes, 'Pick one', 'path1']];
+    return '<ol class="ladder">' + rungs.map(function (r, i) { return '<li' + (i === 4 ? ' class="yes"' : '') + '><span class="lk">' + r[0] + '</span><span class="lv">' + val(r[1], r[2], r[3]) + '</span></li>'; }).join('') + '</ol>';
   }
   function vision() {
-    var u = (S.unit || 'sales').toLowerCase();
-    return '<article class="vision" aria-labelledby="v-title"><header class="v-head"><p class="v-mark">Launch Studio<span>by MedMasters</span></p><p class="v-eye">Backward Design Launch Plan</p>' +
-      '<h2 class="v-h" id="v-title">My launch plan <span>Planned from the sale.</span></h2>' + (S.fLooks ? '<p class="v-quote">' + esc(S.fLooks) + '</p>' : '') + '</header><div class="v-body">' +
-      vsec('01', 'The finish line', '<div class="v-grid">' + kv('Launch', S.fWhen) + '<div><p class="v-k">Target in 90 days</p><p class="v-big">' + target() + ' <small>' + esc(u) + '</small></p></div>' + kv('Planning guess', rate() + ' out of 10 buy') + '</div>') +
-      vsec('02', 'The numbers, backward', funnel() + '<p class="v-note">About ' + perWeek() + ' people a week need to hear about it. Planning guesses only, not a prediction of sales.</p>') +
-      vsec('03', 'The offer', '<div class="v-grid">' + kv('For', S.oWho) + kv('Problem it solves', S.oProblem) + kv('Life after', S.oAfter) + '</div><div class="v-grid">' + kv('Included', S.oIncluded) + kv('Price', S.oPrice) + kv('Why now', S.oNow) + '</div>') +
-      vsec('04', 'The path to yes', ladder()) +
-      vsec('05', 'The small test', '<div class="v-grid">' + kv('Test', S.pTest) + kv('Passes if', S.pPass) + kv('Dates', S.pDates) + '</div>') +
-      vsec('06', 'Build list and this week', '<div class="v-grid two"><div><p class="v-k">Build only this</p>' + tagList(arr('bNeeds')) + '</div><div><p class="v-k">This week I will</p>' + tagList([S.w1, S.w2, S.w3].filter(function (x) { return (x || '').trim(); })) + '</div></div>') +
+    var u = (S.unit || 'sales').toLowerCase(), weekTasks = [S.w1, S.w2, S.w3].filter(function (x) { return (x || '').trim(); });
+    return '<article class="vision" aria-labelledby="v-title"><header class="v-head"><p class="v-mark">Launch Studio<span>by MedMasters</span></p><h2 class="v-eye" id="v-title">My launch plan</h2>' +
+      '<p class="v-idea">' + ((S.fLooks || '').trim() ? 'In 90 days, it worked if: <b>' + esc(S.fLooks) + '</b>' : 'My finish line goes here. ' + fillin('Write it', 'finish')) + '</p></header><div class="v-body">' +
+      vsec('01', 'The finish line', '<p class="v-say">I\'ll launch ' + val(lcf(S.fWhen), 'pick a time', 'finish') + '.</p><p class="v-say">In the first 90 days, I want</p><p class="v-big" style="color:var(--ch)">' + target() + ' <small style="color:var(--ch)">' + esc(u) + '</small></p>', 'c-champ half') +
+      vsec('02', 'The numbers, backward', '<p class="v-say">If ' + rate() + ' in 10 people buy, about <b>' + reach() + ' people</b> need to hear about it. That\'s <b>' + perWeek() + ' a week</b>.</p>' +
+        '<p class="v-k">People who hear about it</p>' + people(reach(), 60, false, 'people') + '<p class="v-k">People who buy</p>' + people(target(), 60, false, u) +
+        '<p class="v-note">Planning guesses, not a prediction of sales.</p>', 'c-dark half') +
+      vsec('03', 'My offer', '<p class="v-say">It\'s for ' + val(S.oWho, 'who it\'s for', 'offer') + '.</p>' +
+        '<p class="v-say">The problem it solves: ' + val(S.oProblem, 'the problem', 'offer') + '</p>' +
+        '<p class="v-say">Their life after: ' + val(S.oAfter, 'life after', 'offer') + '</p>' +
+        '<p class="v-say">They get ' + val(lcf(S.oIncluded), 'what\'s included', 'offer2') + ' for ' + val(S.oPrice, 'a price', 'offer2') + '.</p>' +
+        '<p class="v-say">Why say yes now? ' + val(S.oNow, 'pick a reason', 'offer2') + '</p>') +
+      vsec('04', 'The path to yes', ladder(), 'c-ox') +
+      vsec('05', 'My small test', '<p class="v-say">I\'ll ' + val(lcf(S.pTest), 'pick a test', 'prove') + '.</p><p class="v-say">It passes if I get ' + val(lcf(S.pPass), 'pick a pass line', 'prove') + '.</p><p class="v-say">I\'ll run it ' + val(S.pDates, 'pick dates', 'prove') + '.</p>', 'c-champ half') +
+      vsec('06', 'Build only this', tagList(arr('bNeeds'), 'Pick what my path needs', 'build') + '<p class="v-k" style="margin-top:16px">This week I will</p>' + (weekTasks.length ? '<ol class="wk-list">' + weekTasks.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : fillin('Add 3 small tasks', 'week')), 'c-dark half') +
       '</div><footer class="v-foot"><span><b>Prove it small, then build what the path uses.</b></span><span>medmasterscollaborative.com</span></footer></article>';
   }
+
 
   // ---------- assessment (scored only from their own answers) ----------
   function filled(k) { return (S[k] || '').trim() ? 1 : 0; }
