@@ -7,12 +7,12 @@ Tone rule (her words, Dec 19): connect with people's lives and dreams, emotional
 
 | # | Theme | Headline (40 chars max) | Primary text |
 |---|---|---|---|
-| 1 | Time with family | Build something that fits your life | Some people want a business that pays the bills. Some want one that still lets them be home for school pickup. Start with the life you want, then plan backward to a business that fits it. Free 10-minute walkthrough. |
-| 2 | An idea, no starting point | Start with the end | Have an idea that keeps coming back? Decide what you want it to do for you first, then work backward to the first small step. Answer one question at a time and see your idea on one page. |
-| 3 | A small start | Big goal. Small start. | Many ideas can start with about $100 and a clear goal. This free walkthrough helps you decide where you want to land, then shows the smallest version worth testing first. Example only, not a promise of income. |
-| 4 | Helping others | Who do you want to help? | The strongest businesses solve a real problem for real people. Start with who you want to serve and what they struggle with. The free walkthrough helps you find the problem you're best placed to solve. |
-| 5 | Freedom | Build the business around your life | Your hours. Your place. Your number. Decide what the business should give you before you decide what it is. Free 10-minute walkthrough, one question at a time. |
-| 6 | Personal plan | Your goals. Your plan. | Not a template. Answer for your own life and see your idea on one page: the number that would make a difference, what's strong and what to test next. Free, about 10 minutes. |
+| 1 | Time with family | Pick up your kids. Run a business. | Lots of moms want to pick up their kids from school and still run a business from home. I made a free walkthrough that helps you figure out what kind of business could fit your day. It takes about 10 minutes. |
+| 2 | An idea, no starting point | Start with the end | Have an idea you keep thinking about? Start with what you want it to do for you. Then figure out the first small step. My free walkthrough asks one question at a time and shows your idea on one page. |
+| 3 | A small start | Big goal. Small start. | Lots of ideas can start with about $100. Know where you want to end up, then try a small version first. My free walkthrough helps you figure out what that looks like. Example only, not a promise of income. |
+| 4 | Helping others | Who do you want to help? | Good businesses fix a real problem for real people. Start with who you want to help and what's hard for them. My free walkthrough helps you figure out what you can fix for them. |
+| 5 | Freedom | Build the business around your life | Your hours. Your place. Your number. Figure out what you want the business to give you before you pick what it is. Free, about 10 minutes. |
+| 6 | Personal plan | Your goals. Your plan. | Not a template. Answer a few questions about your life and see your idea on one page, with what's working and what to try first. Free, about 10 minutes. |
 
 Description: Free. About 10 minutes. No experience needed.
 Button: Sign Up (or Learn More)
