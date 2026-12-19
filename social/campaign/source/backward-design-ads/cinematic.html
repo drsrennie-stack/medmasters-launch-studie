@@ -11,7 +11,7 @@ body{background:var(--ch);font-family:var(--f);-webkit-font-smoothing:antialiase
 .photo{position:absolute;left:0;right:0;top:0;height:1160px;overflow:hidden}
 .feed .photo{height:760px}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform-origin:45% 40%}
-.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,29,.55) 0%,rgba(27,27,29,0) 22%,rgba(27,27,29,0) 55%,var(--ch) 100%)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,29,.8) 0%,rgba(27,27,29,.45) 16%,rgba(27,27,29,0) 32%,rgba(27,27,29,0) 55%,var(--ch) 100%)}
 .mark{position:absolute;left:80px;top:250px;line-height:1;z-index:2}
 .feed .mark{top:70px}
 .mark b{display:block;font:500 30px var(--serif);letter-spacing:.32em;text-transform:uppercase;color:#fff}
@@ -42,6 +42,7 @@ h1 .s{font-weight:300;letter-spacing:-.025em;color:var(--champ);margin-top:8px}
 </section>
 <script>
 var q=new URLSearchParams(location.search);if(q.get('fmt')==='feed')document.getElementById('ad').classList.add('feed');
-if(q.get('dad')){document.querySelector('.eyebrow').textContent='For stay-at-home dads';document.querySelector('.lead').textContent=document.querySelector('.lead').textContent.replace('moms','dads');}
+if(q.get('mom2')){const i=document.querySelector('.photo img');i.src='photo-mom-laptop-2.jpg';i.style.objectPosition='78% 45%';i.style.transformOrigin='70% 40%';}
+if(q.get('dad')){document.querySelector('.photo img').src='photo-dad-laptop.jpg';document.querySelector('.eyebrow').textContent='For stay-at-home dads';document.querySelector('.lead').textContent=document.querySelector('.lead').textContent.replace('moms','dads');}
 </script>
 </body></html>
