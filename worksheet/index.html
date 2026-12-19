@@ -81,8 +81,8 @@ textarea.line{resize:none;min-height:96px}
 .way h3{margin:0 0 4px;font-size:16px}
 .way .big{font:800 40px/1.1 var(--f);color:var(--champ)}
 .way .big small{font:400 15px var(--f);color:var(--soft)}
-.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:16px 0 8px;max-width:330px}
-.dots i{aspect-ratio:1;border-radius:50%;background:var(--ox)}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:4px 5px;margin:16px 0 8px;max-width:330px}
+.dots i{aspect-ratio:3/4;background:var(--ox);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Ccircle cx='6' cy='3.6' r='3.2'/%3E%3Cpath d='M0.6 16v-2.6C0.6 10 3 8 6 8s5.4 2 5.4 5.4V16z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Ccircle cx='6' cy='3.6' r='3.2'/%3E%3Cpath d='M0.6 16v-2.6C0.6 10 3 8 6 8s5.4 2 5.4 5.4V16z'/%3E%3C/svg%3E") center/contain no-repeat} /* person: head and shoulders */
 .dots i.o{background:#3A3A3F}
 .way .note{font-size:13px;color:var(--soft);margin:0}
 .price-row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
@@ -144,8 +144,8 @@ textarea.line{resize:none;min-height:96px}
 .v-tags{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none}
 .v-tags li{display:flex;align-items:center;gap:7px;font-weight:600}
 .v-tags li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ox);flex:none}
-.v-dots{display:grid;grid-template-columns:repeat(20,8px);gap:3px;margin:8px 0 4px}
-.v-dots i{width:8px;height:8px;border-radius:50%;background:var(--ox)}
+.v-dots{display:grid;grid-template-columns:repeat(20,9px);gap:3px;margin:8px 0 4px}
+.v-dots i{width:9px;height:12px;background:var(--ox);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Ccircle cx='6' cy='3.6' r='3.2'/%3E%3Cpath d='M0.6 16v-2.6C0.6 10 3 8 6 8s5.4 2 5.4 5.4V16z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Ccircle cx='6' cy='3.6' r='3.2'/%3E%3Cpath d='M0.6 16v-2.6C0.6 10 3 8 6 8s5.4 2 5.4 5.4V16z'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .v-foot{display:flex;justify-content:space-between;gap:20px;padding:16px 48px;background:var(--ch);color:var(--soft);font-size:11px}
 .v-foot b{color:var(--champ)}
 .next6{margin-top:40px;max-width:816px;padding:28px;border:1.5px solid var(--champ);border-radius:8px}
@@ -193,6 +193,13 @@ textarea.line{resize:none;min-height:96px}
 .cmp li{grid-template-columns:200px 1fr 40px}
 .cmp .cur .fill{background:var(--ox)}
 .cmp .old .fill{background:#8A8A90}
+.diy{margin-top:20px;max-width:816px;padding:28px 32px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.q .diy h2{margin:0 0 8px;font:800 24px/1.2 var(--f);color:var(--ch)}
+.q .diy h2 .s{display:block;font-weight:300;color:var(--ox)}
+.diy p{margin:0 0 16px;max-width:60ch;color:#3A3A3F}
+.diy .btn.ghost{background:transparent;color:var(--ox);border-color:var(--ox)}
+.diy .btn.ghost:hover{background:var(--ox);color:#fff}
+.diy :focus-visible{outline-color:var(--ox)}
 .offer{margin-top:40px;max-width:816px;padding:32px;border-radius:8px;background:var(--ox);color:#fff}
 .q .offer h2{margin:0 0 8px;font:800 28px/1.15 var(--f)}
 .q .offer h2 .s{display:block;font-weight:300;color:#fff}
@@ -212,12 +219,19 @@ textarea.line{resize:none;min-height:96px}
   .peek-toggle{display:inline-flex}
 }
 @media (max-width:600px){.ways{grid-template-columns:1fr}.v-grid,.v-grid.two{grid-template-columns:1fr}.v-head,.v-body,.v-foot{padding-left:22px;padding-right:22px}.nav .btn{padding:0 16px}.prog span{display:none}}
+.intro-photo{position:relative;margin:0 0 30px;border-radius:6px;overflow:hidden;aspect-ratio:16/10;max-width:640px}
+@media (min-width:900px){.intro-photo{aspect-ratio:21/9;margin-bottom:24px}}
+.intro-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:ipZoom 14s ease-out both}
+.intro-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,29,0) 55%,rgba(27,27,29,.55) 100%)}
+.reveal{animation:rvUp .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rvUp{from{opacity:0;transform:translateY(18px)}}
+@keyframes ipZoom{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
   @page{size:letter;margin:.4in}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;zoom:.82}
-  .top,.nav,.peek,.reveal-tools,.next6,.offer,.fine,.q > .kick,.q > h1,.q > h2,.q > .help,.skip{display:none!important}
+  .top,.nav,.peek,.reveal-tools,.next6,.offer,.diy,.fine,.q > .kick,.q > h1,.q > h2,.q > .help,.skip{display:none!important}
   .stage{display:block;padding:0}
   .q{min-height:0}
   .body{margin:0}
@@ -321,7 +335,7 @@ textarea.line{resize:none;min-height:96px}
     if (!n) return '';
     var per = n > 60 ? Math.ceil(n / 60) : 1, shown = Math.ceil(n / per), h = '';
     for (var i = 0; i < 60; i++) h += '<i' + (i < shown ? '' : ' class="o"') + '></i>';
-    return '<div class="dots" aria-hidden="true">' + h + '</div><p class="note">' + (per > 1 ? 'Each dot is about ' + per + ' customers.' : 'Each dot is one customer.') + '</p>';
+    return '<div class="dots" aria-hidden="true">' + h + '</div><p class="note">' + (per > 1 ? 'Each person is about ' + per + ' customers.' : 'Each person is one customer.') + '</p>';
   }
 
 
@@ -426,9 +440,9 @@ textarea.line{resize:none;min-height:96px}
       help: 'These are the people who might buy first, spread the word or give advice. Groups, not names.',
       body: function () { return tags('who', ['Coworkers', 'Parents at school', 'Faith community', 'Neighbors', 'Gym or sports friends', 'Online groups', 'Family', 'Past clients or customers', 'Local business owners'], 'Another group', 'Tap to choose'); },
       bind: function () { bindTags('who'); } },
-    { id: 'aud', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who do you', 'want to help?'],
+    { id: 'aud', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who do you', 'want to serve?'],
       help: 'Pick the group closest to the people you have in mind. Next you\'ll see what tends to keep them up at night.',
-      body: function () { return cards('nAud', AUD, false, 'Who you want to help'); },
+      body: function () { return cards('nAud', AUD, false, 'Who you want to serve'); },
       bind: function () { bindCards('nAud'); } },
     { id: 'night', step: '04', kick: 'Find a problem people will pay to solve', h: ['What keeps them', 'up at night?'],
       help: 'Picture them lying awake at 2 a.m. What are they worried about? Tap everything that fits, and add what you know from your own life.',
@@ -443,7 +457,7 @@ textarea.line{resize:none;min-height:96px}
         return tags('nFix', list, 'Your own way to help', 'Tap to choose');
       },
       bind: function () { bindTags('nFix'); } },
-    { id: 'problem', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who could you help,', 'and with what?'],
+    { id: 'problem', step: '04', kick: 'Find a problem people will pay to solve', h: ['Who could you serve,', 'and with what?'],
       why: 'People pay to make a problem go away more readily than they pay for something that is just nice to have.',
       body: function () { if (!S.pWho && S.nAud && S.nAud !== 'Someone else') S.pWho = S.nAud.charAt(0).toUpperCase() + S.nAud.slice(1).toLowerCase(); return text('pWho', 'Who has the problem?', 'Example: Busy parents planning kids\' parties') + '<div style="margin-top:26px">' + text('pNow', 'What do they do about it now?', 'Example: Buy a plain grocery store cake and stress') + '</div>' +
         '<p class="sub-l">Would they pay to make it easier?</p>' + cards('pPay', [['Yes', 'They already pay for something like it'], ['Maybe', 'Some would, some wouldn\'t'], ['Not sure yet', 'I need to ask']], false, 'Would they pay'); },
@@ -453,7 +467,7 @@ textarea.line{resize:none;min-height:96px}
       body: function () {
         function blank(k, ph, lab) { return '<label class="sr" for="f-' + k + '">' + lab + '</label><input id="f-' + k + '" type="text" autocomplete="off" placeholder="' + ph + '" value="' + esc(S[k] || '') + '" size="' + Math.max(8, (S[k] || ph).length) + '">'; }
         if (!S.iWho && S.pWho) S.iWho = (S.nAud && S.pWho.toLowerCase() === S.nAud.toLowerCase()) ? S.pWho.toLowerCase() : S.pWho;
-        return '<p class="sentence">I help ' + blank('iWho', 'who', 'Who you help') + ' with ' + blank('iWhat', 'what', 'What you help with') + ' so they can ' + blank('iResult', 'what result', 'The result they get') + '.</p>' +
+        return '<p class="sentence">I serve ' + blank('iWho', 'who', 'Who you serve') + ' with ' + blank('iWhat', 'what', 'What you offer them') + ' so they can ' + blank('iResult', 'what result', 'The result they get') + '.</p>' +
           (S.nAud || arr('nWorry').length ? '<p style="margin-top:22px"><button type="button" class="mini" id="starter">Fill empty blanks from my answers</button></p><p class="note">You can change every word after.</p>' : '');
       },
       bind: function () {
@@ -477,6 +491,7 @@ textarea.line{resize:none;min-height:96px}
     { id: 'reveal', kick: 'Your plan', h: ['Here is your business,', 'planned from the end.'], noSkip: true, next: 'Start over',
       body: function () { return '<div class="reveal-tools"><button type="button" class="btn" id="pdf">Save as PDF</button><button type="button" class="btn ghost" id="another">Try another idea</button><button type="button" class="btn ghost" id="edit">Change my answers</button></div>' + vision() + assessment() +
         '<section class="offer" aria-labelledby="n6"><h2 id="n6">Step 06: then build it. <span class="s">Get it up and running while you test.</span></h2><p>You don\'t have to wait until every gap is closed. While you run your test, Launch Studio can build the site, the booking page or the tool, around the plan you just made. Start with a free homepage mockup: one image of what your homepage could look like.</p><div class="row"><a class="btn" href="https://www.medmasterscollaborative.com/gift#mockup" target="_blank" rel="noopener">Get my free mockup</a><a class="btn ghost" href="../" target="_top">See Launch Studio</a></div></section>' +
+        '<section class="diy" aria-labelledby="n7"><h2 id="n7">Building it on your own? <span class="s">Congratulations.</span></h2><p>That\'s a big step, and this plan is yours to keep. If you get stuck along the way, reach out. We\'re happy to help. And once it\'s up and running, show us what you built. We want to celebrate it with you.</p><div class="row"><a class="btn ghost" href="mailto:launchstudio@medmasterscollaborative.com?subject=Here%27s%20what%20I%20built">Show us what you built</a></div></section>' +
         '<p class="fine">Want it on paper? <a href="backward-design-your-business-worksheet.pdf" target="_top">Download the printable version</a>. Money examples here show how to do the math. They are not a promise of income or results.</p>'; },
       bind: function () {
         $('pdf').addEventListener('click', function () { var t = document.title; document.title = 'My Business Vision'; window.print(); setTimeout(function () { document.title = t; }, 500); });
@@ -494,7 +509,7 @@ textarea.line{resize:none;min-height:96px}
   // ---------- vision page ----------
   function ideaSentence() {
     if (!S.iWho && !S.iWhat && !S.iResult) return '';
-    return 'I help ' + (S.iWho || '...') + ' with ' + (S.iWhat || '...') + ' so they can ' + (S.iResult || '...') + '.';
+    return 'I serve ' + (S.iWho || '...') + ' with ' + (S.iWhat || '...') + ' so they can ' + (S.iResult || '...') + '.';
   }
   function kv(k, v) { return '<div><p class="v-k">' + esc(k) + '</p><p class="v-v' + (v ? '' : ' v-e') + '">' + (v ? esc(v) : 'Not answered yet') + '</p></div>'; }
   function tagList(a) { return a.length ? '<ul class="v-tags">' + a.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '<p class="v-v v-e">Not answered yet</p>'; }
@@ -510,7 +525,7 @@ textarea.line{resize:none;min-height:96px}
         '<div class="v-grid two" style="margin-top:10px"><div><p class="v-k">Way A: ' + (na ? na + ' customers at ' + money(a) : '') + '</p>' + vdots(na) + '</div><div><p class="v-k">Way B: ' + (nb ? nb + ' customers at ' + money(b) : '') + '</p>' + vdots(nb) + (nb > 40 ? '<p class="v-note">Showing 40 of ' + nb + '.</p>' : '') + '</div></div>' +
         '<p class="v-note">This is my planning number, not a promise of income. I will adjust it as I learn.</p>') +
       vsec('03', 'What I already bring', '<div class="v-grid"><div><p class="v-k">My skills</p>' + tagList(arr('skills')) + '</div>' + kv('People ask me for', S.asked) + '<div><p class="v-k">Who I know</p>' + tagList(arr('who')) + '</div></div>') +
-      vsec('04', 'The problem I will solve', (arr('nWorry').length || arr('nFix').length ? '<div class="v-grid two" style="margin-bottom:12px"><div><p class="v-k">What keeps them up at night</p>' + tagList(arr('nWorry')) + '</div><div><p class="v-k">How I could help</p>' + tagList(arr('nFix')) + '</div></div>' : '') + '<div class="v-grid">' + kv('Who has it', S.pWho) + kv('What they do now', S.pNow) + kv('Would they pay', S.pPay) + '</div>') +
+      vsec('04', 'The problem I will solve', (arr('nWorry').length || arr('nFix').length ? '<div class="v-grid two" style="margin-bottom:12px"><div><p class="v-k">What keeps them up at night</p>' + tagList(arr('nWorry')) + '</div><div><p class="v-k">How I could serve them</p>' + tagList(arr('nFix')) + '</div></div>' : '') + '<div class="v-grid">' + kv('Who has it', S.pWho) + kv('What they do now', S.pNow) + kv('Would they pay', S.pPay) + '</div>') +
       vsec('05', 'My first small test', '<div class="v-grid">' + kv('The test', S.tType) + kv('A yes means', S.tYes) + kv('Run it by', S.tDate) + '</div>') +
       '</div><footer class="v-foot"><span><b>Step 06: when the test says yes, build it.</b></span><span>medmasterscollaborative.com</span></footer></article>';
   }
@@ -562,7 +577,7 @@ textarea.line{resize:none;min-height:96px}
       case 'bring': return ['Your strengths aren\'t listed yet', ['Ask 3 people you trust: "What would you pay me to help you with?"', 'List every group you belong to, online and in person. These are your first customers and your word of mouth.']];
       case 'problem':
         if (S.pPay !== 'Yes') return ['You haven\'t confirmed people will pay', ['Look up who already sells this near you and what they charge. Competition is a good sign: it means people pay.', 'Ask 5 people who have the problem what they do now and what it costs them in money or time.', 'Ask one person for a small paid order. A yes with money is worth more than ten "I\'d buy that."']];
-        return ['Your idea needs a sharper sentence', ['Fill in all three blanks: who you help, with what, and the result they get.', 'Read it to a friend. If they can repeat it back, it\'s clear.']];
+        return ['Your idea needs a sharper sentence', ['Fill in all three blanks: who you serve, what you offer them, and the result they get.', 'Read it to a friend. If they can repeat it back, it\'s clear.']];
       case 'test': if (S.tType && S.tYes && !(S.tDate || '').trim()) return ['Your test has no date yet', ['Pick a date in the next 30 days and put it on your calendar.', 'Tell one person your date. It makes it real.']];
         return ['Your test isn\'t set yet', ['Choose one small test from step 05.', 'Decide what counts as a yes before you start, so the result is easy to read.', 'Put the test date on your calendar today.']];
     }
@@ -612,7 +627,7 @@ textarea.line{resize:none;min-height:96px}
     ['03', 'I bring', function () { return arr('skills').concat(S.asked ? [S.asked] : []).join(', '); }, 'skills'],
     ['03', 'I know', function () { return arr('who').join(', '); }, 'who'],
     ['04', 'They worry about', function () { return arr('nWorry').join(', '); }, 'nWorry'],
-    ['04', 'I could help with', function () { return arr('nFix').join(', '); }, 'nFix'],
+    ['04', 'How I could serve them', function () { return arr('nFix').join(', '); }, 'nFix'],
     ['04', 'My idea', ideaSentence, 'idea'],
     ['05', 'My test', function () { return [S.tType, S.tYes && 'yes = ' + S.tYes, S.tDate].filter(Boolean).join(', '); }, 'test']
   ];
@@ -632,10 +647,12 @@ textarea.line{resize:none;min-height:96px}
     cur = Math.max(0, Math.min(i, STEPS.length - 1)); S._step = cur; save();
     var st = STEPS[cur], q = $('q');
     var headTag = cur === 0 ? 'h1' : 'h2';
-    q.innerHTML = (st.kick ? '<p class="kick">' + (st.step ? '<b>' + st.step + '</b>' : '') + esc(st.kick) + '</p>' : '') +
-      '<' + headTag + ' id="qh" tabindex="-1">' + esc(st.h[0]) + ' <span class="s">' + esc(st.h[1]) + '</span></' + headTag + '>' +
-      (st.help ? '<p class="help">' + esc(st.help) + '</p>' : '') + (st.why ? '<p class="why">' + esc(st.why) + '</p>' : '') +
-      '<div class="body">' + st.body() + '</div>';
+    var intro = st.id === 'intro', rv = function (n) { return intro ? ' class="reveal" style="animation-delay:' + n + 's"' : ''; };
+    q.innerHTML = (intro ? '<figure class="intro-photo"><img src="img/owner-market.jpg" alt="A smiling vendor in an apron at their own market stall" width="1200" height="750"></figure>' : '') + (st.kick ? '<p class="kick">' + (st.step ? '<b>' + st.step + '</b>' : '') + esc(st.kick) + '</p>' : '') +
+      '<' + headTag + ' id="qh" tabindex="-1"' + rv(.3) + '>' + esc(st.h[0]) + ' <span class="s">' + esc(st.h[1]) + '</span></' + headTag + '>' +
+      (st.help ? '<p class="help"' + (intro ? ' style="animation-delay:.9s"' : '') + (intro ? ' data-r' : '') + '>' + esc(st.help) + '</p>' : '') + (st.why ? '<p class="why">' + esc(st.why) + '</p>' : '') +
+      '<div class="body"' + rv(1.4) + '>' + st.body() + '</div>';
+    if (intro) Array.prototype.forEach.call(q.querySelectorAll('[data-r]'), function (el) { el.classList.add('reveal'); });
     if (st.bind) st.bind();
     var total = STEPS.length - 2, at = Math.max(0, Math.min(cur, total));
     $('prog-text').textContent = cur === 0 ? 'About 10 minutes' : (cur === STEPS.length - 1 ? 'Done' : 'Question ' + cur + ' of ' + total);

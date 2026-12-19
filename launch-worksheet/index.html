@@ -81,8 +81,8 @@ textarea.line{resize:none;min-height:96px}
 .way h3{margin:0 0 4px;font-size:16px}
 .way .big{font:800 40px/1.1 var(--f);color:var(--champ)}
 .way .big small{font:400 15px var(--f);color:var(--soft)}
-.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:16px 0 8px;max-width:330px}
-.dots i{aspect-ratio:1;border-radius:50%;background:var(--ox)}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:4px 5px;margin:16px 0 8px;max-width:330px}
+.dots i{aspect-ratio:3/4;background:var(--ox);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Ccircle cx='6' cy='3.6' r='3.2'/%3E%3Cpath d='M0.6 16v-2.6C0.6 10 3 8 6 8s5.4 2 5.4 5.4V16z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Ccircle cx='6' cy='3.6' r='3.2'/%3E%3Cpath d='M0.6 16v-2.6C0.6 10 3 8 6 8s5.4 2 5.4 5.4V16z'/%3E%3C/svg%3E") center/contain no-repeat} /* person: head and shoulders */
 .dots i.o{background:#3A3A3F}
 .way .note{font-size:13px;color:var(--soft);margin:0}
 .price-row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
@@ -144,8 +144,8 @@ textarea.line{resize:none;min-height:96px}
 .v-tags{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none}
 .v-tags li{display:flex;align-items:center;gap:7px;font-weight:600}
 .v-tags li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ox);flex:none}
-.v-dots{display:grid;grid-template-columns:repeat(20,8px);gap:3px;margin:8px 0 4px}
-.v-dots i{width:8px;height:8px;border-radius:50%;background:var(--ox)}
+.v-dots{display:grid;grid-template-columns:repeat(20,9px);gap:3px;margin:8px 0 4px}
+.v-dots i{width:9px;height:12px;background:var(--ox);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Ccircle cx='6' cy='3.6' r='3.2'/%3E%3Cpath d='M0.6 16v-2.6C0.6 10 3 8 6 8s5.4 2 5.4 5.4V16z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Ccircle cx='6' cy='3.6' r='3.2'/%3E%3Cpath d='M0.6 16v-2.6C0.6 10 3 8 6 8s5.4 2 5.4 5.4V16z'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .v-foot{display:flex;justify-content:space-between;gap:20px;padding:16px 48px;background:var(--ch);color:var(--soft);font-size:11px}
 .v-foot b{color:var(--champ)}
 .next6{margin-top:40px;max-width:816px;padding:28px;border:1.5px solid var(--champ);border-radius:8px}
@@ -328,7 +328,7 @@ textarea.line{resize:none;min-height:96px}
     if (!n) return '';
     var per = n > 60 ? Math.ceil(n / 60) : 1, shown = Math.ceil(n / per), h = '';
     for (var i = 0; i < 60; i++) h += '<i' + (i < shown ? '' : ' class="o"') + '></i>';
-    return '<div class="dots" aria-hidden="true">' + h + '</div><p class="note">' + (per > 1 ? 'Each dot is about ' + per + ' customers.' : 'Each dot is one customer.') + '</p>';
+    return '<div class="dots" aria-hidden="true">' + h + '</div><p class="note">' + (per > 1 ? 'Each person is about ' + per + ' customers.' : 'Each person is one customer.') + '</p>';
   }
 
 
