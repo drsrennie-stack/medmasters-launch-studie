@@ -17,3 +17,7 @@ Tone rule (her words, Dec 19): connect with people's lives and dreams, emotional
 Description: Free. About 10 minutes. No experience needed.
 Button: Sign Up (or Learn More)
 Sample answers are shown on ad 6's phone screen.
+
+## Split test: ad 1 (moms) vs ad 7 (dads)
+Ad 7 is the same as ad 1 with the label "For stay-at-home dads" and "Lots of dads want both." Primary text for 7: Lots of dads want to pick up their kids from school and still run a business from home. I made a free walkthrough that helps you figure out what kind of business could fit your day. It takes about 10 minutes.
+Run both in the same ad set with the same budget and audience; keep the one with the lower cost per sign-up after about a week.
