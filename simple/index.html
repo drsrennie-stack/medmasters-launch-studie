@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../ls-favicon-32.png">
+<link rel="apple-touch-icon" href="../ls-favicon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Launch Studio by MedMasters | Simpler homepage preview</title>
+<meta name="description" content="Websites, online booking and marketing for new and small businesses. You bring the idea. We build the tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ch:#1B1B1D;--ch2:#2C2C31;--ox:#8B3A2E;--ox-dk:#6F2D23;--champ:#D9BC82;--white:#FAFAF9;--soft:#CFCFD3;--grey:#4A4A4F;--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--white);color:var(--ch);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;color:var(--ch);padding:10px 16px;z-index:20;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--champ);outline-offset:3px}
+.light :focus-visible{outline-color:var(--ox)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+a{color:inherit}
+.preview-note{background:var(--champ);color:var(--ch);text-align:center;font-size:14px;font-weight:600;padding:8px 16px;margin:0}
+/* header */
+.site{background:var(--ch);color:var(--white)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.mark{text-decoration:none;line-height:1}
+.mark b{display:block;font:600 18px var(--serif);letter-spacing:.3em;text-transform:uppercase}
+.mark span{display:block;font:700 9px var(--f);letter-spacing:.3em;text-transform:uppercase;color:var(--champ);margin-top:5px}
+.site ul{display:flex;align-items:center;gap:26px;margin:0;padding:0;list-style:none;font-size:15px}
+.site li a{text-decoration:none}
+.site li a:hover{color:var(--champ)}
+@media (max-width:760px){.site .hide-sm{display:none}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:2px solid var(--ox);background:var(--ox);color:#fff;border-radius:6px;text-decoration:none;font:700 13px var(--f);letter-spacing:.14em;text-transform:uppercase;transition:transform .2s,background .2s}
+.btn:hover{background:var(--ox-dk);border-color:var(--ox-dk);transform:translateY(-2px)}
+.btn.gold{background:var(--champ);border-color:var(--champ);color:var(--ch)}
+.btn.gold:hover{background:#E6CFA0;border-color:#E6CFA0}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.sm{min-height:44px;padding:0 18px}
+/* sections */
+section{padding:clamp(56px,8vw,96px) 0}
+.dark{background:var(--ch);color:var(--white)}
+.eb{margin:0 0 12px;font:700 12px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ox)}
+.dark .eb{color:var(--champ)}
+h1,h2{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(30px,4vw,46px)}
+h1 .s,h2 .s{display:block;font-weight:300;color:var(--champ)}
+.light h2 .s{color:var(--ox)}
+.lead{margin:16px 0 0;max-width:60ch;font-size:19px;color:var(--grey)}
+.dark .lead{color:var(--soft)}
+/* hero */
+.hero{padding:clamp(56px,9vw,110px) 0 clamp(56px,8vw,90px)}
+.hook{margin:0 0 18px;font:300 clamp(22px,2.6vw,28px)/1.4 var(--f);color:var(--soft)}
+.hook b{font-weight:700;color:var(--white)}
+.hook s{text-decoration-color:var(--ox);text-decoration-thickness:3px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:15ch}
+.hero .lead{font-size:20px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:34px}
+.txt-link{color:var(--champ);font-weight:600;text-underline-offset:5px}
+/* people motif */
+.crowd{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 18px;color:var(--champ)}
+.crowd svg{width:18px;height:22px;fill:currentColor}
+.crowd svg.o{opacity:.3}
+/* three ways */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.way{display:flex;flex-direction:column;border-radius:16px;padding:28px 26px;transition:transform .2s,box-shadow .2s}
+.way:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.12)}
+.way.c1{background:var(--champ);color:var(--ch)}
+.way.c2{background:var(--ox);color:#fff}
+.way.c3{background:var(--ch);color:var(--white)}
+.way .q{margin:0 0 6px;font:700 12px var(--f);letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+.way h3{margin:0 0 10px;font:800 24px/1.2 var(--f)}
+.way p{margin:0 0 22px;flex:1}
+.way .free{align-self:flex-start;display:inline-block;margin-bottom:14px;padding:4px 10px;border-radius:4px;font:700 11px var(--f);letter-spacing:.16em;text-transform:uppercase;background:rgba(0,0,0,.18)}
+.way.c1 .free{background:var(--ch);color:var(--champ)}
+.way.c1 .crowd{color:var(--ch)}
+.way.c2 .crowd{color:#fff}
+.way .btn{align-self:flex-start}
+.way.c1 .btn{background:var(--ch);border-color:var(--ch);color:#fff}
+.way.c2 .btn{background:#fff;border-color:#fff;color:var(--ox)}
+.extra{margin:22px 0 0;font-size:15px;color:var(--grey)}
+.extra a{color:var(--ox);font-weight:700}
+/* build */
+.build{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px;list-style:none;padding:0}
+.build li{background:var(--ch2);border:1px solid #3E3E44;border-radius:16px;padding:26px 22px}
+.build .n{font:300 34px/1 var(--f);color:var(--champ)}
+.build h3{margin:14px 0 8px;font:800 19px/1.25 var(--f)}
+.build p{margin:0;color:var(--soft);font-size:15px}
+/* proof */
+.proof{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.steps{list-style:none;margin:24px 0 0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 18px 54px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--ox);color:#fff;display:grid;place-content:center;font-weight:700}
+.steps b{display:block}
+.quote-card{background:var(--ox);color:#fff;border-radius:16px;padding:34px 32px}
+.quote-card p{margin:0 0 14px;font:300 24px/1.4 var(--f)}
+.quote-card small{display:block;font-size:13px;opacity:.9}
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.price{background:#fff;border-radius:16px;padding:28px 26px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.price h3{margin:0 0 6px;font:800 20px var(--f)}
+.price .amt{margin:0 0 10px;font:800 36px/1 var(--f);color:var(--ox)}
+.price .amt small{font:300 16px var(--f);color:var(--grey)}
+.price p{margin:0;color:var(--grey);font-size:15px}
+.bt{margin-top:18px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--champ);border-radius:16px;padding:26px 28px}
+.bt h3{margin:0;font:800 22px var(--f)}
+.bt p{margin:0}
+.fine{margin:16px 0 0;font-size:13px;color:var(--grey)}
+.fine a{color:var(--ox);font-weight:600}
+/* about */
+.about{display:grid;grid-template-columns:240px 1fr;gap:clamp(24px,5vw,56px);align-items:start}
+.about img{width:100%;height:auto;border-radius:16px;display:block}
+.about p{margin:0 0 14px;color:var(--soft);max-width:62ch}
+.about p.big{font:300 24px/1.4 var(--f);color:var(--white)}
+.about p.big b{font-weight:800;color:var(--champ)}
+/* faq */
+.faq{max-width:820px;margin-top:30px}
+.faq details{border-bottom:1px solid #E1E1E4;padding:4px 0}
+.faq summary{display:flex;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{color:var(--ox);font-weight:300;font-size:26px;line-height:1}
+.faq details[open] .pm{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;color:var(--grey);max-width:68ch}
+/* contact */
+.contact{text-align:center}
+.contact .lead{margin-left:auto;margin-right:auto}
+.contact .cta-row{justify-content:center}
+footer{background:#121214;color:var(--soft);font-size:14px;padding:30px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer ul{display:flex;flex-wrap:wrap;gap:18px;margin:0;padding:0;list-style:none}
+footer a{color:var(--soft)}
+@media (max-width:900px){.ways,.prices{grid-template-columns:1fr}.build{grid-template-columns:1fr 1fr}.proof,.about{grid-template-columns:1fr}.about img{max-width:220px}.bt{grid-template-columns:1fr}}
+@media (max-width:520px){.build{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" target="_top">Skip to main content</a>
+<p class="preview-note">Preview: a simpler version of the Launch Studio homepage. <a href="../" target="_top">See the current page</a>.</p>
+<header class="site">
+  <div class="wrap bar">
+    <a class="mark" href="#top" target="_top" aria-label="Launch Studio by MedMasters, back to top"><b>Launch Studio</b><span>by MedMasters</span></a>
+    <nav aria-label="Main"><ul>
+      <li class="hide-sm"><a href="#build" target="_top">What we build</a></li>
+      <li class="hide-sm"><a href="#pricing" target="_top">Pricing</a></li>
+      <li class="hide-sm"><a href="#about" target="_top">About</a></li>
+      <li><a class="btn gold sm" href="#contact" target="_top">Let's talk</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero dark" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="hook">Have a great business idea? Then you hit the wall: <b><s>the tech</s></b>, <b><s>the learning curve</s></b>, <b><s>the cost</s></b>.</p>
+      <h1 id="hero-title">This is your year. <span class="s">Let's build it, then grow it together.</span></h1>
+      <p class="lead">You bring the idea. We build the tech: your website, booking and marketing.</p>
+      <div class="cta-row">
+        <a class="btn" href="#start" target="_top">Find your starting point</a>
+        <a class="txt-link" href="https://calendly.com/medmasterslaunchstudio/30min" target="_blank" rel="noopener">or book a free 30-minute call<span class="sr"> (opens Calendly in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <p class="eb">Three free ways to start</p>
+      <h2 id="start-title">Wherever you are, <span class="s">there's a first step.</span></h2>
+      <div class="ways">
+        <article class="way c1">
+          <div class="crowd" aria-hidden="true" data-people="5" data-on="1"></div>
+          <p class="q">Still shaping the idea?</p>
+          <h3>Plan it backward</h3>
+          <span class="free">Free · 10 minutes</span>
+          <p>A short walkthrough that turns your idea into a one-page plan, with what's strong and what to test first.</p>
+          <a class="btn sm" href="../worksheet/get/" target="_top">Start the walkthrough</a>
+        </article>
+        <article class="way c2">
+          <div class="crowd" aria-hidden="true" data-people="5" data-on="3"></div>
+          <p class="q">Want to see it first?</p>
+          <h3>Get a homepage mockup</h3>
+          <span class="free">Free</span>
+          <p>One image of what your homepage could look like, made for your business. No cost and no commitment.</p>
+          <a class="btn sm" href="https://www.medmasterscollaborative.com/gift#mockup" target="_blank" rel="noopener">Request my mockup<span class="sr"> (opens in a new tab)</span></a>
+        </article>
+        <article class="way c3">
+          <div class="crowd" aria-hidden="true" data-people="5" data-on="5"></div>
+          <p class="q">Ready to build?</p>
+          <h3>Talk it through</h3>
+          <span class="free">Free · 30 minutes</span>
+          <p>A relaxed Zoom call about where you are, where you want to go and what feels comfortable to invest.</p>
+          <a class="btn gold sm" href="https://calendly.com/medmasterslaunchstudio/30min" target="_blank" rel="noopener">Book a call<span class="sr"> (opens Calendly in a new tab)</span></a>
+        </article>
+      </div>
+      <p class="extra">Weighing what to do yourself? Try the <a href="../worksheet/diy-or-hire/" target="_top">Do it yourself or hire it calculator</a>.</p>
+    </div>
+  </section>
+
+  <section class="dark" id="build" aria-labelledby="build-title">
+    <div class="wrap">
+      <p class="eb">What we build</p>
+      <h2 id="build-title">Everything between a new idea <span class="s">and a full calendar.</span></h2>
+      <p class="lead">Nothing is a fixed package. We pick the pieces that fit your business now and add more as you grow.</p>
+      <ol class="build">
+        <li><span class="n" aria-hidden="true">01</span><h3>Websites and landing pages</h3><p>From one landing page to a full site. Mobile-ready and accessible from day one.</p></li>
+        <li><span class="n" aria-hidden="true">02</span><h3>Online booking</h3><p>Every Book button connected, with confirmation pages so clients know what happens next.</p></li>
+        <li><span class="n" aria-hidden="true">03</span><h3>Monthly marketing</h3><p>Posts planned with you and scheduled for you. Paid ads only when they make sense.</p></li>
+        <li><span class="n" aria-hidden="true">04</span><h3>Tools, apps and courses</h3><p>Custom tools, booking flows and online courses, designed by a Learning Architect.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="light" id="proof" aria-labelledby="proof-title">
+    <div class="wrap proof">
+      <div>
+        <p class="eb">Case study</p>
+        <h2 id="proof-title">A new med spa, <span class="s">built in the right order.</span></h2>
+        <p class="lead">Refinery Aesthetics in Bancroft, Wisconsin needed to get found, earn trust and make booking easy, all before opening day.</p>
+        <ol class="steps">
+          <li><b>The foundation</b>A website that matches the feel of the space, with booking on every page.</li>
+          <li><b>A way to collect interest</b>A waitlist and a founders offer, so people could raise their hand early.</li>
+          <li><b>Then reach</b>Small Facebook and Instagram campaigns pointed at those pages.</li>
+        </ol>
+        <a class="btn line sm" href="../case-studies/" target="_top">Read the case study</a>
+      </div>
+      <div class="quote-card">
+        <p>Prove the interest, then build. That order works for almost any idea.</p>
+        <small>Every business and market is different, so results vary.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="pricing" aria-labelledby="price-title" style="padding-top:0">
+    <div class="wrap">
+      <p class="eb">Pricing</p>
+      <h2 id="price-title">Starting points <span class="s">for every budget.</span></h2>
+      <div class="prices">
+        <article class="price"><h3>Landing page</h3><p class="amt"><small>from</small> $499</p><p>One page with one clear booking or contact action.</p></article>
+        <article class="price"><h3>Website</h3><p class="amt"><small>from</small> $750</p><p>Up to 3 pages using your text and photos.</p></article>
+        <article class="price"><h3>Monthly marketing</h3><p class="amt"><small>from</small> $99<small> a month</small></p><p>Branded posts, site updates and a plain monthly report. No ad budget needed.</p></article>
+      </div>
+      <div class="bt">
+        <div class="crowd" aria-hidden="true" data-people="3" data-on="3" style="margin:0;color:var(--ox)"></div>
+        <div><h3>Better Together</h3><p>Can't buy it all upfront? Pay over time or start smaller. A $750 website can be $150 down and six payments of $100.</p></div>
+        <a class="btn sm" href="#contact" target="_top">Ask about it</a>
+      </div>
+      <p class="fine">Starting prices, not quotes. Your price is set after your consult. <a href="../#plans" target="_top">See every plan and the ballpark calculator</a>.</p>
+    </div>
+  </section>
+
+  <section class="dark" id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <img src="../sharilyn.jpg" width="220" height="310" alt="Dr. Sharilyn Rennie">
+      <div>
+        <p class="eb">Why I started Launch Studio</p>
+        <h2 id="about-title" class="sr">About Dr. Sharilyn Rennie</h2>
+        <p class="big">I know what it's like to have a good idea and <b>no idea where to start.</b></p>
+        <p>The learning curve was huge, everything else still needed doing, and the delay cost me time I couldn't get back. I built Launch Studio so no one has to start that way.</p>
+        <p>I'm Dr. Sharilyn Rennie, founder and Learning Architect of MedMasters Collaborative. We start with what you need and what you can afford, and grow from there. Start where you are. I'll be there as you scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="eb">Questions</p>
+      <h2 id="faq-title">What owners ask <span class="s">first.</span></h2>
+      <div class="faq">
+        <details><summary><span>Do I need an advertising budget?</span><span class="pm" aria-hidden="true">+</span></summary><p>No. Many businesses start with a website, local listings and regular posts. When ads make sense, we plan a budget together. Ad spend is paid directly to the platform, separate from studio fees.</p></details>
+        <details><summary><span>Can I pay for a website over time?</span><span class="pm" aria-hidden="true">+</span></summary><p>Yes. Through Better Together, website projects can be paid in installments, with the terms put in writing before we start.</p></details>
+        <details><summary><span>Do I need any technical skills?</span><span class="pm" aria-hidden="true">+</span></summary><p>None. You bring what you know about your business and your customers. We handle the build, the setup and the updates.</p></details>
+        <details><summary><span>Can you guarantee results?</span><span class="pm" aria-hidden="true">+</span></summary><p>No honest marketer can. What we commit to is shared goals, honest tracking, a monthly review and adjusting the plan with you.</p></details>
+      </div>
+      <p class="fine"><a href="../#faq" target="_top">See all questions</a></p>
+    </div>
+  </section>
+
+  <section class="dark contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eb">Free consult</p>
+      <h2 id="contact-title">Let's build something <span class="s">together.</span></h2>
+      <p class="lead">A relaxed first conversation about your business. You decide if and when to begin, with no pressure.</p>
+      <div class="cta-row">
+        <a class="btn gold" href="https://calendly.com/medmasterslaunchstudio/30min" target="_blank" rel="noopener">Book a free call<span class="sr"> (opens Calendly in a new tab)</span></a>
+        <a class="btn line" href="https://www.medmasterscollaborative.com/launch-studio-medmasters-collaborative#kajabi-start" target="_top">Send a request</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">© 2026 MedMasters Collaborative, LLC. Results vary. Prices are starting prices, not quotes.</p>
+    <nav aria-label="Footer"><ul>
+      <li><a href="../case-studies/" target="_top">Case studies</a></li>
+      <li><a href="../#founding" target="_top">Founding partners</a></li>
+      <li><a href="../refer/" target="_top">Refer a business</a></li>
+      <li><a href="../terms/" target="_top">Terms</a></li>
+    </ul></nav>
+  </div>
+</footer>
+<script>
+(function () {
+  var P = '<path d="M10 0a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM0 24c0-7 4.5-12 10-12s10 5 10 12z"/>';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-people]'), function (el) {
+    var n = +el.getAttribute('data-people'), on = +el.getAttribute('data-on'), h = '';
+    for (var i = 0; i < n; i++) h += '<svg viewBox="0 0 20 24" focusable="false"' + (i < on ? '' : ' class="o"') + '>' + P + '</svg>';
+    el.innerHTML = h;
+  });
+})();
+</script>
+<!-- Iframe height sender for Kajabi / GitHub Pages embeds -->
+<script>
+(function () {
+  var id = 'medmasters-launch-studio-home-simple';
+  function send() {
+    var h = Math.ceil(document.body.getBoundingClientRect().bottom + window.pageYOffset);
+    try { window.parent.postMessage({ id: id, type: 'iframe-height', height: h }, '*'); } catch (e) {}
+  }
+  if ('ResizeObserver' in window) { new ResizeObserver(send).observe(document.body); }
+  window.addEventListener('load', send);
+  window.addEventListener('resize', send);
+  send();
+})();
+</script>
+</body>
+</html>
