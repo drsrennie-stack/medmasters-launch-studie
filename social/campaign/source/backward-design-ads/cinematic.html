@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cinematic BD ad | Launch Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<!-- Photo: Pexels photo 6297624 (free to use under the Pexels license). Stock models, never presented as clients. -->
+<style>
+:root{--ch:#1B1B1D;--ox:#8B3A2E;--champ:#D9BC82;--white:#FAFAF9;--soft:#CFCFD3;--f:"Plus Jakarta Sans",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ch);font-family:var(--f);-webkit-font-smoothing:antialiased;color:var(--white)}
+.ad{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ch)}
+.feed.ad{height:1350px}
+.photo{position:absolute;left:0;right:0;top:0;height:1160px;overflow:hidden}
+.feed .photo{height:760px}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform-origin:45% 40%}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,29,.8) 0%,rgba(27,27,29,.45) 16%,rgba(27,27,29,0) 32%,rgba(27,27,29,0) 55%,var(--ch) 100%)}
+.mark{position:absolute;left:80px;top:250px;line-height:1;z-index:2}
+.feed .mark{top:70px}
+.mark b{display:block;font:500 30px var(--serif);letter-spacing:.32em;text-transform:uppercase;color:#fff}
+.mark span{display:block;font:700 13px var(--f);letter-spacing:.3em;text-transform:uppercase;margin-top:12px;color:var(--champ)}
+.copy{position:absolute;left:80px;right:80px;top:960px;z-index:2}
+.feed .copy{top:640px}
+.eyebrow{font:700 19px var(--f);letter-spacing:.26em;text-transform:uppercase;color:var(--champ);margin-bottom:26px}
+h1{font:800 92px/1.0 var(--f);letter-spacing:-.04em}
+.feed h1{font-size:80px}
+h1 .m,h1 .s{display:block}
+h1 .s{font-weight:300;letter-spacing:-.025em;color:var(--champ);margin-top:8px}
+.lead{font:400 35px/1.45 var(--f);color:var(--soft);margin-top:32px}
+.feed .lead{font-size:31px;margin-top:24px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:48px}
+.feed .foot{margin-top:28px}
+.cta{background:var(--ox);color:#fff;font:800 24px var(--f);letter-spacing:.16em;text-transform:uppercase;padding:26px 40px;border-radius:4px}
+.fine{font-size:20px;color:var(--soft)}
+</style></head><body>
+<section class="ad" id="ad">
+  <div class="photo"><img src="photo-parent-laptop.jpg" alt=""></div>
+  <div class="mark"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div class="copy">
+    <p class="eyebrow">For stay-at-home moms</p>
+    <h1><span class="m">Pick up your kids from school.</span><span class="s">Run a business from home.</span></h1>
+    <p class="lead">Lots of moms want both. I made a free walkthrough that helps you figure out what kind of business could fit your day. It takes about 10 minutes.</p>
+    <div class="foot"><p class="fine">Free. About 10 minutes.</p><p class="cta">Try it free</p></div>
+  </div>
+</section>
+<script>
+var q=new URLSearchParams(location.search);if(q.get('fmt')==='feed')document.getElementById('ad').classList.add('feed');
+if(q.get('mom2')){const i=document.querySelector('.photo img');i.src='photo-mom-laptop-2.jpg';i.style.objectPosition='78% 45%';i.style.transformOrigin='70% 40%';}
+if(q.get('dad')){document.querySelector('.photo img').src='photo-dad-laptop.jpg';document.querySelector('.eyebrow').textContent='For stay-at-home dads';document.querySelector('.lead').textContent=document.querySelector('.lead').textContent.replace('moms','dads');}
+</script>
+</body></html>

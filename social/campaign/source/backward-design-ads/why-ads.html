@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Backward Design "why" ads | Launch Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<!-- Six ads built around why people start: time with family, an idea, a small start,
+     helping others, freedom, a personal plan. ?ad=1..6 picks one, ?fmt=feed|story picks the size. -->
+<style>
+:root{--ch:#1B1B1D;--ox:#8B3A2E;--champ:#D9BC82;--white:#FAFAF9;--soft:#CFCFD3;--grey:#4A4A4F;--line:#E5E5E7;--f:"Plus Jakarta Sans",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:var(--f);-webkit-font-smoothing:antialiased}
+body.one{background:none}
+.ad{position:relative;overflow:hidden;margin:0 auto 40px;display:flex;flex-direction:column;padding:80px}
+body.one .ad{margin:0}
+.feed{width:1080px;height:1350px}
+.story{width:1080px;height:1920px;padding:250px 80px 340px}
+.dark{background:var(--ch);color:var(--white)}
+.light{background:#fff;color:var(--ch)}
+.ox{background:var(--ox);color:#fff}
+.mark{line-height:1}
+.mark b{display:block;font:500 30px var(--serif);letter-spacing:.32em;text-transform:uppercase}
+.mark span{display:block;font:700 13px var(--f);letter-spacing:.3em;text-transform:uppercase;margin-top:12px;color:var(--champ)}
+.light .mark span{color:var(--ox)}
+.ox .mark span{color:#F1D9C9}
+.body{margin-top:auto;margin-bottom:auto}
+.eyebrow{font:700 19px var(--f);letter-spacing:.26em;text-transform:uppercase;margin-bottom:30px}
+.dark .eyebrow{color:var(--champ)}
+.light .eyebrow{color:var(--ox)}
+.ox .eyebrow{color:#F1D9C9}
+h1{font:800 92px/1.0 var(--f);letter-spacing:-.04em}
+h1 .s{display:block;font-weight:300;letter-spacing:-.025em;margin-top:8px}
+.dark h1 .s{color:var(--champ)}
+.light h1 .s{color:var(--ox)}
+.ox h1 .s{color:#F6E3D6}
+.lead{font:400 35px/1.45 var(--f);margin-top:36px;max-width:880px}
+.dark .lead{color:var(--soft)}
+.light .lead{color:var(--grey)}
+.ox .lead{color:#F6E3D6}
+.big{font:300 260px/.85 var(--f);letter-spacing:-.06em;margin-bottom:28px}
+.dark .big{color:var(--champ)}
+.light .big{color:var(--ox)}
+.rows{list-style:none;margin-top:44px;max-width:900px}
+.rows li{display:grid;grid-template-columns:120px 1fr;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.light .rows li{border-bottom-color:var(--line)}
+.rows li:first-child{border-top:1px solid rgba(255,255,255,.22)}
+.light .rows li:first-child{border-top-color:var(--line)}
+.rows .n{font:300 54px/1 var(--f);letter-spacing:-.03em}
+.dark .rows .n{color:var(--champ)}
+.light .rows .n{color:var(--ox)}
+.ox .rows .n{color:#F6E3D6}
+.rows .t{font:700 36px/1.2 var(--f);letter-spacing:-.02em}
+.rows .t small{display:block;font:400 24px/1.4 var(--f);margin-top:6px;letter-spacing:0;opacity:.85}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.cta{display:inline-block;background:var(--ox);color:#fff;font:800 24px var(--f);letter-spacing:.16em;text-transform:uppercase;padding:26px 40px;border-radius:4px;white-space:nowrap}
+.ox .cta{background:#fff;color:var(--ox)}
+.fine{font-size:20px;line-height:1.4;max-width:520px}
+.dark .fine{color:var(--soft)}
+.light .fine{color:var(--grey)}
+.ox .fine{color:#F6E3D6}
+.split{display:grid;grid-template-columns:1fr 360px;gap:50px;align-items:center}
+.phone{border:14px solid #0B0B0C;border-radius:58px;background:#0B0B0C;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.phone img{display:block;width:100%;border-radius:44px}
+.story .split{grid-template-columns:1fr}
+.story .mark{margin-bottom:60px}
+.story .phone{width:270px;margin:40px auto 0}
+.story h1{font-size:100px}
+.story .big{font-size:300px}
+</style></head><body>
+
+<!-- 1. Time with family -->
+<section class="ad dark" data-ad="1">
+  <div class="mark"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div class="body">
+    <p class="eyebrow">For stay-at-home moms</p>
+    <h1>Pick up your kids from school. <span class="s">Run a business from home.</span></h1>
+    <p class="lead">Lots of moms want both. I made a free walkthrough that helps you figure out what kind of business could fit your day. It takes about 10 minutes.</p>
+  </div>
+  <div class="foot"><p class="fine">Free. About 10 minutes.</p><p class="cta">Try it free</p></div>
+</section>
+
+<!-- 2. An idea, no starting point -->
+<section class="ad light" data-ad="2">
+  <div class="mark"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div class="body">
+    <p class="eyebrow">Backward design your business</p>
+    <h1>"I have an idea. <span class="s">I just don't know where to start."</span></h1>
+    <p class="lead">Start with what you want it to do for you. Then figure out the first small step. I made a free walkthrough that helps.</p>
+  </div>
+  <div class="foot"><p class="fine">Free 10-minute walkthrough. See your idea on one page.</p><p class="cta">Start here</p></div>
+</section>
+
+<!-- 3. A small start -->
+<section class="ad dark" data-ad="3">
+  <div class="mark"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div class="body">
+    <p class="eyebrow">Test it before you build it</p>
+    <h1>Spend $100 on ads. <span class="s">Not months building something nobody wants.</span></h1>
+    <p class="lead">A simple page and a small local ad will tell you if people want your idea. My free walkthrough helps you plan the test.</p>
+  </div>
+  <div class="foot"><p class="fine">Free. About 10 minutes.</p><p class="cta">Try it free</p></div>
+</section>
+
+<!-- 4. Helping others -->
+<section class="ad light" data-ad="4">
+  <div class="mark"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div class="body">
+    <p class="eyebrow">Backward design your business</p>
+    <h1>Who do you want to serve? <span class="s">Start there.</span></h1>
+    <p class="lead">Good businesses fix a real problem for real people. My free walkthrough helps you figure out how you can serve them.</p>
+  </div>
+  <div class="foot"><p class="fine">Free. About 10 minutes.</p><p class="cta">Find yours</p></div>
+</section>
+
+<!-- 5. Freedom -->
+<section class="ad ox" data-ad="5">
+  <div class="mark"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div class="body">
+    <h1>Build the business <span class="s">around your life.</span></h1>
+    <ul class="rows">
+      <li><span class="n">01</span><span class="t">Your hours<small>The time you want to keep for yourself</small></span></li>
+      <li><span class="n">02</span><span class="t">Your place<small>Home, an office, or anywhere</small></span></li>
+      <li><span class="n">03</span><span class="t">Your number<small>What it needs to bring in each month</small></span></li>
+    </ul>
+  </div>
+  <div class="foot"><p class="fine">Free 10-minute walkthrough. Start with the end.</p><p class="cta">Try it free</p></div>
+</section>
+
+<!-- 6. A personal plan -->
+<section class="ad dark" data-ad="6">
+  <div class="mark"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div class="body split">
+    <div>
+      <p class="eyebrow">Free 10-minute walkthrough</p>
+      <h1>Your goals. Your plan. <span class="s">Not a template.</span></h1>
+      <p class="lead">Answer a few questions about your life. See your idea on one page, with what's working and what to try first.</p>
+    </div>
+    <div class="phone"><img src="screen-checkup.png" alt=""></div>
+  </div>
+  <div class="foot"><p class="fine">Sample answers shown.</p><p class="cta">Try it free</p></div>
+</section>
+
+<!-- 7. Time with family, dad version (split test with 1) -->
+<section class="ad dark" data-ad="7">
+  <div class="mark"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div class="body">
+    <p class="eyebrow">For stay-at-home dads</p>
+    <h1>Pick up your kids from school. <span class="s">Run a business from home.</span></h1>
+    <p class="lead">Lots of dads want both. I made a free walkthrough that helps you figure out what kind of business could fit your day. It takes about 10 minutes.</p>
+  </div>
+  <div class="foot"><p class="fine">Free. About 10 minutes.</p><p class="cta">Try it free</p></div>
+</section>
+
+<script>
+var q=new URLSearchParams(location.search),a=q.get('ad'),fmt=q.get('fmt')||'feed';
+[].forEach.call(document.querySelectorAll('.ad'),function(el){el.classList.add(fmt);if(a&&el.dataset.ad!==a)el.style.display='none';});
+if(a)document.body.classList.add('one');
+</script>
+</body></html>
