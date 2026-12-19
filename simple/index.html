@@ -63,10 +63,6 @@ h1 .s,h2 .s{display:block;font-weight:300;color:var(--champ)}
 .hero .lead{font-size:20px}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:34px}
 .txt-link{color:var(--champ);font-weight:600;text-underline-offset:5px}
-/* people motif */
-.crowd{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 18px;color:var(--champ)}
-.crowd svg{width:18px;height:22px;fill:currentColor}
-.crowd svg.o{opacity:.3}
 /* three ways */
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .way{display:flex;flex-direction:column;border-radius:16px;padding:28px 26px;transition:transform .2s,box-shadow .2s}
@@ -79,8 +75,6 @@ h1 .s,h2 .s{display:block;font-weight:300;color:var(--champ)}
 .way p{margin:0 0 22px;flex:1}
 .way .free{align-self:flex-start;display:inline-block;margin-bottom:14px;padding:4px 10px;border-radius:4px;font:700 11px var(--f);letter-spacing:.16em;text-transform:uppercase;background:rgba(0,0,0,.18)}
 .way.c1 .free{background:var(--ch);color:var(--champ)}
-.way.c1 .crowd{color:var(--ch)}
-.way.c2 .crowd{color:#fff}
 .way .btn{align-self:flex-start}
 .way.c1 .btn{background:var(--ch);border-color:var(--ch);color:#fff}
 .way.c2 .btn{background:#fff;border-color:#fff;color:var(--ox)}
@@ -108,7 +102,7 @@ h1 .s,h2 .s{display:block;font-weight:300;color:var(--champ)}
 .price .amt{margin:0 0 10px;font:800 36px/1 var(--f);color:var(--ox)}
 .price .amt small{font:300 16px var(--f);color:var(--grey)}
 .price p{margin:0;color:var(--grey);font-size:15px}
-.bt{margin-top:18px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--champ);border-radius:16px;padding:26px 28px}
+.bt{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;background:var(--champ);border-radius:16px;padding:26px 28px}
 .bt h3{margin:0;font:800 22px var(--f)}
 .bt p{margin:0}
 .fine{margin:16px 0 0;font-size:13px;color:var(--grey)}
@@ -173,7 +167,6 @@ footer a{color:var(--soft)}
       <h2 id="start-title">Wherever you are, <span class="s">there's a first step.</span></h2>
       <div class="ways">
         <article class="way c1">
-          <div class="crowd" aria-hidden="true" data-people="5" data-on="1"></div>
           <p class="q">Still shaping the idea?</p>
           <h3>Plan it backward</h3>
           <span class="free">Free · 10 minutes</span>
@@ -181,7 +174,6 @@ footer a{color:var(--soft)}
           <a class="btn sm" href="../worksheet/get/" target="_top">Start the walkthrough</a>
         </article>
         <article class="way c2">
-          <div class="crowd" aria-hidden="true" data-people="5" data-on="3"></div>
           <p class="q">Want to see it first?</p>
           <h3>Get a homepage mockup</h3>
           <span class="free">Free</span>
@@ -189,7 +181,6 @@ footer a{color:var(--soft)}
           <a class="btn sm" href="https://www.medmasterscollaborative.com/gift#mockup" target="_blank" rel="noopener">Request my mockup<span class="sr"> (opens in a new tab)</span></a>
         </article>
         <article class="way c3">
-          <div class="crowd" aria-hidden="true" data-people="5" data-on="5"></div>
           <p class="q">Ready to build?</p>
           <h3>Talk it through</h3>
           <span class="free">Free · 30 minutes</span>
@@ -245,11 +236,10 @@ footer a{color:var(--soft)}
         <article class="price"><h3>Monthly marketing</h3><p class="amt"><small>from</small> $99<small> a month</small></p><p>Branded posts, site updates and a plain monthly report. No ad budget needed.</p></article>
       </div>
       <div class="bt">
-        <div class="crowd" aria-hidden="true" data-people="3" data-on="3" style="margin:0;color:var(--ox)"></div>
         <div><h3>Better Together</h3><p>Can't buy it all upfront? Pay over time or start smaller. A $750 website can be $150 down and six payments of $100.</p></div>
         <a class="btn sm" href="#contact" target="_top">Ask about it</a>
       </div>
-      <p class="fine">Starting prices, not quotes. Your price is set after your consult. <a href="../#plans" target="_top">See every plan and the ballpark calculator</a>.</p>
+      <p class="fine">Starting prices, not quotes. Your price is set after your consult. <a href="../pricing/" target="_top">See every plan and the price calculator</a>.</p>
     </div>
   </section>
 
@@ -304,16 +294,6 @@ footer a{color:var(--soft)}
     </ul></nav>
   </div>
 </footer>
-<script>
-(function () {
-  var P = '<path d="M10 0a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM0 24c0-7 4.5-12 10-12s10 5 10 12z"/>';
-  Array.prototype.forEach.call(document.querySelectorAll('[data-people]'), function (el) {
-    var n = +el.getAttribute('data-people'), on = +el.getAttribute('data-on'), h = '';
-    for (var i = 0; i < n; i++) h += '<svg viewBox="0 0 20 24" focusable="false"' + (i < on ? '' : ' class="o"') + '>' + P + '</svg>';
-    el.innerHTML = h;
-  });
-})();
-</script>
 <!-- Iframe height sender for Kajabi / GitHub Pages embeds -->
 <script>
 (function () {
