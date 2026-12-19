@@ -193,6 +193,13 @@ textarea.line{resize:none;min-height:96px}
 .cmp li{grid-template-columns:200px 1fr 40px}
 .cmp .cur .fill{background:var(--ox)}
 .cmp .old .fill{background:#8A8A90}
+.diy{margin-top:20px;max-width:816px;padding:28px 32px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.q .diy h2{margin:0 0 8px;font:800 24px/1.2 var(--f);color:var(--ch)}
+.q .diy h2 .s{display:block;font-weight:300;color:var(--ox)}
+.diy p{margin:0 0 16px;max-width:60ch;color:#3A3A3F}
+.diy .btn.ghost{background:transparent;color:var(--ox);border-color:var(--ox)}
+.diy .btn.ghost:hover{background:var(--ox);color:#fff}
+.diy :focus-visible{outline-color:var(--ox)}
 .offer{margin-top:40px;max-width:816px;padding:32px;border-radius:8px;background:var(--ox);color:#fff}
 .q .offer h2{margin:0 0 8px;font:800 28px/1.15 var(--f)}
 .q .offer h2 .s{display:block;font-weight:300;color:#fff}
@@ -224,7 +231,7 @@ textarea.line{resize:none;min-height:96px}
   @page{size:letter;margin:.4in}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;zoom:.82}
-  .top,.nav,.peek,.reveal-tools,.next6,.offer,.fine,.q > .kick,.q > h1,.q > h2,.q > .help,.skip{display:none!important}
+  .top,.nav,.peek,.reveal-tools,.next6,.offer,.diy,.fine,.q > .kick,.q > h1,.q > h2,.q > .help,.skip{display:none!important}
   .stage{display:block;padding:0}
   .q{min-height:0}
   .body{margin:0}
@@ -484,6 +491,7 @@ textarea.line{resize:none;min-height:96px}
     { id: 'reveal', kick: 'Your plan', h: ['Here is your business,', 'planned from the end.'], noSkip: true, next: 'Start over',
       body: function () { return '<div class="reveal-tools"><button type="button" class="btn" id="pdf">Save as PDF</button><button type="button" class="btn ghost" id="another">Try another idea</button><button type="button" class="btn ghost" id="edit">Change my answers</button></div>' + vision() + assessment() +
         '<section class="offer" aria-labelledby="n6"><h2 id="n6">Step 06: then build it. <span class="s">Get it up and running while you test.</span></h2><p>You don\'t have to wait until every gap is closed. While you run your test, Launch Studio can build the site, the booking page or the tool, around the plan you just made. Start with a free homepage mockup: one image of what your homepage could look like.</p><div class="row"><a class="btn" href="https://www.medmasterscollaborative.com/gift#mockup" target="_blank" rel="noopener">Get my free mockup</a><a class="btn ghost" href="../" target="_top">See Launch Studio</a></div></section>' +
+        '<section class="diy" aria-labelledby="n7"><h2 id="n7">Building it on your own? <span class="s">Congratulations.</span></h2><p>That\'s a big step, and this plan is yours to keep. If you get stuck along the way, reach out. We\'re happy to help. And once it\'s up and running, show us what you built. We want to celebrate it with you.</p><div class="row"><a class="btn ghost" href="mailto:launchstudio@medmasterscollaborative.com?subject=Here%27s%20what%20I%20built">Show us what you built</a></div></section>' +
         '<p class="fine">Want it on paper? <a href="backward-design-your-business-worksheet.pdf" target="_top">Download the printable version</a>. Money examples here show how to do the math. They are not a promise of income or results.</p>'; },
       bind: function () {
         $('pdf').addEventListener('click', function () { var t = document.title; document.title = 'My Business Vision'; window.print(); setTimeout(function () { document.title = t; }, 500); });
