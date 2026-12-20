@@ -50,17 +50,19 @@ ol p{margin:0;color:var(--grey)}
 .help a{color:var(--ox);font-weight:600;text-underline-offset:4px}
 footer{padding:28px 0;font-size:14px;color:var(--grey)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"intro form" "lede form" "steps form";column-gap:clamp(28px,5vw,64px);row-gap:0;align-items:start}
+.g-intro{grid-area:intro}.g-lede{grid-area:lede}.g-steps{grid-area:steps}.g-form{grid-area:form}
 .eyebrow{margin:0 0 18px;font:700 12px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
 .hero ul{margin:26px 0 0;padding:0;list-style:none;color:var(--soft)}
 .hero li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .hero li:last-child{border-bottom:0}
 .hero li b{font:300 22px/1.2 var(--f);color:var(--champ)}
 .form-box{background:#fff;border-radius:4px;padding:8px;color:var(--ch);min-height:280px}
+.hero .form-box p{color:#4A4A4F}
 .note{margin:14px 0 0;font-size:14px;color:var(--soft)}
 .done{padding:28px}
 .done h2{margin:0 0 8px;font-size:24px}
-@media (max-width:760px){.grid{grid-template-columns:1fr}}
+@media (max-width:760px){.grid{grid-template-columns:1fr;grid-template-areas:"intro" "form" "lede" "steps";row-gap:24px}.hero{padding:32px 0 56px}h1{font-size:30px}.eyebrow{margin-bottom:12px}.hero .g-lede p{margin-top:0}.hero ul{margin-top:0}}
 </style>
 <!-- Meta Pixel (Launch Studio website dataset): PageView here, one Lead when the form is sent. Never sends names, emails or form answers. -->
 <script>
@@ -76,10 +78,14 @@ if (window.self === window.top) { fbq('init','1724766839100244'); fbq('track','P
 <main id="main">
   <section class="hero" aria-labelledby="g-title">
     <div class="wrap grid">
-      <div>
-        <p class="eyebrow">Free worksheet</p>
+      <div class="g-intro">
+        <p class="eyebrow" id="g-eyebrow">Free walkthrough</p>
         <h1 id="g-title">Want to start a business but don't know what? <span class="s">Start with the end.</span></h1>
+      </div>
+      <div class="g-lede">
         <p>A free 10-minute guided walkthrough. Answer one question at a time, and at the end see your idea on one page: your number, what you already bring, what's strong and what to test next. Try it with as many ideas as you like.</p>
+      </div>
+      <div class="g-steps">
         <ul aria-label="What the walkthrough covers">
           <li><b aria-hidden="true">01</b><span>Decide what the business should give you</span></li>
           <li><b aria-hidden="true">02</b><span>Put a number on it</span></li>
@@ -88,7 +94,7 @@ if (window.self === window.top) { fbq('init','1724766839100244'); fbq('track','P
           <li><b aria-hidden="true">05</b><span>Test it small before you build big</span></li>
         </ul>
       </div>
-      <div>
+      <div class="g-form">
         <div class="form-box" id="form-box">
           <script src="https://www.medmasterscollaborative.com/forms/2149817762/embed.js"></script>
         </div>
@@ -120,6 +126,17 @@ if (window.self === window.top) { fbq('init','1724766839100244'); fbq('track','P
     sink.addEventListener('load',next,{once:true});
     setTimeout(next,3000);
   },true);
+})();
+</script>
+<script>
+// Visitors from the school-pickup photo ads see a headline that matches the ad they tapped.
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('utm_campaign')!=='bd-photo-test')return;
+  var who=/^dad/.test(q.get('utm_content')||'')?'dads':'moms';
+  var e=document.getElementById('g-eyebrow'),h=document.getElementById('g-title');
+  if(e)e.textContent='Free walkthrough for '+who;
+  if(h)h.innerHTML='Pick up your kids. Run a business from home. <span class="s">Start with the end.</span>';
 })();
 </script>
 <!-- Iframe height sender for Kajabi / GitHub Pages embeds -->
