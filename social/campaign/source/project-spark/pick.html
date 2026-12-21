@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Project Spark pick</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;background:#1B1B1D;color:#F5F1E8;font-family:"Plus Jakarta Sans";text-align:center;position:relative;overflow:hidden}
+.mk{position:absolute;top:90px;left:0;right:0}
+.mk b{display:block;font:600 40px/1 "Cormorant Garamond";letter-spacing:.3em;text-transform:uppercase;padding-left:.3em}
+.mk span{display:block;font:700 16px/1 "Plus Jakarta Sans";letter-spacing:.32em;text-transform:uppercase;color:#C9A14A;margin-top:14px;padding-left:.32em}
+main{position:absolute;left:90px;right:90px;top:250px}
+.eb{font:700 26px/1 "Plus Jakarta Sans";letter-spacing:.32em;text-transform:uppercase;color:#C9A14A;margin-bottom:30px}
+h1{font:800 112px/1 "Plus Jakarta Sans";letter-spacing:-.03em;color:#fff}
+h1 span{color:#B5523F}
+.idea{margin:44px auto 0;width:560px;height:560px;border-radius:50%;background:#8B3A2E;display:flex;align-items:center;justify-content:center;padding:70px;font:800 54px/1.14 "Plus Jakarta Sans";color:#fff;letter-spacing:-.015em}
+.next{margin-top:44px;font:300 46px/1.3 "Plus Jakarta Sans";color:#D9BC82}
+.fol{margin-top:30px;font:700 40px/1.3 "Plus Jakarta Sans";color:#F5F1E8}
+.fol b{color:#B5523F}
+.fine{position:absolute;bottom:60px;left:0;right:0;font:500 22px/1.4 "Plus Jakarta Sans";color:#9A9AA0}
+</style></head><body>
+<div class="mk"><b>Launch Studio</b><span>by MedMasters</span></div>
+<main>
+<p class="eb">Project Spark · Week <span id="wk">1</span></p>
+<h1>Idea <span>picked.</span></h1>
+<p class="idea" id="idea">Trivia game for 7th grade fractions</p>
+<p class="next">I'm building it now. See it Monday.</p>
+<p class="fol"><b>Follow us</b> to watch it come together.</p>
+</main>
+<p class="fine">Concept build. No purchase needed. Not sponsored by Meta.</p>
+<script>const q=new URLSearchParams(location.search);if(q.get('idea'))document.getElementById('idea').textContent=q.get('idea');if(q.get('week'))document.getElementById('wk').textContent=q.get('week');</script>
+</body></html>

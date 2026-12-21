@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Spark Wheel | Launch Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{background:#1B1B1D}
+body{color:#F5F1E8;font-family:"Plus Jakarta Sans",system-ui,sans-serif;text-align:center}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#1B1B1D;padding:8px 12px;z-index:9}
+.stage{width:1080px;height:1920px;position:relative;overflow:hidden;margin:0 auto;transform-origin:top center}
+.mk{position:absolute;top:130px;left:0;right:0}
+.mk b{display:block;font:600 44px/1 "Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase;padding-left:.3em}
+.mk span{display:block;font:700 18px/1 "Plus Jakarta Sans";letter-spacing:.32em;text-transform:uppercase;color:#C9A14A;margin-top:16px;padding-left:.32em}
+.hd{position:absolute;top:290px;left:60px;right:60px}
+.eb{font:700 28px/1 "Plus Jakarta Sans";letter-spacing:.32em;text-transform:uppercase;color:#C9A14A}
+h1{font:800 104px/1.02 "Plus Jakarta Sans";letter-spacing:-.03em;color:#fff;margin-top:26px}
+h1 span{color:#B5523F}
+.lab{position:absolute;top:520px;left:0;right:0;font:700 26px/1 "Plus Jakarta Sans";letter-spacing:.3em;text-transform:uppercase;color:#CFCFD3}
+#wheels{position:absolute;left:0;right:0;top:600px}
+.two #wheels{top:720px}
+.wb{position:absolute}
+.wb p{font:700 26px/1 "Plus Jakarta Sans";letter-spacing:.3em;text-transform:uppercase;color:#CFCFD3;margin-bottom:22px}
+.wb svg{display:block;width:100%;height:auto}
+
+.res{position:absolute;left:60px;right:60px;top:1530px}
+.two .res{top:1420px}
+.two .got{font-size:64px}
+.got{font:800 56px/1.15 "Plus Jakarta Sans";color:#fff;letter-spacing:-.02em;min-height:66px}
+.got b{color:#B5523F}
+.res p.n{font:300 44px/1.3 "Plus Jakarta Sans";color:#D9BC82;margin-top:22px}
+.res p.f{font:700 40px/1.3 "Plus Jakarta Sans";color:#F5F1E8;margin-top:10px}
+.res p.f b{color:#B5523F}
+.fine{position:absolute;bottom:60px;left:0;right:0;font:500 22px/1.4 "Plus Jakarta Sans";color:#9A9AA0}
+.ctl{padding:28px 16px 60px}
+.ctl button,.ctl select{font:700 20px/1 "Plus Jakarta Sans";background:#8B3A2E;color:#fff;border:1px solid #8B3A2E;padding:16px 28px;border-radius:4px;cursor:pointer;margin:6px}
+.ctl select{background:#1B1B1D;border-color:#CFCFD3}
+.ctl label{font:500 18px/1 "Plus Jakarta Sans";color:#CFCFD3;margin-right:6px}
+.ctl textarea{display:block;width:min(680px,92vw);margin:12px auto;font:500 18px/1.4 "Plus Jakarta Sans";padding:12px;background:#141416;color:#F5F1E8;border:1px solid #CFCFD3;border-radius:4px}
+.ctl :focus-visible{outline:3px solid #D9BC82;outline-offset:3px}
+.hide{display:none}.film .ctl{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head><body>
+<a class="skip" href="#controls">Skip to wheel controls</a>
+<main>
+<div class="stage" id="stage">
+  <div class="mk"><b>Launch Studio</b><span>by MedMasters</span></div>
+  <div class="hd" id="hd"><p class="eb">Project Spark · Week <span id="wk">1</span></p><h1 id="h1">Spin the <span>wheel.</span></h1></div>
+  <div id="wheels"></div>
+  <div class="res" id="res"><p class="got" id="got"></p><p class="n" id="n1">This will be this week's build.</p><p class="f" id="n2"><b>Follow us</b> to watch it come together.</p></div>
+  <p class="fine">Concept build. No purchase needed. Not sponsored by Meta.</p>
+</div>
+<div class="ctl" id="controls">
+  <label for="mode">Wheel</label>
+  <select id="mode"><option value="game">Game week</option><option value="website">Website week</option><option value="app">App week</option><option value="ideas">Your ideas (from comments)</option></select>
+  <button type="button" id="go">Spin</button>
+  <div id="ideabox" class="hide"><label for="ideas">Ideas, one per line</label><textarea id="ideas" rows="6"></textarea><button type="button" id="load">Load ideas</button></div>
+  <p class="sr" aria-live="polite" id="live"></p>
+</div>
+</main>
+<script>
+var LISTS={
+ game:{a:'Topic',b:'Game style',t:['Fractions','Cell biology','The heart','Spanish verbs','US history','Photosynthesis','World capitals','Chemical bonds','Spelling words','The skeleton'],
+       p:['Trivia game','Escape room','Board game','Matching game','Video game','Bingo','Card game','Scavenger hunt']},
+ website:{a:'Business',b:'Build',t:['Coffee shop','Bakery','Dog groomer','Florist','Food truck','Yoga studio','Barber shop','Plant nursery','Bookstore','Photographer'],
+       p:['Homepage','Booking page','Menu page','Landing page','Gift card page','Event page']},
+ app:{a:'For',b:'App',t:['Teachers','Students','Coffee shops','Dog walkers','Gyms','Book clubs','Small farms','Tutors'],
+       p:['Tracker','Planner','Quiz app','Check-in app','Order app','Flashcards','Timer','Reward card']}};
+var q=new URLSearchParams(location.search),mode=q.get('mode')||(q.get('ideas')?'ideas':'game'),film=q.has('film');
+LISTS.ideas={a:'Your ideas',t:(q.get('ideas')||'Idea one|Idea two|Idea three|Idea four').split('|').filter(Boolean)};
+if(q.get('week'))document.getElementById('wk').textContent=q.get('week');
+if(film)document.body.classList.add('film');
+var COL=[['#8B3A2E','#FFFFFF'],['#2C2C30','#F5F1E8'],['#D9BC82','#1B1B1D']];
+var NS='http://www.w3.org/2000/svg',R=420,pick=[0,0],W=[];
+function rnd(n){return Math.floor(Math.random()*n)}
+function two(){return mode!=='ideas'}
+function mk(label,x,w,arr){var d=document.createElement('div');d.className='wb';d.style.left=x+'px';d.style.width=w+'px';
+ d.innerHTML='<p>'+label+'</p><svg viewBox="-440 -470 880 910" role="img" aria-label="'+label+' wheel"><g class="rot"></g><circle r="86" fill="#1B1B1D" stroke="#C9A14A" stroke-width="3"/><text y="10" text-anchor="middle" fill="#F5F1E8" style="font:800 30px \'Plus Jakarta Sans\'">Spark</text><path d="M-34,-466 L34,-466 L0,-394 Z" fill="#F5F1E8" stroke="#1B1B1D" stroke-width="5"/></svg>';
+ document.getElementById('wheels').appendChild(d);var rot=d.querySelector('.rot');draw(rot,arr,w<600?42:(arr.length>12?24:30));return rot}
+function draw(rot,arr,fs0){var n=arr.length,a=2*Math.PI/n;
+ for(var i=0;i<n;i++){var a0=i*a-Math.PI/2,a1=a0+a,c=COL[(n%3===1&&i===n-1)?1:i%3];
+  var p=document.createElementNS(NS,'path');p.setAttribute('d','M0,0 L'+R*Math.cos(a0)+','+R*Math.sin(a0)+' A'+R+','+R+' 0 '+(a>Math.PI?1:0)+' 1 '+R*Math.cos(a1)+','+R*Math.sin(a1)+' Z');
+  p.setAttribute('fill',c[0]);p.setAttribute('stroke','#1B1B1D');p.setAttribute('stroke-width','5');rot.appendChild(p);
+  var r=(i+.5)*360/n-90,flip=r>90&&r<270;
+  var g=document.createElementNS(NS,'g');g.setAttribute('transform','rotate('+(flip?r+180:r)+')');
+  var t=document.createElementNS(NS,'text');t.setAttribute('x',flip?-(R-34):R-34);t.setAttribute('y',0);t.setAttribute('text-anchor',flip?'start':'end');t.setAttribute('dominant-baseline','central');t.setAttribute('fill',c[1]);
+  var fs=fs0;t.style.font='800 '+fs+'px "Plus Jakarta Sans"';g.appendChild(t);rot.appendChild(g);
+  var words=arr[i].split(' ');if(arr[i].length>16&&words.length>1){var best=1,bd=1e9;for(var k=1;k<words.length;k++){var d=Math.abs(words.slice(0,k).join(' ').length-words.slice(k).join(' ').length);if(d<bd){bd=d;best=k}}
+   [words.slice(0,best).join(' '),words.slice(best).join(' ')].forEach(function(l,j){var ts=document.createElementNS(NS,'tspan');ts.setAttribute('x',flip?-(R-34):R-34);ts.setAttribute('dy',j?'1.1em':'-0.55em');ts.textContent=l;t.appendChild(ts)})}else t.textContent=arr[i];
+  var max=R-120;function len(){return t.firstElementChild?Math.max.apply(0,[].map.call(t.children,function(c){return c.getComputedTextLength()})):t.getComputedTextLength()}while(len()>max&&fs>16){fs--;t.style.font='800 '+fs+'px "Plus Jakarta Sans"'}
+  if(!t.firstElementChild&&t.getComputedTextLength()>max){var s=arr[i];while(s.length>4&&t.getComputedTextLength()>max){s=s.slice(0,-1);t.textContent=s+'…'}}
+ }}
+function build(){var L=LISTS[mode];document.getElementById('wheels').innerHTML='';document.body.classList.toggle('two',two());
+ if(two()){W=[mk(L.a,30,500,L.t),mk(L.b,550,500,L.p)]}else{W=[mk(L.a,100,880,L.t,true)]}}
+function ease(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,4)}
+function op(t,a,b){return Math.max(0,Math.min(1,(t-a)/(b-a)))}
+function target(n,i,turns){return turns*360-((i+.5)*360/n)}
+// two: wheel1 1.0-5.0, wheel2 1.3-6.6, result 7.0. ideas: 1.0-6.2, result 6.5
+function render(t){var L=LISTS[mode];
+ W[0].setAttribute('transform','rotate('+target(L.t.length,pick[0],8)*ease((t-1)/((two()?5:6.2)-1))+')');
+ if(two())W[1].setAttribute('transform','rotate('+(-target(L.p.length,pick[1],7)*0+target(L.p.length,pick[1],7)*ease((t-1.3)/5.3))+')');
+ var got=document.getElementById('got'),rt=two()?7.0:6.5;
+ if(two()){got.innerHTML=(t>=5?L.t[pick[0]]:'…')+' <b>+</b> '+(t>=6.6?L.p[pick[1]]:'…');got.style.opacity=op(t,4.8,5.2)}
+ else{got.textContent=t>=6.3?L.t[pick[0]]:'';got.style.opacity=op(t,6.3,6.7)}
+ ['n1','n2'].forEach(function(id,k){var el=document.getElementById(id);var o=op(t,rt+k*.5,rt+k*.5+.6);el.style.opacity=o;el.style.transform='translateY('+(1-o)*16+'px)'});
+ document.getElementById('hd').style.opacity=film?op(t,0,.6):1}
+window.setT=render;
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function endT(){return two()?8.5:8}
+function setup(){var one=mode==='ideas';document.getElementById('ideabox').classList.toggle('hide',!one);document.getElementById('ideas').value=LISTS.ideas.t.join('\n');
+ document.getElementById('h1').innerHTML=one?'Your ideas. <span>Spin.</span>':'Spin the <span>wheel.</span>';
+ var pp=(q.get('pick')||'').split(',');var L=LISTS[mode];pick=[pp[0]!==''&&pp[0]!==undefined?+pp[0]:rnd(L.t.length),pp[1]?+pp[1]:(L.p?rnd(L.p.length):0)];build();render(0);document.getElementById('got').textContent=''}
+var start;function loop(now){var t=(now-start)/1000;render(t);if(t<endT())requestAnimationFrame(loop);else done()}
+function done(){var L=LISTS[mode];document.getElementById('live').textContent='This week: '+L.t[pick[0]]+(two()?' plus '+L.p[pick[1]]:'')+'.';document.getElementById('go').disabled=false}
+document.getElementById('mode').value=mode;
+document.getElementById('mode').addEventListener('change',function(){mode=this.value;q.delete('pick');setup()});
+document.getElementById('load').addEventListener('click',function(){var v=document.getElementById('ideas').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);LISTS.ideas.t=v.length>1?v:['Add at least','two ideas'];setup();document.getElementById('live').textContent=v.length+' ideas loaded.'});
+document.getElementById('go').addEventListener('click',function(){var L=LISTS[mode];pick=[rnd(L.t.length),L.p?rnd(L.p.length):0];this.disabled=true;document.getElementById('live').textContent='Spinning';
+ if(RM){render(endT());done();return}start=performance.now();requestAnimationFrame(loop)});
+document.fonts.ready.then(setup);
+function fit(){if(film)return;var s=Math.min(1,(innerWidth-16)/1080,(innerHeight-120)/1920);var st=document.getElementById('stage');st.style.transform='scale('+s+')';st.style.marginBottom=(1920*s-1920)+'px'}
+addEventListener('resize',fit);fit();
+</script>
+<script>(function(){function s(){parent.postMessage({id:'project-spark-wheel',height:document.documentElement.scrollHeight},'*')}if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);addEventListener('load',s);addEventListener('resize',s)})();</script>
+</body></html>
