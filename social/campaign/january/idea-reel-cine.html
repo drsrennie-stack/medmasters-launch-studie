@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Have an idea reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Plus+Jakarta+Sans:wght@300;400;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;width:1080px;height:1920px;overflow:hidden;font-family:"Plus Jakarta Sans",sans-serif;color:#F5F1E8;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#26262a 0%,#161618 55%,#0c0c0d 100%)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.bar{position:absolute;left:0;right:0;height:150px;background:#000}.bar.t{top:0}.bar.b{bottom:0}
+.mark{position:absolute;left:0;right:0;top:250px;text-align:center}
+.mark b{display:block;font:500 30px "Cormorant Garamond",serif;letter-spacing:.34em;text-transform:uppercase}
+.mark span{display:block;font:700 13px "Plus Jakarta Sans";letter-spacing:.3em;margin-top:12px;color:#D9BC82}
+.sc{position:absolute;left:90px;right:90px;top:50%;transform:translateY(-50%);opacity:0}
+.big{font-weight:800;font-size:104px;line-height:1.02;letter-spacing:-.04em}
+.lite{font-weight:300;font-size:84px;line-height:1.1;letter-spacing:-.03em;color:#CFCFD3}
+.mid{font-weight:700;font-size:78px;line-height:1.08;letter-spacing:-.035em}
+.marker{display:inline-block;font-family:"Permanent Marker",cursive;color:#8B3A2E;font-size:168px;line-height:1;transform:rotate(-5deg);margin-top:28px;margin-left:-6px;clip-path:inset(-20% 100% -20% -5%)}
+.swoosh{display:block;width:860px;height:70px;margin-top:-10px;margin-left:10px}
+.swoosh path{fill:none;stroke:#8B3A2E;stroke-width:11;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000}
+.end .eb{font:700 22px "Plus Jakarta Sans";letter-spacing:.26em;text-transform:uppercase;color:#D9BC82;margin-bottom:30px}
+.end p.s{font-size:40px;line-height:1.45;color:#CFCFD3;margin-top:34px}
+.cta{display:inline-block;margin-top:56px;background:#8B3A2E;color:#fff;font:800 26px "Plus Jakarta Sans";letter-spacing:.16em;text-transform:uppercase;padding:28px 44px;border-radius:4px}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.06;mix-blend-mode:screen}
+</style></head><body>
+<div id="stage">
+<div class="mark"><b>Launch Studio</b><span>BY MEDMASTERS</span></div>
+<div class="sc" id="s2"><div class="big">I have an idea.</div><div class="lite" id="l2" style="margin-top:18px;opacity:0">I just don't know<br>where to start.</div></div>
+<div class="sc" id="s3"><div class="mid">Start with what<br>you want it to</div><div class="marker" id="mk">do for you.</div><svg class="swoosh" viewBox="0 0 860 70" preserveAspectRatio="none"><path id="sw" d="M8 48 C 220 22, 530 18, 850 36"/></svg></div>
+<div class="sc" id="s4"><div class="mid">Then take<br>the first small step.</div></div>
+<div class="sc end" id="s5"><div class="eb">Backward design your idea</div><div class="big" style="font-size:92px">A free walkthrough.</div><p class="s">One question at a time.<br>See your idea on one page.<br>About 10 minutes.</p><div class="cta">Start here</div></div>
+<canvas id="g" width="270" height="480"></canvas>
+<div class="vig"></div><div class="bar t"></div><div class="bar b"></div>
+</div>
+<script>
+const S=[['s2',0.3,7.4],['s3',7.4,13.2],['s4',13.2,16.4],['s5',16.4,21]];
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const g=document.getElementById('g').getContext('2d');let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+window.render=function(t){
+ for(const [id,a,b] of S){const el=document.getElementById(id);const fi=ease((t-a)/0.8),fo=id==='s5'?1:1-ease((t-(b-0.5))/0.5);
+  const o=Math.min(fi,fo);el.style.opacity=o;const z=1+0.035*((t-a)/(b-a));const y=(1-fi)*30;
+  el.style.transform=`translateY(calc(-50% + ${y}px)) scale(${z})`;el.style.filter=`blur(${(1-fi)*8}px)`}
+ {const f=ease((t-2.8)/0.9);const l=document.getElementById('l2');l.style.opacity=f;l.style.transform=`translateY(${(1-f)*24}px)`;l.style.filter=`blur(${(1-f)*6}px)`}
+ const mk=ease((t-8.9)/1.1);document.getElementById('mk').style.clipPath=`inset(-20% ${100-mk*105}% -20% -5%)`;
+ document.getElementById('sw').style.strokeDashoffset=1000*(1-ease((t-10.0)/0.6));
+ seed=Math.floor(t*24)+7;const im=g.createImageData(270,480);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);
+};
+render(0);
+</script></body></html>
