@@ -54,7 +54,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(
   var counted = false;
   try { counted = sessionStorage.getItem(key) === '1'; } catch (e) {}
   if (!counted) {
-    fbq('track','Purchase',{value:499,currency:'USD',content_name:'Gift certificate'});
+    fbq('track','Purchase',{value:650,currency:'USD',content_name:'Gift certificate'});
     try { sessionStorage.setItem(key,'1'); } catch (e) {}
   }
 })();
@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(
       <ol>
         <li><p class="n">01</p><div><h3>Your certificate arrives</h3><p>Within one business day, I email you a printable gift certificate with its own certificate number.</p></div></li>
         <li><p class="n">02</p><div><h3>You give it</h3><p>Print it, tuck it in a card, or forward the email. There is no expiration date.</p></div></li>
-        <li><p class="n">03</p><div><h3>We build it together</h3><p>When they're ready, they contact me to redeem it. Builds start the week of January 4, 2027.</p></div></li>
+        <li><p class="n">03</p><div><h3>We build it together</h3><p>When they're ready, they contact me to redeem it. We choose a start date on the kickoff call.</p></div></li>
       </ol>
       <p class="help">Questions about your order? Email <a href="mailto:launchstudio@medmasterscollaborative.com">launchstudio@medmasterscollaborative.com</a>.</p>
       <a class="btn" href="../../" target="_top">Back to Launch Studio</a>
